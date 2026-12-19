@@ -83,6 +83,30 @@
     .bar { display: inline-block; width: 3.5rem; height: 0.35rem; background: var(--line); position: relative; }
     .bar i { position: absolute; inset: 0 auto 0 0; background: var(--ok); }
     .acts { display: flex; gap: 0.35rem; margin-left: auto; }
+    .pill .k { color: var(--mute); letter-spacing: 0.06em; font-size: 0.85em; }
+    .pill.nav-pill { cursor: pointer; }
+    a.pill.nav-pill { text-decoration: none; }
+    .pill.nav-pill.on { border-color: var(--key); color: var(--hi); background: var(--key-bg); }
+    .diag { position: relative; }
+    .diag > summary { list-style: none; cursor: pointer; color: var(--dim); padding: 0.15rem 0.55rem; border: 1px solid var(--line); white-space: nowrap; letter-spacing: 0.06em; font-size: 0.92em; }
+    .diag > summary::-webkit-details-marker { display: none; }
+    .diag > summary:hover { color: var(--hi); }
+    .diag[open] > summary { border-color: var(--key); color: var(--key); }
+    .diag-body {
+      position: absolute; right: 0; top: calc(100% + 0.3rem); z-index: 30;
+      min-width: 24rem; padding: 0.6rem 0.75rem;
+      background: #0a0c0e; border: 1px solid var(--key); color: var(--fg);
+      box-shadow: 0 0.4rem 1.2rem rgba(0,0,0,.55);
+      display: flex; flex-direction: column; gap: 0.45rem;
+      font-size: 0.92em;
+    }
+    .diag-body .row { justify-content: space-between; gap: 1rem; }
+    .diag-body .k { color: var(--mute); letter-spacing: 0.08em; font-size: 0.85em; white-space: nowrap; }
+    .diag-body span:last-child { text-align: right; overflow-wrap: anywhere; }
+    .badge.adv {
+      display: inline-block; font-size: 0.72em; letter-spacing: 0.08em; padding: 0.2em 0.35em;
+      border: 1px solid var(--warn); color: var(--warn);
+    }
 
     /* board */
     .board {
@@ -367,16 +391,30 @@
 <body>
   <header class="strip">
     <div class="brand"><b>DARKSIDE_ARCH</b><span>Warmastered x64</span></div>
+    <nav class="pills" aria-label="Workspace">
+      <a class="pill nav-pill" id="nav-playtest" href="/test" data-tip="Read-only playtest page (separate from the mapping workflow).">PLAYTEST</a>
+      <button type="button" class="pill nav-pill on" id="nav-map" data-tip="Map locations and item writes: SAVE DIFF → RAM DUMP.">MAP</button>
+      <button type="button" class="pill nav-pill" id="nav-saves" data-tip="Encode UserId / install Steam saves.">SAVES</button>
+      <button type="button" class="pill nav-pill" id="nav-dll" data-tip="DLL inject lab — TEST (no AP) or LIVE (Archipelago).">DLL LAB</button>
+    </nav>
     <div class="pills">
       <span class="pill" id="pill-game" data-tip=""><span class="dot"></span>GAME <b>…</b></span>
       <span class="pill" id="pill-link" data-tip="Connection to this dashboard's Python server (python -m tools dashboard)."><span class="dot"></span>SERVER <b>…</b></span>
-      <span class="pill" id="pill-checks" data-tip="Catalog locations with a real offset in targets.json (mem path). DLL LAB can use IDENTIFIED without an offset."><span class="dot"></span>CHECKS <b>0/0</b> <span class="bar"><i style="width:0"></i></span></span>
-      <span class="pill" id="pill-items" data-tip="Inventory / goal rows with a real offset. Items for an unmapped row wait until mapped."><span class="dot"></span>ITEMS <b>0/0</b></span>
-      <span class="pill" id="pill-ap" data-tip="From ap_config.json. This page does not connect to AP — use runtime.mem / runtime.dll or DLL LAB LIVE."><span class="dot"></span>AP <b>…</b></span>
-      <span class="pill" id="pill-war" data-tip="whatisaphone/war — Keen .sav decode for SAVE DIFF. Warmastered x64 only."><span class="dot"></span>WAR <b>…</b></span>
+      <span class="pill" id="cnt-identified" data-tip="Locations with a recorded Keen save_object (identified field from /api/catalog)."><span class="k">IDENTIFIED</span> <b>…</b></span>
+      <span class="pill" id="cnt-mem" data-tip="Locations with a live RAM offset (mapped field from /api/catalog)."><span class="k">MEMORY-VERIFIED</span> <b>…</b></span>
+      <span class="pill" id="cnt-ap" data-tip="Checks the Archipelago server has confirmed. The catalog carries no per-check AP evidence, so this stays unknown until confirmation is tracked."><span class="k">AP-CONFIRMED</span> <b>unknown</b></span>
     </div>
     <div class="acts">
-      <a href="/test" style="color:inherit">Playtest</a>
+      <details class="diag" id="diag">
+        <summary>DIAGNOSTICS</summary>
+        <div class="diag-body">
+          <div class="row"><span class="k">OFFSETS</span><span id="diag-offsets">…</span></div>
+          <div class="row"><span class="k">ITEMS</span><span id="diag-items">…</span></div>
+          <div class="row"><span class="k">WAR</span><span id="diag-war">…</span></div>
+          <div class="row"><span class="k">AP</span><span id="diag-apcfg">…</span></div>
+          <div class="row"><span class="k">TARGETS REV</span><span id="diag-targets-rev">…</span></div>
+        </div>
+      </details>
       <button type="button" id="help-btn" data-tip="How mapping works. Shortcut: ?">? HELP</button>
       <button type="button" id="refresh-btn" data-tip="Re-read the world catalog, targets.json and memory_map.md.">RELOAD</button>
     </div>
@@ -425,6 +463,7 @@
         </select>
       </div>
       <div class="pad" id="item-tools" hidden>
+        <div class="lbl">ADVANCED — edits targets.json</div>
         <div class="row" style="gap:0.35rem;align-items:center">
           <select id="item-add-select" aria-label="Item to add" style="flex:1 1 11rem;min-width:8rem"></select>
           <select id="item-add-type" aria-label="Type" style="flex:0 1 4.5rem;min-width:3.8rem">
@@ -437,7 +476,7 @@
           <span class="note" id="item-tools-sel" style="margin-left:0.35rem"></span>
           <span style="flex:1"></span>
           <button type="button" class="ghost" id="btn-item-toggle" data-tip="Enable / disable the selected row.">DISABLE</button>
-          <button type="button" class="danger" id="btn-item-remove" data-tip="Delete the selected row.">REMOVE</button>
+          <button type="button" class="danger" id="btn-item-remove" data-tip="Delete the selected row from targets.json (and re-sync SQLite).">REMOVE</button>
         </div>
         <p class="note" id="item-manage-note" style="margin-top:0.3rem"></p>
       </div>
@@ -499,8 +538,8 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
               <li id="how-li-1">Quit to the pause menu. <b>Save</b> while the object is still untouched (note the slot).</li>
               <li id="how-li-2">Trigger the object. <b>Save</b> again in a different slot.</li>
               <li>Pick the AP name on the left. Slot numbers: -1 is autosave, 0–9 are the list.</li>
-              <li><b>DIFF SAVES</b> (needs <b>war</b> above). Chests write <code>Triggered</code>. Breakables are <code>Destroyed</code>. Doors are <code>Open</code>.</li>
-              <li><b>SAVE IDENTITY</b>. That is not a live AP watch — RAM offset / DLL inject come later.</li>
+              <li><b>COMPARE SAVES</b> (needs <b>war</b> above). Chests write <code>Triggered</code>. Breakables are <code>Destroyed</code>. Doors are <code>Open</code>.</li>
+              <li><b>SAVE MAPPING</b> records the Keen identity (save_object). That is not a live AP watch — RAM offset / DLL inject come later.</li>
             </ol>
           </div>
 
@@ -540,7 +579,7 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
               <div class="num">2</div>
               <div class="what">Diff the two slots</div>
               <div class="btns">
-                <button type="button" class="primary" id="btn-save-diff" data-tip="Decode both slots and list WorldObject Triggered/Destroyed/Open changes.">DIFF SAVES</button>
+                <button type="button" class="primary" id="btn-save-diff" data-tip="Decode both slots and list WorldObject Triggered/Destroyed/Open changes.">COMPARE SAVES</button>
                 <button type="button" class="primary" id="btn-game-data" hidden data-tip="Identify from a game_data object (Chests/Artifacts.json) by name — for artifacts and other kinds the save never flags.">GAME DATA…</button>
               </div>
               <div class="why" id="why-s2">Closed slot first, opened slot second. Takes a couple of seconds (war decode).</div>
@@ -565,8 +604,8 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
             <div class="step" id="step-s3">
               <div class="num">3</div>
               <div class="what" id="what-s3">Write the highlighted object onto this AP name</div>
-              <div class="btns"><button type="button" class="go" id="btn-save-obj" data-tip="Stores world + RegionID + LayerID + ObjectID. Does not turn on LocationChecks.">SAVE IDENTITY</button></div>
-              <div class="why" id="why-s3">Press SAVE IDENTITY when one matching row is highlighted. That only records which WorldObject this check is. RAM DUMP finds the live flag later.</div>
+              <div class="btns"><button type="button" class="go" id="btn-save-obj" data-tip="Writes the Keen save_object (world + RegionID + LayerID + ObjectID) onto this AP name. Does not turn on LocationChecks.">SAVE MAPPING</button></div>
+              <div class="why" id="why-s3">Press SAVE MAPPING when one matching row is highlighted. That only records which WorldObject this check is. RAM DUMP finds the live flag later.</div>
               <div class="msg" id="msg-s3"></div>
             </div>
           </div>
@@ -574,7 +613,7 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
 
           <div id="work-ram" hidden>
             <div class="card how">
-              <div class="lbl">AFTER SAVE DIFF — FINDS THE LIVE FLAG</div>
+              <div class="lbl">AFTER SAVE DIFF — FINDS THE LIVE RAM (RANDOM ACCESS MEMORY) FLAG</div>
               <p class="note" id="ram-note">Identified rows (SAVE DIFF first) scan the heap for the packed ObjectID+RegionID+LayerID triple from the Keen dumps, then nearby, and diff only around those. Rows without an identity are refused — RAM DUMP never diffs the 34 MB of .data where those flags are not. The closed dump samples for 4 s and the open dump for 1.5 s — stand still for both. F8 still dumps while this tab is hidden.</p>
             </div>
             <div class="steps">
@@ -733,9 +772,9 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
               </div>
               <p class="note" id="encode-note"></p>
             </div>
-            <div class="card">
-              <div class="lbl">2 · INSTALL TO STEAM</div>
-              <p class="note">Source should be the edited file from step 1. Type INSTALL in the box. Refuses while the game is attached.</p>
+            <div class="card" style="border-color:var(--warn)">
+              <div class="lbl">2 · INSTALL TO STEAM <span class="badge adv">ADVANCED</span></div>
+              <p class="note">Source should be the edited file from step 1. Effect: copies into Steam <code>remote\</code> and <code>autocloud\save\</code>. Type INSTALL in the box. Refuses while the game is attached.</p>
               <div class="row" style="margin-top:0.4rem">
                 <input id="sav-install-src" type="text" placeholder="saves/edited/….sav" aria-label="Patched sav to install" style="flex:1 1 12rem">
                 <input id="sav-confirm" type="text" placeholder="type INSTALL" aria-label="Confirm install" style="flex:0 1 8rem">
@@ -782,8 +821,8 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
             <div class="cmd"><code id="item-cmd"></code><button type="button" class="copy" id="item-copy">COPY</button></div>
           </div>
           <details class="card" id="item-poke-card" hidden>
-            <summary>TEST WRITE — poke any mapped row</summary>
-            <p class="note" style="margin:0.4rem 0">Generic — works on any mapped row, independent of what's selected on the left. Prove an offset writes correctly; in a real run, the runtimes write these automatically.</p>
+            <summary>ADVANCED · TEST WRITE — write live RAM</summary>
+            <p class="note" style="margin:0.4rem 0">Effect: writes the chosen value into the running game (WriteProcessMemory) for the selected mapped row. Prove an offset writes correctly; in a real run, the runtimes write these automatically. Independent of what's selected on the left.</p>
             <div class="row" style="gap:0.4rem">
               <select id="item-poke-target" aria-label="Poke target" style="flex:1 1 10rem;min-width:8rem"></select>
               <input id="item-poke-value" type="text" placeholder="value" aria-label="Poke value" style="flex:0 1 6rem;min-width:5rem">
@@ -835,31 +874,33 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
       <h2 id="help-h">HOW THIS WORKS</h2>
       <button type="button" id="help-close">CLOSE (Esc)</button>
     </div>
-    <p>Target: <b>Darksiders Warmastered</b> Steam x64 (<code>darksiders1.exe</code>). Never map on the 2016 32-bit retail build. Workspace: <b>SAVE DIFF</b> · <b>RAM DUMP</b> · <b>SAVES</b> · <b>DLL LAB</b>. Runtimes: <code>python -m runtime.mem</code> or <code>python -m runtime.dll</code> + inject.</p>
+    <p>Target: <b>Darksiders Warmastered</b> Steam x64 (<code>darksiders1.exe</code>). Never map on the 2016 32-bit retail build. <b>RAM</b> = Random Access Memory (the game's live process memory); <b>AP</b> = Archipelago (the multiworld server). Workspace: <b>MAP</b> (SAVE DIFF · RAM DUMP · ITEM WRITES) · <b>SAVES</b> · <b>DLL LAB</b>. Runtimes: <code>python -m runtime.mem</code> or <code>python -m runtime.dll</code> + inject.</p>
+    <p>Event wording: <b>simulated</b> = SIMULATE in DLL LAB (no AP); <b>observed</b> = a live RAM read under LIVE VALUES; <b>confirmed</b> = a save-diff Keen identity; <b>server-credited</b> = the Archipelago server actually received the check. A RAM or save-diff result is a <b>candidate</b> until confirmed in-game — it is never shown as a passed check.</p>
     <div class="help-grid">
       <div>
         <h3>WAR (SAVE DECODE)</h3>
-        <p>SAVE DIFF needs <a href="https://github.com/whatisaphone/war">whatisaphone/war</a> as a <b>.sav codec</b> only — not as a 32-bit game mod. Header pill <b>WAR</b> must be green. If missing: SAVE DIFF → <b>INSTALL WAR</b> (Rust + git), or copy the commands shown there.</p>
+        <p>SAVE DIFF needs <a href="https://github.com/whatisaphone/war">whatisaphone/war</a> as a <b>.sav codec</b> only — not as a 32-bit game mod. <b>DIAGNOSTICS → WAR</b> must be ready. If missing: SAVE DIFF → <b>INSTALL WAR</b> (Rust + git), or copy the commands shown there.</p>
         <h3>CAPTURE A CHECK</h3>
         <p><b>Chests</b> write a <code>Triggered</code> flag on their Keen WorldObject — identify them from two save slots. <b>Artifacts / armor / cubes</b> write <em>no</em> per-object flag — identify them from a <code>game_data</code> dump (<b>GAME DATA…</b>). Neither is a RAM 0→1.</p>
         <ol>
           <li>Save while untouched. Open or collect it. Save again in another slot.</li>
-          <li>Pick the AP name. <b>Chest</b>: set two slot numbers → <b>DIFF SAVES</b>. <b>Artifact</b>: <b>GAME DATA…</b> and type the Keen object name.</li>
-          <li><b>SAVE IDENTITY</b>. Mem path needs RAM DUMP next; DLL LAB can use identity alone.</li>
+          <li>Pick the AP name. <b>Chest</b>: set two slot numbers → <b>COMPARE SAVES</b>. <b>Artifact</b>: <b>GAME DATA…</b> and type the Keen object name.</li>
+          <li><b>SAVE MAPPING</b>. Mem path needs RAM DUMP next; DLL LAB can use identity alone.</li>
         </ol>
         <p>CLI chests: <code>python -m tools scan --sav FILE --slots 1 2 --item "NAME"</code></p>
         <p>CLI artifacts: <code>python -m tools identify --location "NAME" --kind artifact</code></p>
         <p>Inspect: <code>python -m tools save-brief --slot 1 FILE.sav</code>. Encode/install: SAVES tab, or <code>python -m tools save-patch --sav FILE --userid ID --out saves\edited\FILE.sav --install</code>.</p>
         <h3>SAVES TAB</h3>
         <p>ENCODE writes <code>saves/edited/</code> (autosave only). INSTALL copies that file into Steam <code>remote\</code> and <code>autocloud\save\</code>. Type INSTALL to confirm. Refuses while the game is attached.</p>
-        <h3>STATUS BAR</h3>
+        <h3>HEADER + COUNTS</h3>
         <ul>
           <li><b>GAME</b> — attached, pid, module base (ASLR; never stored).</li>
           <li><b>SERVER</b> — this page's backend. Red = restart <code>python -m tools dashboard</code>.</li>
-          <li><b>CHECKS</b> — locations with a real offset. 0 means a seed cannot report anything yet.</li>
-          <li><b>ITEMS</b> — inventory / goal rows with a real offset.</li>
-          <li><b>AP</b> — slot@uri from <code>ap_config.json</code>.</li>
+          <li><b>IDENTIFIED</b> — locations with a recorded Keen <code>save_object</code>.</li>
+          <li><b>MEMORY-VERIFIED</b> — locations with a live RAM offset.</li>
+          <li><b>AP-CONFIRMED</b> — checks the Archipelago server confirmed. Shown as <i>unknown</i> because the catalog does not track per-check AP confirmation yet.</li>
         </ul>
+        <p>Dependency (<b>war</b>), AP configuration and offset totals live under <b>DIAGNOSTICS</b>.</p>
       </div>
       <div>
         <h3>FIX OR REMOVE A ROW</h3>
@@ -903,6 +944,9 @@ let lastTargetsRev = null;
 let pending = "";         // action in flight from this tab
 let stepMsg = {};         // step -> { cls, text }
 let pickAddr = null;
+let flowEpoch = 0;        // bumped on target/path/slot changes; guards stale async results
+function bumpFlow() { flowEpoch += 1; }
+function invalidateSaveDiff() { saveDiff = null; pickObj = null; }
 
 const ui = loadPrefs({ region: "", status: "todo", kind: "all", loot: "all", sort: "name", pane: "checks", work: "diff", sel: "", item: "", savPath: "", slotBefore: 1, slotAfter: 2, userid: "" });
 let encodeResult = null;
@@ -921,6 +965,10 @@ let dllRefreshInflight = false;
 let lastDllStatus = null;
 
 const $ = id => document.getElementById(id);
+// Only write an input when the user is not typing in it (preserves typed input across refreshes).
+function setField(el, value) {
+  if (el && value != null && el !== document.activeElement && el.value !== value) el.value = value;
+}
 // The poll re-renders every 500 ms; only touch the DOM when markup really changes,
 // otherwise buttons are rebuilt under the cursor and clicks get lost.
 function setHTML(el, html) {
@@ -1053,6 +1101,22 @@ function setPill(id, cls, value, tip) {
   el.querySelector("b").textContent = value;
   if (tip !== undefined) el.dataset.tip = tip;
 }
+function catalogCounts() {
+  let identified = 0, mapped = 0;
+  for (const r of Object.values(catalog.regions || {})) {
+    for (const it of r) {
+      if (it.identified) identified += 1;
+      if (it.mapped) mapped += 1;
+    }
+  }
+  return { identified, mapped, total: catalog.total || 0 };
+}
+function setCount(id, value, cls) {
+  const el = $(id);
+  if (!el) return;
+  el.querySelector("b").textContent = value;
+  el.className = "pill" + (cls ? " " + cls : "");
+}
 function renderPills() {
   const s = st?.status;
   if (link.ok === false) {
@@ -1071,31 +1135,28 @@ function renderPills() {
   } else {
     setPill("pill-game", "warn", "DOWN", "darksiders1.exe is not running. Launch Warmastered — this turns green within about a second.");
   }
-  const pct = catalog.total ? Math.round(100 * (catalog.mapped || 0) / catalog.total) : 0;
-  setPill("pill-checks", catalog.mapped ? (catalog.gate === "COMPLETE" ? "ok" : "warn") : "bad",
-    (catalog.mapped || 0) + "/" + (catalog.total || 0));
-  $("pill-checks").querySelector(".bar i").style.width = pct + "%";
+  const c = catalogCounts();
+  setCount("cnt-identified", c.identified, c.identified ? "ok" : "");
+  setCount("cnt-mem", c.mapped, c.mapped ? "ok" : "");
+  // No per-check AP confirmation evidence exists in /api/catalog → unknown.
+  setCount("cnt-ap", "unknown", "warn");
+
+  const pct = c.total ? Math.round(100 * c.mapped / c.total) : 0;
+  $("diag-offsets").textContent = c.mapped + "/" + c.total + " mapped (" + pct + "%) · " + (catalog.gate || "NO_OFFSETS");
   const invN = (catalog.inventory || []).length;
-  setPill("pill-items", catalog.inventory_mapped ? "ok" : "warn", (catalog.inventory_mapped || 0) + "/" + invN);
+  $("diag-items").textContent = (catalog.inventory_mapped || 0) + "/" + invN + " mapped";
   const tools = st?.tools || {};
-  if (tools.installing) {
-    setPill("pill-war", "warn", "BUILD…", "Installing whatisaphone/war (clone + cargo install).");
-  } else if (tools.ok) {
-    setPill("pill-war", "ok", "OK",
-      "war ready for SAVE DIFF / encode.\n" + (tools.detail || tools.path || "")
-      + "\n" + (tools.game || "Warmastered x64")
-      + "\nPython " + (tools.python_bits || "?") + "-bit");
-  } else {
-    setPill("pill-war", "bad", "MISSING",
-      (tools.reject || "Warmastered x64 only — not 2016 32-bit.")
-      + "\n\n" + (tools.hint || "Open SAVE DIFF → INSTALL WAR (needs Rust + git)."));
-  }
+  $("diag-war").textContent = tools.installing
+    ? "installing…"
+    : tools.ok
+      ? ("ready · " + (tools.detail || tools.path || "ok"))
+      : ("missing · " + (tools.hint || tools.reject || "install war"));
   renderWarSetup(tools);
   const ap = catalog.ap || {};
-  if (ap.slot) setPill("pill-ap", "ok", ap.slot + "@" + ap.uri + (ap.seed ? " · " + ap.seed : ""));
-  else if (ap.config_present) setPill("pill-ap", "warn", "NO SLOT");
-  else setPill("pill-ap", "", "NOT SET",
-    "No ap_config.json. Copy ap_config.example.json and set slot. Only ds_client uses it; mapping works without it.");
+  $("diag-apcfg").textContent = ap.slot
+    ? (ap.slot + "@" + ap.uri + (ap.seed ? " · " + ap.seed : ""))
+    : (ap.config_present ? "ap_config.json present · no slot" : "not set");
+  $("diag-targets-rev").textContent = (st?.status?.targets_rev != null ? st.status.targets_rev : catalog.targets_rev) ?? "?";
 }
 function renderWarSetup(tools) {
   const note = $("war-setup-note");
@@ -1114,7 +1175,7 @@ function renderWarSetup(tools) {
     note.innerHTML = "<b>war ready</b> — " + esc(t.detail || t.path || "ok")
       + ". Map on <b>Warmastered x64</b> only. Python " + esc(t.python_bits || "?") + "-bit.";
   } else {
-    note.innerHTML = "<b>war missing</b> — DIFF SAVES will fail until it is installed. "
+    note.innerHTML = "<b>war missing</b> — COMPARE SAVES will fail until it is installed. "
       + esc(t.reject || "Warmastered x64 only — not the 2016 32-bit build.")
       + (t.cargo === false ? " Install Rust (<code>rustup.rs</code>) first." : "")
       + " Then <b>INSTALL WAR</b>, or paste the commands below in a repo-root PowerShell.";
@@ -1285,14 +1346,15 @@ $("location-list").addEventListener("click", e => {
 
 function selectLoc(id) {
   if (pending) return;
-  if (ui.sel !== id) { stepMsg = {}; pickAddr = null; }
+  if (ui.sel !== id) { stepMsg = {}; pickAddr = null; pickObj = null; bumpFlow(); }
   ui.sel = id;
   savePrefs();
+  const e = flowEpoch;
   renderList();
   renderCapture();
   if (ui.work === "dll" && lastDllStatus) renderDllStatus(lastDllStatus);
   post("/api/capture/select", { id }).then(data => {
-    if (st) st.capture = data.capture;
+    if (e === flowEpoch && st) st.capture = data.capture;  // selection changed while in flight
   }).catch(() => {});
 }
 
@@ -1462,6 +1524,7 @@ function setPane(name) {
   } else {
     setWork(["ram", "saves", "dll"].includes(ui.work) ? ui.work : "diff");
   }
+  syncNav();
   renderList();
   if (name === "items") renderItemCard(); else renderCapture();
 }
@@ -1488,7 +1551,21 @@ function setWork(name) {
   syncSavFields();
   if (name === "saves") previewInstall();
   if (name === "dll") refreshDllLab(true);
+  syncNav();
   if (ui.pane === "checks") renderCapture();
+}
+function syncNav() {
+  ["nav-map", "nav-saves", "nav-dll"].forEach(id => {
+    const el = $(id);
+    if (el) el.classList.remove("on");
+  });
+  let active = "nav-map";
+  if (ui.pane === "checks") {
+    if (ui.work === "saves") active = "nav-saves";
+    else if (ui.work === "dll") active = "nav-dll";
+  }
+  const el = $(active);
+  if (el) el.classList.add("on");
 }
 
 /* ---------- capture panel ---------- */
@@ -1575,19 +1652,28 @@ function visibleFlags(loc) {
 }
 function fillSlotSelects() {
   const nums = savSlots.length ? savSlots : [-1, 0, 1, 2, 3, 4];
-  const opts = nums.map(n => {
-    const b = slotBriefs[n];
-    const extra = b ? (` · chests ${b.chests_opened ?? "?"} · t=${b.game_time ?? "?"}`) : "";
-    return `<option value="${n}">${slotLabel(n)}${extra}</option>`;
-  }).join("");
   const b = $("slot-before"), a = $("slot-after");
   if (!b || !a) return;
+  const key = nums.join(",") + "|" + nums.map(n => {
+    const x = slotBriefs[n];
+    return x ? (x.chests_opened ?? "") + ":" + (x.game_time ?? "") : "";
+  }).join(",");
+  if (b._key === key && a._key === key) return;
+  // Don't rebuild while the user is focused on either select (preserve the open dropdown).
+  if (document.activeElement === b || document.activeElement === a) return;
+  const opts = nums.map(n => {
+    const x = slotBriefs[n];
+    const extra = x ? (` · chests ${x.chests_opened ?? "?"} · t=${x.game_time ?? "?"}`) : "";
+    return `<option value="${n}">${slotLabel(n)}${extra}</option>`;
+  }).join("");
   b.innerHTML = opts;
   a.innerHTML = opts;
   b.value = String(nums.includes(Number(ui.slotBefore)) ? ui.slotBefore : nums[0]);
   a.value = String(nums.includes(Number(ui.slotAfter)) ? ui.slotAfter : (nums[1] ?? nums[0]));
   ui.slotBefore = Number(b.value);
   ui.slotAfter = Number(a.value);
+  b._key = key;
+  a._key = key;
 }
 function rememberBrief(info) {
   if (!info || info.slot == null) return;
@@ -1618,8 +1704,7 @@ function renderSlotBriefs() {
   }
 }
 function renderSaveDiffPanel(loc) {
-  const pathEl = $("sav-path");
-  if (pathEl && ui.savPath && pathEl.value !== ui.savPath) pathEl.value = ui.savPath;
+  setField($("sav-path"), ui.savPath);
   fillSlotSelects();
   const warOk = !!(st?.tools && st.tools.ok);
   stepState("s1", loc ? "done" : "now");
@@ -1628,8 +1713,8 @@ function renderSaveDiffPanel(loc) {
   const pick = hasDiff ? (pickObj || saveDiff.pick) : null;
   stepState("s3", pick ? "now" : "locked");
   $("btn-save-diff").disabled = !loc || !warOk || pending === "save-diff";
-  $("btn-save-diff").textContent = pending === "save-diff" ? "DECODING…"
-    : (!warOk ? "NEED WAR" : "DIFF SAVES");
+  $("btn-save-diff").textContent = pending === "save-diff" ? "COMPARING…"
+    : (!warOk ? "NEED WAR" : "COMPARE SAVES");
   $("btn-save-diff").dataset.tip = !warOk
     ? "Install war first (SETUP card above). Decodes Warmastered .sav slots."
     : "Decode both slots and list WorldObject Triggered/Destroyed/Open changes.";
@@ -1702,16 +1787,18 @@ function renderSaveDiffPanel(loc) {
     const why = $("why-s3");
     if (why) {
       why.textContent = pick
-        ? ("Highlighted: " + (pick.name || ("obj " + pick.object_id)) + " · " + (flagKind(pick) || pick.value_key) + ". SAVE IDENTITY stores that on this AP name. It does not turn on LocationChecks.")
-        : ("Click the " + kind + " row, then SAVE IDENTITY. Other types stay hidden until you unhide them.");
+        ? ("Highlighted: " + (pick.name || ("obj " + pick.object_id)) + " · " + (flagKind(pick) || pick.value_key) + ". SAVE MAPPING stores that on this AP name. It does not turn on LocationChecks.")
+        : ("Click the " + kind + " row, then SAVE MAPPING. Other types stay hidden until you unhide them.");
     }
     $("save-stat-note").textContent = (saveDiff.stats || []).map(s => s.field + " " + s.old + " → " + s.new).join(" · ");
   }
 }
 async function loadSavSlots() {
+  const e = flowEpoch;
   try {
     const q = ui.savPath ? "?path=" + encodeURIComponent(ui.savPath) : "";
     const data = await api("/api/save-slots" + q);
+    if (e !== flowEpoch) return;  // path changed while in flight
     if (data.path) { ui.savPath = data.path; savePrefs(); }
     savSlots = data.slots || [];
     fillSlotSelects();
@@ -1722,8 +1809,8 @@ async function loadSavSlots() {
         ? ("occupied: " + savSlots.map(slotLabel).join(" · "))
         : "no DSAV slots (check the path)";
     }
-  } catch (e) {
-    log("ERR", "save slots: " + e.message);
+  } catch (err) {
+    if (e === flowEpoch) log("ERR", "save slots: " + err.message);
   }
 }
 
@@ -1761,13 +1848,13 @@ function renderCapture() {
     $("loc-title").textContent = loc.label;
     statusEl.hidden = false;
     statusEl.className = "loc-status " + (loc.mapped ? "map" : loc.identified ? "id" : "needs");
-    statusEl.textContent = loc.mapped ? "MAPPED" : loc.identified ? "IDENTIFIED" : (["artifact", "armor", "cube"].includes(loc.kind) ? "NEEDS GAME DATA" : "NEEDS SAVE DIFF");
+    statusEl.textContent = loc.mapped ? "MAPPED · MEMORY-VERIFIED" : loc.identified ? "IDENTIFIED" : (["artifact", "armor", "cube"].includes(loc.kind) ? "NEEDS GAME DATA" : "NEEDS SAVE DIFF");
     card.classList.add(loc.mapped ? "is-mapped" : loc.identified ? "has-id" : "needs-id");
     setHTML($("loc-meta"), [
       esc(loc.ap_region || loc.region), esc(loc.kind), "AP " + loc.ap_id,
       loc.vanilla_item ? ("vanilla " + esc(loc.vanilla_item)) : "",
-      loc.mapped ? `<span style="color:var(--ok)">RAM ${esc(loc.offset)}${loc.enabled ? "" : " (disabled)"}</span>`
-        : loc.identified ? `<span style="color:var(--key)">Keen ${esc(loc.save_key)}</span>`
+      loc.mapped ? `<span style="color:var(--ok)">RAM ${esc(loc.offset)}${loc.enabled ? "" : " (disabled)"} · memory-verified</span>`
+        : loc.identified ? `<span style="color:var(--key)">Keen ${esc(loc.save_key)} · identified</span>`
         : `<span style="color:var(--warn)">no Keen object yet</span>`,
       loc.provenance ? `<span style="color:var(--mute)">source ${esc(loc.provenance)}</span>` : ""
     ].filter(Boolean).map(x => `<span>${x}</span>`).join(""));
@@ -1780,7 +1867,7 @@ function renderCapture() {
           ? "DLL inject can watch this only after IDENTITY (Keen object)."
           : viaGameData
             ? "SAVE DIFF has no per-object flag for " + locKindLabel(loc) + " — identify it from <b>GAME DATA</b> (game_data JSON), then RAM DUMP or DLL LAB."
-            : "Do SAVE DIFF here first — two slots → DIFF SAVES → SAVE IDENTITY. Then RAM DUMP or DLL LAB.";
+            : "Do SAVE DIFF here first — two slots → COMPARE SAVES → SAVE MAPPING. Then RAM DUMP or DLL LAB.";
     } else if (loc.identified && !loc.mapped && ui.work === "diff") {
       gateEl.hidden = false;
       gateEl.innerHTML = "Keen identity saved. Mem path: switch to <b>RAM DUMP</b>. DLL path: <b>DLL LAB</b> can use this now.";
@@ -1788,7 +1875,7 @@ function renderCapture() {
       gateEl.hidden = true;
       gateEl.textContent = "";
     }
-    $("row-json").textContent = loc.target ? JSON.stringify(loc.target, null, 2) : "No row yet. SAVE IDENTITY appends one with id \"" + loc.id + "\".";
+    $("row-json").textContent = loc.target ? JSON.stringify(loc.target, null, 2) : "No row yet. SAVE MAPPING appends one with id \"" + loc.id + "\".";
   }
 
   renderSaveDiffPanel(loc);
@@ -1839,7 +1926,7 @@ function renderCapture() {
   $("what-1").textContent = "Pick the AP name for the " + talk.kind + " you are facing";
   $("why-1").textContent = "The dump cannot see which " + talk.kind + " it is. The name you pick is what gets written.";
   $("btn-baseline").dataset.tip = !ramReady
-    ? "Locked — this location has no Keen identity. Finish SAVE DIFF → SAVE IDENTITY first."
+    ? "Locked — this location has no Keen identity. Finish SAVE DIFF → SAVE MAPPING first."
     : "Arms a wait: dump after Darksiders stays in front 7s. Click the game, unpause (Esc), stand still. " + talk.kind + " still " + talk.closed + ". In-game F8 dumps now. Shortcut: B";
   $("btn-diff").dataset.tip = !ramReady
     ? "Locked — SAVE DIFF identity required before RAM dumps."
@@ -1940,7 +2027,7 @@ function renderCapture() {
       setNext("warn", "Blocked — SAVE DIFF first",
         "<b>" + esc(loc.label) + "</b> (AP " + loc.ap_id + ") has <b>no Keen object</b> yet. "
           + "Without it, RAM DUMP is refused (a 34 MB .data diff would never find this " + talk.kind + "). "
-          + "Go to SAVE DIFF: two slots → DIFF SAVES → SAVE IDENTITY.",
+          + "Go to SAVE DIFF: two slots → COMPARE SAVES → SAVE MAPPING.",
         [{ label: "GO TO SAVE DIFF", cls: "primary", run: () => setWork("diff") }]);
     } else if (stage === "diffed") {
       if (!cands.length) {
@@ -1948,8 +2035,8 @@ function renderCapture() {
           "Did the " + talk.kind + " actually become " + talk.opened + ", and were you standing still for both dumps? If yes, press <b>F8</b> again (same closed dump). " + (cap.scope || ""),
           [over]);
       } else if (saveCand) {
-        setNext("ok", cands.length === 1 ? "One 0→1 — save it" : "Save the chosen offset",
-          esc(loc.label) + " → <code>" + (saveCand.rva != null ? "darksiders1.exe + " + hex(saveCand.rva) : "heap " + hex(saveCand.address)) + "</code> as uint8."
+        setNext("warn", cands.length === 1 ? "One 0→1 candidate — review, then save" : "Save the chosen offset",
+          "Candidate: " + esc(loc.label) + " → <code>" + (saveCand.rva != null ? "darksiders1.exe + " + hex(saveCand.rva) : "heap " + hex(saveCand.address)) + "</code> as uint8 (not confirmed until it flips in-game)."
             + (saveCand.rva != null ? "" : " Save runs a pointer scan for a static chain (can take a while).")
             + " Then reload the save and watch LIVE VALUES.",
           [{ label: "SAVE " + offLabel(saveCand), cls: "go", run: () => $("btn-save").click() }]);
@@ -1973,7 +2060,7 @@ function renderCapture() {
     }
   } else if (!(st?.tools && st.tools.ok)) {
     setNext("warn", "Install war before SAVE DIFF",
-      "DIFF SAVES needs <b>whatisaphone/war</b> to decode Warmastered <code>.sav</code> files. "
+      "COMPARE SAVES needs <b>whatisaphone/war</b> to decode Warmastered <code>.sav</code> files. "
       + "Use the <b>SETUP</b> card → <b>INSTALL WAR</b> (Rust + git), or copy the commands. "
       + "<b>Warmastered x64 only</b> — do not map on the 2016 32-bit build.",
       [
@@ -1992,14 +2079,14 @@ function renderCapture() {
       setNext("warn", hidden ? ("No " + kind + " row — " + hidden + " other flags hidden") : "No Triggered / Destroyed / Open change",
         hidden ? "MATCH hides doors and breakables. Click ALL or DESTROYED / OPEN to inspect them." : "Those slots may be the same, or the object did not write a WorldObject.");
     } else if (pick) {
-      setNext("ok", "Press SAVE IDENTITY",
+      setNext("ok", "Press SAVE MAPPING",
         esc(loc.label) + " is <code>" + esc((pick.name ? pick.name + " · " : "") + pick.world + " r=" + pick.region_id + " L=" + pick.layer_id + " obj=" + pick.object_id) + "</code>"
           + (hidden ? ". " + hidden + " other flags hidden." : ".")
           + (saveDiff.reversed ? " Slots look reversed — SWAP if you meant closed→open." : ""),
-        [{ label: "SAVE IDENTITY", cls: "go", run: () => $("btn-save-obj").click() }]);
+        [{ label: "SAVE MAPPING", cls: "go", run: () => $("btn-save-obj").click() }]);
     } else {
       setNext("warn", flags.length + " " + kind + " row(s) — click one",
-        "MATCH shows " + kind + " persist only. ALL unhides Destroyed / Open. Then SAVE IDENTITY.");
+        "MATCH shows " + kind + " persist only. ALL unhides Destroyed / Open. Then SAVE MAPPING.");
     }
   } else if (loc.identified && !loc.mapped) {
     setNext("ok", "Keen identity saved",
@@ -2018,7 +2105,7 @@ function renderCapture() {
         + " · <b>Warmastered x64</b>.<br>"
         + "<b>1.</b> In-game: save while this " + talk.kind + " is still <b>" + talk.closed + "</b> (note the slot).<br>"
         + "<b>2.</b> " + talk.openVerb + " it, then save in a <b>different</b> slot. Game can be closed after.<br>"
-        + "<b>3.</b> Set CLOSED / OPENED above → <b>DIFF SAVES</b> → click the matching row → <b>SAVE IDENTITY</b>.<br>"
+        + "<b>3.</b> Set CLOSED / OPENED above → <b>COMPARE SAVES</b> → click the matching row → <b>SAVE MAPPING</b>.<br>"
         + "Do not use the 2016 32-bit build. RAM DUMP / DLL stay locked until identity exists.");
   }
 }
@@ -2052,13 +2139,15 @@ function armCapture(kind) {
   if (!loc) return;
   if (!loc.identified && !loc.mapped) {
     setNext("warn", "Blocked — SAVE DIFF first",
-      "<b>" + esc(loc.label) + "</b> has no Keen object yet. Finish SAVE DIFF → SAVE IDENTITY before RAM dumps.",
+      "<b>" + esc(loc.label) + "</b> has no Keen object yet. Finish SAVE DIFF → SAVE MAPPING before RAM dumps.",
       [{ label: "GO TO SAVE DIFF", cls: "primary", run: () => setWork("diff") }]);
     return;
   }
   const step = kind === "baseline" ? 2 : 3;
+  const id = loc.id;
   runStep(step, "arm-" + kind, async () => {
-    const data = await post("/api/capture/arm", { id: loc.id, kind });
+    const data = await post("/api/capture/arm", { id, kind });
+    if ((selected() && selected().id) !== id) return;  // moved on mid-arm
     st.capture = data.capture;
     if (kind === "baseline") {
       pickAddr = null;
@@ -2114,8 +2203,8 @@ function currentSav() {
   syncSavFields();
 }
 function syncSavFields() {
-  if ($("sav-path") && ui.savPath && $("sav-path").value !== ui.savPath) $("sav-path").value = ui.savPath;
-  if ($("sav-path-saves") && ui.savPath && $("sav-path-saves").value !== ui.savPath) $("sav-path-saves").value = ui.savPath;
+  setField($("sav-path"), ui.savPath);
+  setField($("sav-path-saves"), ui.savPath);
   if ($("sav-userid") && ui.userid && !$("sav-userid").value) $("sav-userid").value = ui.userid;
   if ($("sav-out") && ui.savPath && !$("sav-out").value) {
     const base = ui.savPath.replace(/^.*[\\/]/, "") || "svd_fmt_0_0.sav";
@@ -2132,20 +2221,23 @@ $("btn-slots").onclick = () => {
 $("btn-slots-saves").onclick = () => {
   ui.savPath = $("sav-path-saves").value.trim();
   savePrefs();
+  bumpFlow();
   syncSavFields();
   loadSavSlots();
 };
 $("sav-path-saves").addEventListener("change", () => {
   ui.savPath = $("sav-path-saves").value.trim();
   savePrefs();
+  bumpFlow();
   syncSavFields();
 });
 $("sav-userid").addEventListener("change", () => {
   ui.userid = $("sav-userid").value.trim();
   savePrefs();
+  bumpFlow();
   previewInstall();
 });
-$("sav-install-src").addEventListener("change", previewInstall);
+$("sav-install-src").addEventListener("change", () => { bumpFlow(); previewInstall(); });
 $("btn-brief-saves").onclick = () => {
   ui.savPath = $("sav-path-saves").value.trim() || ui.savPath;
   savePrefs();
@@ -2296,9 +2388,21 @@ $("btn-export-after").onclick = () => exportOne(Number($("slot-after").value));
 $("sav-path").addEventListener("change", () => {
   ui.savPath = $("sav-path").value.trim();
   savePrefs();
+  bumpFlow();
+  invalidateSaveDiff();
 });
-$("slot-before").addEventListener("change", () => { ui.slotBefore = Number($("slot-before").value); savePrefs(); });
-$("slot-after").addEventListener("change", () => { ui.slotAfter = Number($("slot-after").value); savePrefs(); });
+$("slot-before").addEventListener("change", () => {
+  ui.slotBefore = Number($("slot-before").value);
+  savePrefs();
+  bumpFlow();
+  invalidateSaveDiff();
+});
+$("slot-after").addEventListener("change", () => {
+  ui.slotAfter = Number($("slot-after").value);
+  savePrefs();
+  bumpFlow();
+  invalidateSaveDiff();
+});
 $("btn-swap-slots").onclick = () => {
   const b = $("slot-before"), a = $("slot-after");
   const tmp = b.value;
@@ -2307,6 +2411,9 @@ $("btn-swap-slots").onclick = () => {
   ui.slotBefore = Number(b.value);
   ui.slotAfter = Number(a.value);
   savePrefs();
+  bumpFlow();
+  invalidateSaveDiff();
+  renderCapture();
 };
 $("btn-war-check").onclick = async () => {
   try {
@@ -2366,10 +2473,13 @@ $("btn-save-diff").onclick = () => {
   ui.slotBefore = Number($("slot-before").value);
   ui.slotAfter = Number($("slot-after").value);
   savePrefs();
+  const e = flowEpoch;
+  const id = loc.id;
   runStep("s2", "save-diff", async () => {
     const data = await post("/api/save-diff", {
-      id: loc.id, path: ui.savPath, before: ui.slotBefore, after: ui.slotAfter
+      id, path: ui.savPath, before: ui.slotBefore, after: ui.slotAfter
     });
+    if (e !== flowEpoch || (selected() && selected().id) !== id) return;  // stale: slots/path/target changed
     saveDiff = data;
     pickObj = data.pick || null;
     saveView = "match";
@@ -2387,13 +2497,15 @@ $("btn-save-obj").onclick = () => {
   const loc = selected();
   const pick = pickObj || saveDiff?.pick;
   if (!loc || !pick) return;
+  const id = loc.id;
   runStep("s3", "save-obj", async () => {
-    const data = await post("/api/save-diff/save", { id: loc.id, ...pick });
+    const data = await post("/api/save-diff/save", { id, ...pick });
+    if ((selected() && selected().id) !== id) { await loadCatalog(); return; }  // moved on mid-save
     pickObj = null;
     saveDiff = null;
     log("SAVE", data.action + " " + data.entry.id + " Keen " + JSON.stringify(data.entry.save_object));
     await loadCatalog();
-    setMsg("s3", "ok", "Saved Keen identity. RAM offset still needed for AP.");
+    setMsg("s3", "ok", "Saved Keen mapping. RAM offset still needed for AP.");
   });
 };
 
@@ -2402,14 +2514,16 @@ $("btn-game-data").onclick = () => {
   if (!loc) return;
   const name = window.prompt("Keen object Name from game_data (Chests.json / Artifacts.json):", "");
   if (!name) return;
+  const id = loc.id;
   runStep("s3", "identify-gamedata", async () => {
-    const data = await post("/api/identify-from-name", { id: loc.id, object: name.trim() });
+    const data = await post("/api/identify-from-name", { id, object: name.trim() });
+    if ((selected() && selected().id) !== id) { await loadCatalog(); return; }
     pickObj = null;
     saveDiff = null;
     log("SAVE", data.action + " " + data.entry.id + " Keen " + JSON.stringify(data.entry.save_object));
     await loadCatalog();
     const src = data.entry.save_object && data.entry.save_object.source ? data.entry.save_object.source : "game_data";
-    setMsg("s3", "ok", "Saved identity from " + src + ". RAM offset still needed for AP.");
+    setMsg("s3", "ok", "Saved mapping from " + src + ". RAM offset still needed for AP.");
   });
 };
 
@@ -2419,8 +2533,9 @@ $("btn-save").onclick = () => {
   if (!loc || !cap) return;
   const cands = candidates(cap);
   const address = cands.length === 1 ? cands[0].address : pickAddr;
+  const id = loc.id;
   runStep(4, "save", async () => {
-    const data = await post("/api/capture/save", { id: loc.id, address });
+    const data = await post("/api/capture/save", { id, address });
     st.capture = data.capture;
     pickAddr = null;
     stepMsg = {};
@@ -2464,8 +2579,8 @@ function renderWatches() {
     const val = live ? w.value : (w.verified ?? "—");
     const fresh = live && w.changed_at && now - w.changed_at < 1.6;
     const meta = live
-      ? (w.prev != null ? "was " + w.prev : "steady")
-      : s.attached ? "unreadable — bad offset or pointer?" : (w.verified != null ? "last seen" : "no value yet");
+      ? ("observed" + (w.prev != null ? " · was " + w.prev : " · steady"))
+      : s.attached ? "unreadable — bad offset or pointer?" : (w.verified != null ? "verified · last seen" : "stale — no value yet");
     return `<div class="watch${w.id === ui.sel ? " sel" : ""}${fresh ? " flash" : ""}" data-tip="${esc(w.label)}\n${esc(w.category)} · ${esc(w.dtype)} · ${esc(w.offset)}">
       <span class="name">${esc(w.label)}</span><span class="val${live ? "" : " stale"}">${esc(val)}</span>
       <div class="meta"><span>${esc(w.category)}${w.region ? " · " + esc(w.region) : ""}</span><span>${esc(meta)}</span></div>
@@ -2565,8 +2680,8 @@ function renderDllStatus(s) {
   setHTML(
     $("dll-mode-note"),
     mode === "live"
-      ? "LIVE — AP " + esc(ap.detail || "set ap_config.json") + ". Open chests in-game only."
-      : "TEST — no AP. Host → launch game → inject. SIMULATE is optional."
+      ? "LIVE — ADVANCED. AP " + esc(ap.detail || "set ap_config.json") + ". INJECT sends real Archipelago LocationChecks; a check is only server-credited after AP confirms it. Open chests in-game only."
+      : "TEST — no Archipelago. Host → launch game → inject. SIMULATE produces a simulated open (never credited to AP)."
   );
   const lamps = [
     {
@@ -2650,7 +2765,7 @@ function renderDllStatus(s) {
         row = {
           ...st,
           title: "Open " + focus.label + " in-game",
-          hint: "No Keen identity yet — SAVE IDENTITY on SAVE DIFF first.",
+          hint: "No Keen identity yet — SAVE MAPPING on SAVE DIFF first.",
         };
       } else {
         row = {
@@ -2846,6 +2961,9 @@ $("tab-md").onclick = () => showPreviewTab("md");
 /* ---------- controls ---------- */
 $("pane-checks").onclick = () => setPane("checks");
 $("pane-items").onclick = () => setPane("items");
+$("nav-map").onclick = () => { setPane("checks"); setWork("diff"); };
+$("nav-saves").onclick = () => { setPane("checks"); setWork("saves"); };
+$("nav-dll").onclick = () => { setPane("checks"); setWork("dll"); };
 $("work-tab-diff").onclick = () => setWork("diff");
 $("work-tab-ram").onclick = () => {
   const loc = selected();
@@ -2853,7 +2971,7 @@ $("work-tab-ram").onclick = () => {
     const ok = window.confirm(
       loc.label + " has no Keen identity yet.\n\n"
       + "RAM DUMP without SAVE DIFF is refused — a 34 MB .data diff never finds the flag.\n\n"
-      + "Open RAM DUMP anyway? (Buttons stay locked until you SAVE IDENTITY.)"
+      + "Open RAM DUMP anyway? (Buttons stay locked until you SAVE MAPPING.)"
     );
     if (!ok) return;
   }
