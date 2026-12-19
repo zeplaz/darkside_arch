@@ -11,18 +11,18 @@ pip install -r requirements-dev.txt
 python -m tools dashboard
 ```
 
-**Open [the dedicated playtest page](http://127.0.0.1:8765/test).** The dashboard initially opens the mapping tools; either use the direct link or click **Playtest** in the top-right header next to **? HELP** and **RELOAD**.
+**Open [the dedicated playtest page](http://127.0.0.1:8765/test).** The dashboard initially opens the mapping tools; either use the direct link or click **PLAYTEST** in the main navigation.
 
-Use **Warmastered Steam x64**. Back up your save and use spare manual slots. No AP connection or world edits. For DLL tests use **TEST**, never LIVE. If WAR is red, open **SAVE DIFF → INSTALL WAR** first.
+Use **Warmastered Steam x64**. Back up your save and use spare manual slots. No AP connection or world edits. For DLL tests use **TEST**, never LIVE. If WAR is missing, open **Location Checks → Identify from Saves → Install WAR** first.
 
 | Step | What to do |
 |------|------------|
 | Select chest | Search any world chest by name/region. Identified chests can be checked; unidentified ones provide save-diff candidates. |
-| DLL | Mark evidence window, use Mapping tools → DLL LAB → TEST, build/start/inject, then collect evidence. Mark another window before opening the chest. |
-| RAM | Capture baseline near the unopened identified chest, open it, then **Compare RAM**. Repeat without opening for an idle control. |
-| Save diff | Save before and after opening in different slots, refresh, select the slots and compare. Repeat on a non-hotel chest. |
+| DLL | Open **DLL checks**, choose **First injection**, follow the instructions in DLL Lab (TEST), then collect evidence. Choose **Open chest** before opening. |
+| RAM | Open **Live memory**, choose **Open chest** near an unopened identified chest, perform the action, then **Compare memory now**. Repeat with **Idle control**. |
+| Save diff | Open **Chest saves**, save before/after in different slots, refresh, click Before and After slot buttons, then **Check chest opened**. Repeat on a non-hotel chest. |
 | Souls / restart | Check HUD at Start, Earn, Spend, Idle, Reload, then fully exit and relaunch for Restart. Reinject DLL in TEST mode and collect new evidence. |
-| Report | **Copy report**, including skipped tests or errors. Keep this tab open across restarts. |
+| Report | **Copy complete report**, including skipped tests or errors. Keep this tab open across restarts. |
 
 Save/HUD matches are separate from RAM candidates, DLL observations and actual AP delivery. Candidate-only results are not confirmation.
 

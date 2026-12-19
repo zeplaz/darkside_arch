@@ -13,14 +13,16 @@ It is a workspace for writing [targets.json](../targets.json). Player runtimes a
 
 **Target build:** Darksiders **Warmastered** Steam **x64** only. Do not SAVE DIFF / inject on the 2016 32-bit retail game.
 
-Center **WORK MODE** bar switches the middle panel. Header pill **WAR** must be green before DIFF SAVES (install from the SAVE DIFF setup card if missing). DLL checklist rows are tinted **DONE** / **PENDING** / **BLOCKED**.
+Use the top navigation to choose a separate workspace. Location Checks has two steps: **Identify from Saves** and **Find Live Flag**. Item/stat mapping is independent of chest detection. WAR must be ready before save comparison; check Diagnostics or install it from Identify from Saves.
 
-| Tab | Does | Writes |
-|-----|------|--------|
-| **SAVE DIFF** | Two in-game slots → which Keen WorldObject this AP name is | `save_object` only. Row stays disabled. |
-| **RAM DUMP** | Closed then open F8 → live 0→1 byte | RAM `offsets` (mem path). |
-| **SAVES** | Decode / encode (JSON + UserId), copy into Steam | Files under `saves/decoded/`, `saves/edited/`, then Steam remote. |
-| **DLL LAB** | **TEST** / **LIVE** host + build + inject | Nothing in `targets.json` from this tab. |
+| Workspace | Purpose | Writes |
+|-----------|---------|--------|
+| **LOCATION CHECKS → IDENTIFY FROM SAVES** | Find the Keen object identity. | `save_object` only. |
+| **LOCATION CHECKS → FIND LIVE FLAG** | Capture RAM before/after to find a live flag. | RAM offsets only when saved. |
+| **ITEMS & STATS** | Inventory and HUD stat mapping, filtered live values, optional selected-target test write. | Only explicit mapping or advanced actions. |
+| **SAVE FILES** | Inspect/encode/install Steam saves. No location selection. | Explicit save-tool actions. |
+| **DLL LAB** | TEST or LIVE host, build, inject. | No target mappings. |
+| **PLAYTEST** | Sacha's action-by-action test evidence. | No mappings or AP deliveries. |
 
 ### DLL LAB
 
@@ -42,7 +44,7 @@ Pick the AP name here. Never type labels — they must match [WORLD.md](WORLD.md
 - Chest loot: health / currency / wrath / lifestone / key / rare (from vanilla item)
 - Sort: name, AP id, status, loot
 
-**ITEM WRITES** is inventory / stats / goal (HUD `scan`), not chests. A mapped row gets a **TEST WRITE** box: **TEST** fills a sensible value, **WRITE** pokes it into the running game (mem path, no DLL) so you can confirm the offset before trusting it. In a real run those bytes are written automatically by `runtime.mem` / `runtime.dll` when the item arrives — the box is for verifying and debugging offsets, not for normal play. CLI equivalent: `python -m tools poke --id soul_count --value 10000`.
+**ITEMS & STATS** is inventory / stats / goal (HUD `scan`), not chests. A mapped row gets a **TEST WRITE** box: **TEST** fills a sensible value, **WRITE** pokes it into the running game (mem path, no DLL) so you can confirm the offset before trusting it. In a real run those bytes are written automatically by `runtime.mem` / `runtime.dll` when the item arrives — the box is for verifying and debugging offsets, not for normal play. CLI equivalent: `python -m tools poke --id soul_count --value 10000`.
 
 ## SAVE DIFF — identify
 

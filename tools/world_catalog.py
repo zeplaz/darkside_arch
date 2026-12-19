@@ -92,6 +92,11 @@ def _ingest_region_payload(
     seen: dict[str, WorldLocation],
     overwrite: bool,
 ) -> None:
+    if isinstance(payload, dict):
+        # Sacha's December world uses region names as object keys, while
+        # the legacy world and our proposed hotel overlay use a list.
+        payload = [{**region, "name": name} for name, region in payload.items()
+                   if isinstance(region, dict)]
     if not isinstance(payload, list):
         return
     for region in payload:

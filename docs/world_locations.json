@@ -3,6 +3,2958 @@
   "source": "worlds/darksiders/data",
   "locations": [
     {
+      "name": "Abaddon defeated",
+      "ap_id": 0,
+      "region": "Abaddon The Destroyer",
+      "kind": "goal",
+      "vanilla_item": "Victory",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Abaddon The Destroyer defeated",
+      "ap_id": 19018,
+      "region": "Abaddon The Destroyer",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Abyssal Gladiator defeated",
+      "ap_id": 19009,
+      "region": "Abyssal Gladiator",
+      "kind": "location",
+      "vanilla_item": "Ruin",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Abyssal Rider defeated",
+      "ap_id": 18009,
+      "region": "Abyssal Rider",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Abyssal Rider executed",
+      "ap_id": 18010,
+      "region": "Abyssal Rider",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Angel Champion defeated",
+      "ap_id": 18002,
+      "region": "Angel Champion",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Angel Champion executed",
+      "ap_id": 18003,
+      "region": "Angel Champion",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Anvil's Ford Reforge the Blade",
+      "ap_id": 3,
+      "region": "Anvil's Ford",
+      "kind": "location",
+      "vanilla_item": "Armageddon Blade",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Access Tunnel Chest Blocked by Ice",
+      "ap_id": 1,
+      "region": "Anvil's Ford Access Tunnel",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Challenge Area Chest Blocked by Ice near Entrance",
+      "ap_id": 4,
+      "region": "Anvil's Ford Challenge Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Challenge Area Chest before Toss",
+      "ap_id": 5,
+      "region": "Anvil's Ford Challenge Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Challenge Area Chest after Toss",
+      "ap_id": 6,
+      "region": "Anvil's Ford Challenge Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Challenge Area Chest Elevator Shaft",
+      "ap_id": 7,
+      "region": "Anvil's Ford Challenge Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Challenge Area Central Chest after Demonic Growth",
+      "ap_id": 8,
+      "region": "Anvil's Ford Challenge Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Challenge Area West Chest after Demonic Growth",
+      "ap_id": 9,
+      "region": "Anvil's Ford Challenge Area",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Challenge Area West Platform Chest",
+      "ap_id": 10,
+      "region": "Anvil's Ford Challenge Area",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Challenge Area Chest Blocked by Ice near Uriel",
+      "ap_id": 11,
+      "region": "Anvil's Ford Challenge Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Challenge Area Ulthane outscored",
+      "ap_id": 12,
+      "region": "Anvil's Ford Challenge Area",
+      "kind": "location",
+      "vanilla_item": "Combat Lore",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Challenge Area Uriel Arena Fountain Chest",
+      "ap_id": 14,
+      "region": "Anvil's Ford Challenge Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Anvil Ford"
+    },
+    {
+      "name": "Anvil's Ford Uriel defeated",
+      "ap_id": 19004,
+      "region": "Anvil's Ford Uriel",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Anvil's Ford Wicked K defeated",
+      "ap_id": 19019,
+      "region": "Anvil's Ford Wicked K",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Armored Phantom Guard defeated",
+      "ap_id": 18037,
+      "region": "Armored Phantom Guard",
+      "kind": "armor",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Armored Phantom Guard executed",
+      "ap_id": 18038,
+      "region": "Armored Phantom Guard",
+      "kind": "armor",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Ashlands Access Tunnel Chest by Goremaw",
+      "ap_id": 100,
+      "region": "Ashlands Access Tunnel 1",
+      "kind": "chest",
+      "vanilla_item": "Carnage",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Access Tunnel Three Goremaws North Chest",
+      "ap_id": 101,
+      "region": "Ashlands Access Tunnel 1",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Access Tunnel Above Three Goremaws Chest",
+      "ap_id": 102,
+      "region": "Ashlands Access Tunnel 1",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Access Tunnel Chest Blocked by Ice",
+      "ap_id": 103,
+      "region": "Ashlands Access Tunnel 2",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Cave Underwater Artifact",
+      "ap_id": 108,
+      "region": "Ashlands Cave Area",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Cave North of First Goremaw Chest",
+      "ap_id": 109,
+      "region": "Ashlands Cave Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Chest up the Ramp",
+      "ap_id": 104,
+      "region": "Ashlands Central Tower Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Central Tower Middle Floor Chest",
+      "ap_id": 105,
+      "region": "Ashlands Central Tower Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Central Tower Top Floor Chest",
+      "ap_id": 131,
+      "region": "Ashlands Central Tower Top Floor",
+      "kind": "chest",
+      "vanilla_item": "Abyssal Armor Piece",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands East Island Chest",
+      "ap_id": 129,
+      "region": "Ashlands East Island",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Goremaw Tunnel Elevated Platform Chest",
+      "ap_id": 110,
+      "region": "Ashlands Goremaw Tunnel",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Goremaw Tunnel East Chest",
+      "ap_id": 111,
+      "region": "Ashlands Goremaw Tunnel",
+      "kind": "chest",
+      "vanilla_item": "Strife's Offering",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands North east Cliff Artifact",
+      "ap_id": 130,
+      "region": "Ashlands North East Cliff",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Northern Edge behind Wood Pillars Chest",
+      "ap_id": 112,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands North Chest Blocked by Ice",
+      "ap_id": 113,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands First Berzerker Arena Chest",
+      "ap_id": 114,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands passed Ash Titan Chest",
+      "ap_id": 115,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Second Berzerker East Arena Chest",
+      "ap_id": 116,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Second Berzerker West Arena Chest",
+      "ap_id": 117,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands First Shooter Sequence under Stairs Chest",
+      "ap_id": 118,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands First Shooter Sequence before Drawbridge Chest",
+      "ap_id": 119,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands First Shooter Sequence Final Chest",
+      "ap_id": 120,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Gladiator Arena East Chest",
+      "ap_id": 121,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Gladiator Arena West Chest",
+      "ap_id": 122,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Gladiator Arena Exit Chest",
+      "ap_id": 124,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands North of Ash titan Chest",
+      "ap_id": 125,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Second Shooter Sequence South Chest",
+      "ap_id": 126,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Second Shooter Sequence North Chest",
+      "ap_id": 127,
+      "region": "Ashlands Northern Edge",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Second Shooter Sequence underwater Artifact",
+      "ap_id": 128,
+      "region": "Ashlands Northern Edge",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands Armageddon Blade Shard",
+      "ap_id": 132,
+      "region": "Ashlands West Cliff",
+      "kind": "location",
+      "vanilla_item": "Armageddon Blade Shard",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands West Tower Middle Floor Chest",
+      "ap_id": 106,
+      "region": "Ashlands West Tower Area",
+      "kind": "chest",
+      "vanilla_item": "Empty Vessel",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashlands West Tower under North Drill Artifact",
+      "ap_id": 107,
+      "region": "Ashlands West Tower Area",
+      "kind": "artifact",
+      "vanilla_item": "Overlord Artifact",
+      "in_ap": true,
+      "area": "Ashlands"
+    },
+    {
+      "name": "Ashworm defeated",
+      "ap_id": 18006,
+      "region": "Ashworm",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Ashworm executed",
+      "ap_id": 18007,
+      "region": "Ashworm",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Ashworm Baby defeated",
+      "ap_id": 18008,
+      "region": "Ashworm Baby",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Azure Grappleclaw defeated",
+      "ap_id": 18041,
+      "region": "Azure Grappleclaw",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Azure Grappleclaw executed",
+      "ap_id": 18042,
+      "region": "Azure Grappleclaw",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Black Throne Below Central Hub Chest",
+      "ap_id": 237,
+      "region": "Black Throne Boss Room",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne East Beam",
+      "ap_id": 0,
+      "region": "Black Throne East Guardian Fifth Floor",
+      "kind": "event",
+      "vanilla_item": "East Beam",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne East Guardian Exterior Left Chest",
+      "ap_id": 202,
+      "region": "Black Throne East Guardian First Floor",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne East Guardian Exterior Right Chest",
+      "ap_id": 203,
+      "region": "Black Throne East Guardian First Floor",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Chained Cube Area Left of Entrance Chest",
+      "ap_id": 204,
+      "region": "Black Throne East Guardian First Floor",
+      "kind": "cube",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Chained Cube Area Right of Entrance Chest",
+      "ap_id": 205,
+      "region": "Black Throne East Guardian First Floor",
+      "kind": "cube",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Chained Cube",
+      "ap_id": 206,
+      "region": "Black Throne East Guardian First Floor",
+      "kind": "cube",
+      "vanilla_item": "Voidwalker",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne before East Guardian Left Chest",
+      "ap_id": 209,
+      "region": "Black Throne East Guardian Fourth Floor",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne before East Guardian Right Chest",
+      "ap_id": 210,
+      "region": "Black Throne East Guardian Fourth Floor",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Over the Portal Chest",
+      "ap_id": 207,
+      "region": "Black Throne East Guardian Second Floor",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Third Floor Chest",
+      "ap_id": 208,
+      "region": "Black Throne East Guardian Third Floor",
+      "kind": "chest",
+      "vanilla_item": "Fury's Embrace",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne East Path above Entrance Chest",
+      "ap_id": 200,
+      "region": "Black Throne East Path",
+      "kind": "chest",
+      "vanilla_item": "Map",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne East Path End of First Room Chest",
+      "ap_id": 201,
+      "region": "Black Throne End of First Room",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Last Beam",
+      "ap_id": 0,
+      "region": "Black Throne Last Guardian",
+      "kind": "event",
+      "vanilla_item": "Last Beam",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Last Guardian Exterior Left Chest",
+      "ap_id": 233,
+      "region": "Black Throne Last Guardian",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Last Guardian Exterior Right Chest",
+      "ap_id": 234,
+      "region": "Black Throne Last Guardian",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Last Guardian Entrance Chest",
+      "ap_id": 235,
+      "region": "Black Throne Last Guardian",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Last Guardian Artifact",
+      "ap_id": 236,
+      "region": "Black Throne Last Guardian",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Last Path Gauntlet Left Chest",
+      "ap_id": 228,
+      "region": "Black Throne Last Path",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Last Path Gauntlet Right Chest",
+      "ap_id": 229,
+      "region": "Black Throne Last Path",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Last Path Gauntlet Artifact",
+      "ap_id": 230,
+      "region": "Black Throne Last Path",
+      "kind": "artifact",
+      "vanilla_item": "Champion Artifact",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Last Path West Chest above Gauntlet",
+      "ap_id": 231,
+      "region": "Black Throne Last Path",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne Last Path South Chest above Gauntlet",
+      "ap_id": 232,
+      "region": "Black Throne Last Path",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Beam",
+      "ap_id": 0,
+      "region": "Black Throne North Guardian",
+      "kind": "event",
+      "vanilla_item": "North Beam",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Guardian Alcove Chest",
+      "ap_id": 219,
+      "region": "Black Throne North Guardian",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Guardian Alcove Blocked by Ice Chest",
+      "ap_id": 220,
+      "region": "Black Throne North Guardian",
+      "kind": "chest",
+      "vanilla_item": "Hoardseeker",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Guardian High Above Chest",
+      "ap_id": 221,
+      "region": "Black Throne North Guardian",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Guardian Downstairs Chest",
+      "ap_id": 222,
+      "region": "Black Throne North Guardian",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Path West Alcove Chest",
+      "ap_id": 211,
+      "region": "Black Throne North Path",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Path Central Platform Chest",
+      "ap_id": 212,
+      "region": "Black Throne North Path",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Guardian Exterior Left Chest",
+      "ap_id": 213,
+      "region": "Black Throne North Path",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Guardian Exterior Middle Chest",
+      "ap_id": 214,
+      "region": "Black Throne North Path",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Guardian Exterior Right Chest",
+      "ap_id": 215,
+      "region": "Black Throne North Path",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Guardian Collapsible Pit Chest",
+      "ap_id": 216,
+      "region": "Black Throne North Path",
+      "kind": "chest",
+      "vanilla_item": "Black Throne Beholder Key",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Guardian Left of Beholder Chest",
+      "ap_id": 217,
+      "region": "Black Throne North Path",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne North Guardian Right of Beholder Chest",
+      "ap_id": 218,
+      "region": "Black Throne North Path",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne SW Loop Left of Entrance Chest",
+      "ap_id": 223,
+      "region": "Black Throne SW Loop",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne SW Loop Artifact",
+      "ap_id": 224,
+      "region": "Black Throne SW Loop",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne SW Loop High above Chest",
+      "ap_id": 225,
+      "region": "Black Throne SW Loop",
+      "kind": "chest",
+      "vanilla_item": "Black Throne Beholder Key",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne SW Loop West Alcove Chest",
+      "ap_id": 226,
+      "region": "Black Throne SW Loop",
+      "kind": "chest",
+      "vanilla_item": "Abyssal Armor Piece",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Black Throne SW Loop after Portals Chest",
+      "ap_id": 227,
+      "region": "Black Throne SW Loop",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Black Throne"
+    },
+    {
+      "name": "Broken Stairs Access Tunnel Chest",
+      "ap_id": 4000,
+      "region": "Broken Stairs Access Tunnel Highway Tunnel",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs Artifact Blocked by Ice",
+      "ap_id": 4001,
+      "region": "Broken Stairs Access Tunnel Lower Level",
+      "kind": "artifact",
+      "vanilla_item": "Champion Artifact",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs Bottom Floor of Last Building Chest",
+      "ap_id": 4009,
+      "region": "Broken Stairs East Building Bottom Floor",
+      "kind": "chest",
+      "vanilla_item": "Broken Stairs Beholder Key",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs Middle Floor of Last Building Chest",
+      "ap_id": 4008,
+      "region": "Broken Stairs East Building Middle Floor",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs Armageddon Anvil",
+      "ap_id": 0,
+      "region": "Broken Stairs East Building Rooftop",
+      "kind": "event",
+      "vanilla_item": "Armageddon Anvil",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs Armageddon Blade Shard",
+      "ap_id": 4010,
+      "region": "Broken Stairs East Building Rooftop",
+      "kind": "location",
+      "vanilla_item": "Armageddon Blade Shard",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs Chest near Vulgrim",
+      "ap_id": 4002,
+      "region": "Broken Stairs Main Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs Chest inside Building",
+      "ap_id": 4003,
+      "region": "Broken Stairs Main Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs Artifact",
+      "ap_id": 4004,
+      "region": "Broken Stairs Main Area",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs under Billboard Chest",
+      "ap_id": 4007,
+      "region": "Broken Stairs Rooftops",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs Chest after Waterway",
+      "ap_id": 4005,
+      "region": "Broken Stairs Subway Underwater Cave",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broken Stairs Chest at Highway's end",
+      "ap_id": 4006,
+      "region": "Broken Stairs Y Shaped Highway",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Broken Stairs"
+    },
+    {
+      "name": "Broodling defeated",
+      "ap_id": 18011,
+      "region": "Broodling",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Broodling executed",
+      "ap_id": 18012,
+      "region": "Broodling",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Iron Canopy Broodmother defeated",
+      "ap_id": 0,
+      "region": "Broodmother",
+      "kind": "event",
+      "vanilla_item": "Spider defeated",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Broodmother defeated",
+      "ap_id": 19012,
+      "region": "Broodmother",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Caster defeated",
+      "ap_id": 18015,
+      "region": "Caster",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Caster executed",
+      "ap_id": 18016,
+      "region": "Caster",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Choking Grounds South Down the Stairs Chest",
+      "ap_id": 503,
+      "region": "Choking Grounds",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds North of Vulgrim Artifact",
+      "ap_id": 504,
+      "region": "Choking Grounds",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds North of Cemetery Chest",
+      "ap_id": 505,
+      "region": "Choking Grounds",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds NE South of the Ramp Chest",
+      "ap_id": 506,
+      "region": "Choking Grounds",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Destroy Gravestones with Crosses Secret Chest",
+      "ap_id": 513,
+      "region": "Choking Grounds",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Aerial Brawl Reward",
+      "ap_id": 514,
+      "region": "Choking Grounds",
+      "kind": "location",
+      "vanilla_item": "Block Counter",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Speed Brawl Reward",
+      "ap_id": 515,
+      "region": "Choking Grounds",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds The Gory End Reward",
+      "ap_id": 516,
+      "region": "Choking Grounds",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Venomous Reward",
+      "ap_id": 517,
+      "region": "Choking Grounds",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Free the Tormented Warden",
+      "ap_id": 518,
+      "region": "Choking Grounds",
+      "kind": "location",
+      "vanilla_item": "Ravager",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Access Tunnel Lava River Chest",
+      "ap_id": 500,
+      "region": "Choking Grounds Access Tunnel Lava River Bed",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Portal Above Chest",
+      "ap_id": 0,
+      "region": "Choking Grounds Access Tunnel Lower Area",
+      "kind": "event",
+      "vanilla_item": "Choking Grounds Portal Above Chest",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Portal After Demonic Growth",
+      "ap_id": 0,
+      "region": "Choking Grounds Access Tunnel Middle Area",
+      "kind": "event",
+      "vanilla_item": "Choking Grounds Portal After Demonic Growth",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Access Tunnel Chest behind Portals",
+      "ap_id": 501,
+      "region": "Choking Grounds Access Tunnel Portal Chest Area",
+      "kind": "chest",
+      "vanilla_item": "Empty Vessel",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds 2nd Floor of North Building Chest",
+      "ap_id": 508,
+      "region": "Choking Grounds North Building 2nd Floor",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Top Floor of North Building Chest Blocked by Ice",
+      "ap_id": 509,
+      "region": "Choking Grounds North Building 3rd Floor",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Top Floor of North Building Chest",
+      "ap_id": 510,
+      "region": "Choking Grounds North Building 3rd Floor",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds North Building Rare Chest",
+      "ap_id": 511,
+      "region": "Choking Grounds North Building 4th Floor",
+      "kind": "chest",
+      "vanilla_item": "Empty Vessel",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Bottom Floor of North Building Chest",
+      "ap_id": 507,
+      "region": "Choking Grounds North Building Bottom Floor",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Armageddon Anvil",
+      "ap_id": 0,
+      "region": "Choking Grounds North Building Top Floor",
+      "kind": "event",
+      "vanilla_item": "Armageddon Anvil",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Armageddon Blade Shard",
+      "ap_id": 512,
+      "region": "Choking Grounds North Building Top Floor",
+      "kind": "location",
+      "vanilla_item": "Armageddon Blade Shard",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds South in Sarcophagus Artifact",
+      "ap_id": 502,
+      "region": "Choking Grounds Under Sarcophagus",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Choking Grounds"
+    },
+    {
+      "name": "Choking Grounds Wicked K defeated",
+      "ap_id": 19020,
+      "region": "Choking Grounds Wicked K",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Conscript defeated",
+      "ap_id": 18057,
+      "region": "Conscript",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Conscript executed",
+      "ap_id": 18058,
+      "region": "Conscript",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Crossroads East Crater Chest",
+      "ap_id": 6011,
+      "region": "Crossroads East Crater",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads West of Library Chest",
+      "ap_id": 6000,
+      "region": "Crossroads Main Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads North Building Chest",
+      "ap_id": 6001,
+      "region": "Crossroads Main Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads Back Alley Chest",
+      "ap_id": 6002,
+      "region": "Crossroads Main Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads Back Alley Downstairs Chest",
+      "ap_id": 6003,
+      "region": "Crossroads Main Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads Secret Chest Destroy Fire Hydrants",
+      "ap_id": 6004,
+      "region": "Crossroads Main Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads Visit Vulgrim",
+      "ap_id": 6006,
+      "region": "Crossroads Main Area",
+      "kind": "location",
+      "vanilla_item": "Serpent Holes to Crossroads",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads Chest Behind Crystall Wall",
+      "ap_id": 6010,
+      "region": "Crossroads Main Area",
+      "kind": "chest",
+      "vanilla_item": "Hellfire",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads Armageddon Anvil",
+      "ap_id": 0,
+      "region": "Crossroads Seraphim Hotel Canopy",
+      "kind": "event",
+      "vanilla_item": "Armageddon Anvil",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads Armageddon Blade Shard",
+      "ap_id": 6012,
+      "region": "Crossroads Seraphim Hotel Canopy",
+      "kind": "location",
+      "vanilla_item": "Armageddon Blade Shard",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads South Crater Chest",
+      "ap_id": 6007,
+      "region": "Crossroads South Crater",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads Subway Station Chest",
+      "ap_id": 6008,
+      "region": "Crossroads Subway Station's End",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crossroads Subway Station Artifact",
+      "ap_id": 6009,
+      "region": "Crossroads Underground Lake",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Crossroads"
+    },
+    {
+      "name": "Crow defeated",
+      "ap_id": 18071,
+      "region": "Crow",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Crystal Conscript defeated",
+      "ap_id": 18055,
+      "region": "Crystal Conscript",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Crystal Conscript executed",
+      "ap_id": 18056,
+      "region": "Crystal Conscript",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Deep Lurker defeated",
+      "ap_id": 18072,
+      "region": "Deep Lurker",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Droned Pass Armageddon Anvil",
+      "ap_id": 0,
+      "region": "Drowned Pass",
+      "kind": "event",
+      "vanilla_item": "Armageddon Anvil",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Free the Tormented Warden",
+      "ap_id": 7003,
+      "region": "Drowned Pass",
+      "kind": "armor",
+      "vanilla_item": "Abyssal Armor Piece",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Access Tunnel Portal Placed",
+      "ap_id": 0,
+      "region": "Drowned Pass Access Tunnel",
+      "kind": "event",
+      "vanilla_item": "Drowned Pass Access Tunnel Portal Placed",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Access Tunnel Rotating Blades",
+      "ap_id": 0,
+      "region": "Drowned Pass Access Tunnel Control Room",
+      "kind": "event",
+      "vanilla_item": "Drowned Pass Access Tunnel Rotating Blades",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Access Tunnel Artifact",
+      "ap_id": 7001,
+      "region": "Drowned Pass Access Tunnel Down and Over Passage",
+      "kind": "artifact",
+      "vanilla_item": "Champion Artifact",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Access Tunnel First Chest",
+      "ap_id": 7000,
+      "region": "Drowned Pass Access Tunnel Under Portal",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Access Tunnel West Nook Chest",
+      "ap_id": 7002,
+      "region": "Drowned Pass Access Tunnel West Passage",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Defender Reward",
+      "ap_id": 7013,
+      "region": "Drowned Pass East Nook",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Defender 3/6 Skeletons Survive Reward",
+      "ap_id": 7014,
+      "region": "Drowned Pass East Nook",
+      "kind": "location",
+      "vanilla_item": "Empty Vessel",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Crystal Switch Platform Chest",
+      "ap_id": 7004,
+      "region": "Drowned Pass Lake",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Semi Submerged Building Artifact",
+      "ap_id": 7005,
+      "region": "Drowned Pass Lake",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Semi Submerged Building Chest",
+      "ap_id": 7006,
+      "region": "Drowned Pass Lake",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Submerged Cave Abyssal Chest",
+      "ap_id": 7008,
+      "region": "Drowned Pass NE Cavern",
+      "kind": "chest",
+      "vanilla_item": "Abyssal Armor Piece",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Submerged Cave Chest",
+      "ap_id": 7009,
+      "region": "Drowned Pass NE Cavern",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass World of Pain Reward",
+      "ap_id": 7010,
+      "region": "Drowned Pass NE Cavern",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Chest Blocked by Ice",
+      "ap_id": 7011,
+      "region": "Drowned Pass NW Cavern",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Counter Killer Reward",
+      "ap_id": 7017,
+      "region": "Drowned Pass SE Cavern",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Wrath of War Reward",
+      "ap_id": 7015,
+      "region": "Drowned Pass Semi Submerged Buildings",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Armageddon Blade Shard",
+      "ap_id": 7016,
+      "region": "Drowned Pass Semi Submerged Buildings",
+      "kind": "location",
+      "vanilla_item": "Armageddon Blade Shard",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Cave Under Waterfall Artifact",
+      "ap_id": 7007,
+      "region": "Drowned Pass Under Waterfall",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Crystal West Alcove Chest",
+      "ap_id": 7012,
+      "region": "Drowned Pass West Alcove",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Drowned Pass"
+    },
+    {
+      "name": "Drowned Pass Wicked K defeated",
+      "ap_id": 19021,
+      "region": "Drowned Pass Wicked K",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Dry Road East Chest",
+      "ap_id": 805,
+      "region": "Dry Road",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Dry Road"
+    },
+    {
+      "name": "Dry Road South Chest",
+      "ap_id": 806,
+      "region": "Dry Road",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Dry Road"
+    },
+    {
+      "name": "Dry Road Artifact",
+      "ap_id": 807,
+      "region": "Dry Road",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Dry Road"
+    },
+    {
+      "name": "Dry Road Armageddon Blade Shard",
+      "ap_id": 809,
+      "region": "Dry Road",
+      "kind": "location",
+      "vanilla_item": "Armageddon Blade Shard",
+      "in_ap": true,
+      "area": "Dry Road"
+    },
+    {
+      "name": "Dry Road Access Tunnel South of Entrance Chest",
+      "ap_id": 800,
+      "region": "Dry Road Access Tunnel 1",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Dry Road"
+    },
+    {
+      "name": "Dry Road Access Tunnel above Gate Chest",
+      "ap_id": 801,
+      "region": "Dry Road Access Tunnel 2",
+      "kind": "chest",
+      "vanilla_item": "Death's Blessing",
+      "in_ap": true,
+      "area": "Dry Road"
+    },
+    {
+      "name": "Dry Road Access Tunnel North of Chronosphere Chest",
+      "ap_id": 802,
+      "region": "Dry Road Access Tunnel 2",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Dry Road"
+    },
+    {
+      "name": "Dry Road Access Tunnel Up the Stairs Chest",
+      "ap_id": 803,
+      "region": "Dry Road Access Tunnel 2",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Dry Road"
+    },
+    {
+      "name": "Dry Road Access Tunnel Artifact",
+      "ap_id": 804,
+      "region": "Dry Road Access Tunnel 2",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Dry Road"
+    },
+    {
+      "name": "Dry Road Uriel defeated",
+      "ap_id": 19005,
+      "region": "Dry Road Uriel",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Duskwing defeated",
+      "ap_id": 18019,
+      "region": "Duskwing",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Duskwing executed",
+      "ap_id": 18020,
+      "region": "Duskwing",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Earthcracker defeated",
+      "ap_id": 18027,
+      "region": "Earthcracker",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Earthcracker executed",
+      "ap_id": 18028,
+      "region": "Earthcracker",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Eden Spawn Chest",
+      "ap_id": 900,
+      "region": "Eden",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Eden"
+    },
+    {
+      "name": "Eden before Shadow War Left Chest",
+      "ap_id": 901,
+      "region": "Eden",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Eden"
+    },
+    {
+      "name": "Eden before Shadow War Right Chest",
+      "ap_id": 902,
+      "region": "Eden",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Eden"
+    },
+    {
+      "name": "Fallen Angel defeated",
+      "ap_id": 18004,
+      "region": "Fallen Angel",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Fallen Angel executed",
+      "ap_id": 18005,
+      "region": "Fallen Angel",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Fallen Duskwing defeated",
+      "ap_id": 18023,
+      "region": "Fallen Duskwing",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Fallen Duskwing executed",
+      "ap_id": 18024,
+      "region": "Fallen Duskwing",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Fleshburster defeated",
+      "ap_id": 18063,
+      "region": "Fleshburster",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Gholen defeated",
+      "ap_id": 18025,
+      "region": "Gholen",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Gholen executed",
+      "ap_id": 18026,
+      "region": "Gholen",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Griever Guardian defeated",
+      "ap_id": 0,
+      "region": "Griever",
+      "kind": "event",
+      "vanilla_item": "Guardian defeated",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Griever defeated",
+      "ap_id": 19007,
+      "region": "Griever",
+      "kind": "location",
+      "vanilla_item": "Lifestone",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Griever's Heart of the Chosen",
+      "ap_id": 19008,
+      "region": "Griever",
+      "kind": "location",
+      "vanilla_item": "Heart of the Chosen",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Guardian defeated",
+      "ap_id": 19015,
+      "region": "Guardian",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Hellfire Duskwing defeated",
+      "ap_id": 18021,
+      "region": "Hellfire Duskwing",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Hellfire Duskwing executed",
+      "ap_id": 18022,
+      "region": "Hellfire Duskwing",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Hollows Access Tunnel Waterfall Chest",
+      "ap_id": 1000,
+      "region": "Hollows Access Tunnel",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Access Tunnel Dead End Chest",
+      "ap_id": 1001,
+      "region": "Hollows Access Tunnel",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Chained Cube",
+      "ap_id": 1015,
+      "region": "Hollows Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Tremor Gauntlet",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows South of Chained Cube Chest",
+      "ap_id": 1016,
+      "region": "Hollows Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows East of Chained Cube Chest",
+      "ap_id": 1017,
+      "region": "Hollows Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Hollows Beholder Key",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows South of Clock Chest",
+      "ap_id": 1002,
+      "region": "Hollows Clock Room",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Top of Stairwell Chest",
+      "ap_id": 1003,
+      "region": "Hollows Clock Room",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Top Balcony Chest",
+      "ap_id": 1004,
+      "region": "Hollows Clock Room",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows West Corridor Chest",
+      "ap_id": 1005,
+      "region": "Hollows Clock Room",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows over Flooded Canyon Chest",
+      "ap_id": 1031,
+      "region": "Hollows Flooded Canyon",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows before Boss Room Chest",
+      "ap_id": 1032,
+      "region": "Hollows Flooded Canyon",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Flooded Room Chest",
+      "ap_id": 1025,
+      "region": "Hollows Flooded Room",
+      "kind": "chest",
+      "vanilla_item": "Hollows Beholder Key",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Griever Tunnel Chest",
+      "ap_id": 1027,
+      "region": "Hollows Griever Tunnel",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Chest under Goremaw",
+      "ap_id": 1028,
+      "region": "Hollows Griever Tunnel",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows West of Goremaw Chest",
+      "ap_id": 1029,
+      "region": "Hollows Griever Tunnel",
+      "kind": "chest",
+      "vanilla_item": "Hoardseeker",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows West of Grappleclaws Room Chest",
+      "ap_id": 1030,
+      "region": "Hollows Griever Tunnel",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows SE of Locust Room Chest",
+      "ap_id": 1022,
+      "region": "Hollows Locust Room",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Life North Corridor of Locust Room Chest",
+      "ap_id": 1023,
+      "region": "Hollows Locust Room",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Pipe Leading North Artifact",
+      "ap_id": 1024,
+      "region": "Hollows Locust Room",
+      "kind": "artifact",
+      "vanilla_item": "Champion Artifact",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Machinery Room West Tunnel Chest",
+      "ap_id": 1018,
+      "region": "Hollows Machinery Room",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Machinery Room East Tunnel Chest",
+      "ap_id": 1019,
+      "region": "Hollows Machinery Room",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Machinery Room South of Platforms Artifact",
+      "ap_id": 1020,
+      "region": "Hollows Machinery Room",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows under Stairs Chest",
+      "ap_id": 1006,
+      "region": "Hollows Maintenance Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows underwater Artifact",
+      "ap_id": 1007,
+      "region": "Hollows Maintenance Area",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows across the Flooded Hole Chest",
+      "ap_id": 1008,
+      "region": "Hollows Maintenance Area",
+      "kind": "chest",
+      "vanilla_item": "Map",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Behind North Broken Wall Chest",
+      "ap_id": 1009,
+      "region": "Hollows Maintenance Area",
+      "kind": "chest",
+      "vanilla_item": "Abyssal Armor Piece",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Behind South Broken Wall Chest",
+      "ap_id": 1010,
+      "region": "Hollows Maintenance Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows over Submerged Passage Chest",
+      "ap_id": 1011,
+      "region": "Hollows Maintenance Area",
+      "kind": "chest",
+      "vanilla_item": "Reaper",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows after Submerged Passage West Chest",
+      "ap_id": 1012,
+      "region": "Hollows Maintenance Area",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows after Submerged Passage East Chest",
+      "ap_id": 1013,
+      "region": "Hollows Maintenance Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Beholder over Current Chest",
+      "ap_id": 1014,
+      "region": "Hollows Maintenance Area",
+      "kind": "chest",
+      "vanilla_item": "Hollows Beholder Key",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows behind Train Cars Chest",
+      "ap_id": 1021,
+      "region": "Hollows Train Wreck Area",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Stalactite Fell",
+      "ap_id": 0,
+      "region": "Hollows above Flooded Room",
+      "kind": "event",
+      "vanilla_item": "Stalactite Fell",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Hollows Chest between Ice Blocks",
+      "ap_id": 1026,
+      "region": "Hollows above Flooded Room",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Hollows"
+    },
+    {
+      "name": "Iron Canopy before Broodmother Chest",
+      "ap_id": 1125,
+      "region": "Iron Canopy Broodmother Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Broodmother Area Sewer Chest",
+      "ap_id": 1126,
+      "region": "Iron Canopy Broodmother Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Broodmother Area Above Gauntlet Chest",
+      "ap_id": 1127,
+      "region": "Iron Canopy Broodmother Area",
+      "kind": "chest",
+      "vanilla_item": "War's Glory",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Chained Cube Spider defeated",
+      "ap_id": 0,
+      "region": "Iron Canopy Chained Cube Area",
+      "kind": "event",
+      "vanilla_item": "Spider defeated",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Chained Cube Area past Collapsible Floor Chest",
+      "ap_id": 1118,
+      "region": "Iron Canopy Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Chained Cube Area Down Stairs Chest",
+      "ap_id": 1119,
+      "region": "Iron Canopy Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Chained Cube",
+      "ap_id": 1120,
+      "region": "Iron Canopy Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Abyssal Chain",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Chained Cube Area Back Room Chest",
+      "ap_id": 1121,
+      "region": "Iron Canopy Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Cocoon Area Spider defeated",
+      "ap_id": 0,
+      "region": "Iron Canopy Cocoon Area",
+      "kind": "event",
+      "vanilla_item": "Spider defeated",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Cocoon Area Chest behind Rubbles",
+      "ap_id": 1100,
+      "region": "Iron Canopy Cocoon Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Cocoon Area South Platform Left Chest",
+      "ap_id": 1101,
+      "region": "Iron Canopy Cocoon Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Cocoon Area South Platform Middle Chest",
+      "ap_id": 1102,
+      "region": "Iron Canopy Cocoon Area",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Cocoon Area South Platform Right Chest",
+      "ap_id": 1103,
+      "region": "Iron Canopy Cocoon Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy before Infested Building behind Wooden Fence First Chest",
+      "ap_id": 1105,
+      "region": "Iron Canopy Infested Building",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy before Infested Building behind Wooden Fence Second Chest",
+      "ap_id": 1106,
+      "region": "Iron Canopy Infested Building",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Infested Building Top Floor Chest",
+      "ap_id": 1107,
+      "region": "Iron Canopy Infested Building",
+      "kind": "chest",
+      "vanilla_item": "Iron Canopy Beholder Key",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Infested Building Middle Floor Chest",
+      "ap_id": 1108,
+      "region": "Iron Canopy Infested Building",
+      "kind": "chest",
+      "vanilla_item": "Map",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Infested Building Bottom Floor Chest",
+      "ap_id": 1109,
+      "region": "Iron Canopy Infested Building",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Past the Spider Area Up on the Roof Chest",
+      "ap_id": 1104,
+      "region": "Iron Canopy Past the Spider Area",
+      "kind": "chest",
+      "vanilla_item": "Empty Vessel",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Silitha's Loom Chest before Boss Fight",
+      "ap_id": 1128,
+      "region": "Iron Canopy Silitha's Loom",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Silitha Loom Artifact",
+      "ap_id": 1131,
+      "region": "Iron Canopy Silitha's Loom",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy South Alley Artifact",
+      "ap_id": 1111,
+      "region": "Iron Canopy South Alley",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy West Building Left Chest",
+      "ap_id": 1112,
+      "region": "Iron Canopy South Alley",
+      "kind": "chest",
+      "vanilla_item": "Hoardseeker",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy West Building Middle Chest",
+      "ap_id": 1113,
+      "region": "Iron Canopy South Alley",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy West Building Right Chest",
+      "ap_id": 1114,
+      "region": "Iron Canopy South Alley",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Webbed Floor Building Spider defeated",
+      "ap_id": 0,
+      "region": "Iron Canopy Webbed Floor Building",
+      "kind": "event",
+      "vanilla_item": "Spider defeated",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Webbed Floor Building West Balcony Chest",
+      "ap_id": 1110,
+      "region": "Iron Canopy Webbed Floor Building",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Top Floor Spider defeated",
+      "ap_id": 0,
+      "region": "Iron Canopy Webbed Floor Building Top Floors",
+      "kind": "event",
+      "vanilla_item": "Spider defeated",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Webbed Floor Building Top Floors Back Room Chest",
+      "ap_id": 1115,
+      "region": "Iron Canopy Webbed Floor Building Top Floors",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Webbed Floor Building Top Floors Artifact",
+      "ap_id": 1116,
+      "region": "Iron Canopy Webbed Floor Building Top Floors",
+      "kind": "artifact",
+      "vanilla_item": "Champion Artifact",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy Webbed Floor Building Top Floors under Silitha's Loom Chest",
+      "ap_id": 1117,
+      "region": "Iron Canopy Webbed Floor Building Top Floors",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy above Chained Cube Area above Chronomancer Room Chest",
+      "ap_id": 1122,
+      "region": "Iron Canopy above Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Abyssal Armor Piece",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy above Chained Cube Area First Chest beyond Goremaws",
+      "ap_id": 1123,
+      "region": "Iron Canopy above Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Iron Canopy Beholder Key",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Iron Canopy above Chained Cube Area Second Chest beyond Goremaws",
+      "ap_id": 1124,
+      "region": "Iron Canopy above Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Iron Canopy"
+    },
+    {
+      "name": "Jailer defeated",
+      "ap_id": 19001,
+      "region": "Jailer",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Leviathan's Drift Chest before Boss Fight",
+      "ap_id": 1200,
+      "region": "Leviathan's Drift",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Leviathan Drift"
+    },
+    {
+      "name": "Leviathan's Drift Behind Stygian Pillar Chest",
+      "ap_id": 1201,
+      "region": "Leviathan's Drift",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Leviathan Drift"
+    },
+    {
+      "name": "Leviathan's Drift Armageddon Blade Shard",
+      "ap_id": 1204,
+      "region": "Leviathan's Drift Upper Area",
+      "kind": "location",
+      "vanilla_item": "Armageddon Blade Shard",
+      "in_ap": true,
+      "area": "Leviathan Drift"
+    },
+    {
+      "name": "Library Entrance Chest",
+      "ap_id": 13000,
+      "region": "Library Entrance",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Library"
+    },
+    {
+      "name": "Library North Chest after Hook",
+      "ap_id": 13005,
+      "region": "Library North Elevated Walkway",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Library"
+    },
+    {
+      "name": "Library North Chest",
+      "ap_id": 13002,
+      "region": "Library North of Collapsed Floor",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Library"
+    },
+    {
+      "name": "Library South of Fleshburster Chest",
+      "ap_id": 13001,
+      "region": "Library South of Collapsed Floor",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Library"
+    },
+    {
+      "name": "Library Submarine Cave Chest",
+      "ap_id": 13003,
+      "region": "Library Submarine Cave",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Library"
+    },
+    {
+      "name": "Library West Side Artifact",
+      "ap_id": 13004,
+      "region": "Library West Elevated Walkway",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Library"
+    },
+    {
+      "name": "Light Angel defeated",
+      "ap_id": 18000,
+      "region": "Light Angel",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Light Angel executed",
+      "ap_id": 18001,
+      "region": "Light Angel",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Locust defeated",
+      "ap_id": 18045,
+      "region": "Locust",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Locust executed",
+      "ap_id": 18046,
+      "region": "Locust",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Loom Warden defeated",
+      "ap_id": 18013,
+      "region": "Loom Warden",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Loom Warden executed",
+      "ap_id": 18014,
+      "region": "Loom Warden",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Minion defeated",
+      "ap_id": 18029,
+      "region": "Minion",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Minion executed",
+      "ap_id": 18030,
+      "region": "Minion",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Minion Flamecaller defeated",
+      "ap_id": 18031,
+      "region": "Minion Flamecaller",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Minion Flamecaller executed",
+      "ap_id": 18032,
+      "region": "Minion Flamecaller",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Minion Goreclaw defeated",
+      "ap_id": 18033,
+      "region": "Minion Goreclaw",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Minion Goreclaw executed",
+      "ap_id": 18034,
+      "region": "Minion Goreclaw",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Phantom Champion defeated",
+      "ap_id": 18073,
+      "region": "Phantom Champion",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Phantom Champion executed",
+      "ap_id": 18074,
+      "region": "Phantom Champion",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Phantom General defeated",
+      "ap_id": 19000,
+      "region": "Phantom General",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Phantom Grenadier defeated",
+      "ap_id": 18075,
+      "region": "Phantom Grenadier",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Phantom Grenadier executed",
+      "ap_id": 18076,
+      "region": "Phantom Grenadier",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Phantom Guard defeated",
+      "ap_id": 18035,
+      "region": "Phantom Guard",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Phantom Guard executed",
+      "ap_id": 18036,
+      "region": "Phantom Guard",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Rage Grappleclaw defeated",
+      "ap_id": 18043,
+      "region": "Rage Grappleclaw",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Rage Grappleclaw executed",
+      "ap_id": 18044,
+      "region": "Rage Grappleclaw",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Ravenous defeated",
+      "ap_id": 18064,
+      "region": "Ravenous",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Redtip defeated",
+      "ap_id": 18049,
+      "region": "Redtip",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Redtip executed",
+      "ap_id": 18050,
+      "region": "Redtip",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Rot Mauler defeated",
+      "ap_id": 18065,
+      "region": "Rot Mauler",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Rot Mauler executed",
+      "ap_id": 18066,
+      "region": "Rot Mauler",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Scalding Gallow Chest 2nd Floor Near Library",
+      "ap_id": 15002,
+      "region": "Scalding Gallow 2nd Floor Near Library",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
+      "name": "Scalding Gallow Chest Above Vulgrim",
+      "ap_id": 15009,
+      "region": "Scalding Gallow Above Vulgrim",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
+      "name": "Scalding Gallow Chest Near Vulgrim",
+      "ap_id": 15000,
+      "region": "Scalding Gallow Main Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
+      "name": "Scalding Gallow Visit Vulgrim",
+      "ap_id": 15001,
+      "region": "Scalding Gallow Main Area",
+      "kind": "location",
+      "vanilla_item": "Serpent Holes to Scalding Gallow",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
+      "name": "Scalding Gallow Samael's First Reward",
+      "ap_id": 15004,
+      "region": "Scalding Gallow Samael's Prison",
+      "kind": "location",
+      "vanilla_item": "Shadowflight",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
+      "name": "Scalding Gallow Trade First Heart of the Chosen",
+      "ap_id": 15005,
+      "region": "Scalding Gallow Samael's Prison",
+      "kind": "location",
+      "vanilla_item": "Chaos Form",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
+      "name": "Scalding Gallow Trade Second Heart of the Chosen",
+      "ap_id": 15006,
+      "region": "Scalding Gallow Samael's Prison",
+      "kind": "location",
+      "vanilla_item": "Chronomancer",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
+      "name": "Scalding Gallow Trade Third Heart of the Chosen",
+      "ap_id": 15007,
+      "region": "Scalding Gallow Samael's Prison",
+      "kind": "location",
+      "vanilla_item": "Soul Bridge",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
+      "name": "Scalding Gallow Trade Fourth Heart of the Chosen",
+      "ap_id": 15008,
+      "region": "Scalding Gallow Samael's Prison",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
+      "name": "Scalding Gallow Under Central Platform Chest",
+      "ap_id": 15010,
+      "region": "Scalding Gallow Under Samael's Prison",
+      "kind": "chest",
+      "vanilla_item": "Abyssal Armor Piece",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
+      "name": "Scalding Gallow Bombable Pillar Chest Near Library",
+      "ap_id": 15003,
+      "region": "Scalding Gallow Up the Bombable Pillar",
+      "kind": "chest",
+      "vanilla_item": "Abyssal Armor Piece",
+      "in_ap": true,
+      "area": "Scalding Gallow"
+    },
+    {
       "name": "Seraphim Hotel Life Chest 1",
       "ap_id": 2000,
       "region": "Seraphim Hotel",
@@ -19,6 +2971,1599 @@
       "vanilla_item": "Health",
       "in_ap": false,
       "area": "Seraphim Hotel"
+    },
+    {
+      "name": "Serpent Hole to Anvil's Ford Chest",
+      "ap_id": 16074,
+      "region": "Serpent Holes to Anvil's Ford",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Serpent Hole to Dry Road Chest",
+      "ap_id": 16075,
+      "region": "Serpent Holes to Dry Road",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Serpent Hole to Twilight Cathedral Chest",
+      "ap_id": 16076,
+      "region": "Serpent Holes to Twilight Cathedral",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Shadow War defeated",
+      "ap_id": 19017,
+      "region": "Shadow War",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Shadowcaster defeated",
+      "ap_id": 18017,
+      "region": "Shadowcaster",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Shadowcaster executed",
+      "ap_id": 18018,
+      "region": "Shadowcaster",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Silitha Guardian defeated",
+      "ap_id": 0,
+      "region": "Silitha",
+      "kind": "event",
+      "vanilla_item": "Guardian defeated",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Silitha defeated",
+      "ap_id": 19013,
+      "region": "Silitha",
+      "kind": "location",
+      "vanilla_item": "Lifestone",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Silitha's Heart of the Chosen",
+      "ap_id": 19014,
+      "region": "Silitha",
+      "kind": "location",
+      "vanilla_item": "Heart of the Chosen",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Stinger defeated",
+      "ap_id": 18047,
+      "region": "Stinger",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Stinger executed",
+      "ap_id": 18048,
+      "region": "Stinger",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Straga defeated",
+      "ap_id": 19016,
+      "region": "Straga",
+      "kind": "location",
+      "vanilla_item": "Lifestone",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Stygian Guardian defeated",
+      "ap_id": 0,
+      "region": "Stygian",
+      "kind": "event",
+      "vanilla_item": "Guardian defeated",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Stygian defeated",
+      "ap_id": 19010,
+      "region": "Stygian",
+      "kind": "location",
+      "vanilla_item": "Lifestone",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Stygian's Heart of the Chosen",
+      "ap_id": 19011,
+      "region": "Stygian",
+      "kind": "location",
+      "vanilla_item": "Heart of the Chosen",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Tiamat Guardian defeated",
+      "ap_id": 0,
+      "region": "Tiamat",
+      "kind": "event",
+      "vanilla_item": "Guardian defeated",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Tiamat defeated",
+      "ap_id": 19002,
+      "region": "Tiamat",
+      "kind": "location",
+      "vanilla_item": "Lifestone",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Tiamat's Heart of the Chosen",
+      "ap_id": 19003,
+      "region": "Tiamat",
+      "kind": "location",
+      "vanilla_item": "Heart of the Chosen",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Trauma defeated",
+      "ap_id": 18039,
+      "region": "Trauma",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Trauma executed",
+      "ap_id": 18040,
+      "region": "Trauma",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Tree of Knowledge behind Head Statue Chest",
+      "ap_id": 904,
+      "region": "Tree of Knowledge",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Eden"
+    },
+    {
+      "name": "Tree of Knowledge Eastmost Chest",
+      "ap_id": 905,
+      "region": "Tree of Knowledge",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Eden"
+    },
+    {
+      "name": "Tree of Knowledge behind Waterfall Chest",
+      "ap_id": 906,
+      "region": "Tree of Knowledge",
+      "kind": "chest",
+      "vanilla_item": "Abyssal Armor Piece",
+      "in_ap": true,
+      "area": "Eden"
+    },
+    {
+      "name": "Tree of Knowledge underneath Stairs Chest",
+      "ap_id": 907,
+      "region": "Tree of Knowledge",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Eden"
+    },
+    {
+      "name": "Twilight Cathedral 2B South Blade West Room Chest",
+      "ap_id": 17027,
+      "region": "Twilight Cathedral 2B South Blade West Room",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral 2B South Blade West Room Gauntlet",
+      "ap_id": 0,
+      "region": "Twilight Cathedral 2B South Blade West Room Combat",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral 2B South Blade West Room Gauntlet",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral 3B South Blade West Room Bomb",
+      "ap_id": 0,
+      "region": "Twilight Cathedral 3B South Blade West Room",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral 3B South Blade West Room Bomb",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Secret Chest Light 8 Torches",
+      "ap_id": 17028,
+      "region": "Twilight Cathedral 3B South Blade West Room",
+      "kind": "chest",
+      "vanilla_item": "Bloodthirst",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral 3B South Blade West Room East Alcove Crank",
+      "ap_id": 0,
+      "region": "Twilight Cathedral 3B South Blade West Room East Alcove",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral 3B South Blade West Room East Alcove Crank",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral 3B South Blade West Room North Alcove Crank",
+      "ap_id": 0,
+      "region": "Twilight Cathedral 3B South Blade West Room North Alcove",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral 3B South Blade West Room North Alcove Crank",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral 3B South Blade West Room South Alcove Chest",
+      "ap_id": 17029,
+      "region": "Twilight Cathedral 3B South Blade West Room South Alcove",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Basement Hub Gates Opened",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Basement Hub East Part",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Basement Hub Gates Opened",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Basement Hub Statue Risen",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Basement Hub East Part",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Basement Hub Statue Risen",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Basement Hub Clear Statue",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Basement Hub South Part",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Basement Hub Clear Statue",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Bridge Room Lava Flow Stopped",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Bridge Room",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Bridge Room Lava Flow Stopped",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Bridge Room Rotating Bridge",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Bridge Room",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Rotating Bridge",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Bridge Room North Switch",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Bridge Room Higher North Alcove",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Bridge Room North Switch Risen",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Bridge Room Higher Bomb",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Bridge Room Higher South Alcove",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Bridge Room Higher Bomb",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Bridge Room South Switch",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Bridge Room Higher South Alcove",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Bridge Room South Switch Risen",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Bridge Room Cogs Crystal Bombed",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Bridge Room Lower Cogs",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Bridge Room Cogs Crystal Bombed",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Bridge Room Artifact",
+      "ap_id": 17021,
+      "region": "Twilight Cathedral Bridge Room Lower North Alcove",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Bridge Room Lower Bomb",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Bridge Room Lower South Alcove",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Bridge Room Lower Bomb",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral West Crystal Blade",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Bridge Room West Path Crystal Blade",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral West Crystal Blade",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral West Blade Room North Chest",
+      "ap_id": 17022,
+      "region": "Twilight Cathedral Bridge Room West Path Crystal Blade",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral West Blade Room South Chest",
+      "ap_id": 17023,
+      "region": "Twilight Cathedral Bridge Room West Path Crystal Blade",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Chained Cube",
+      "ap_id": 17018,
+      "region": "Twilight Cathedral Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Crossblade",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Chained Cube Room Chest",
+      "ap_id": 17019,
+      "region": "Twilight Cathedral Chained Cube Area",
+      "kind": "cube",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Cube Chained Area Gauntlet",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Chained Cube Area Combat",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Cube Chained Area Gauntlet",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Wing Crystal Blade",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Conscript Room",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral South Wing Crystal Blade",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Wing Conscript Room North Chest",
+      "ap_id": 17011,
+      "region": "Twilight Cathedral Conscript Room",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Wing Conscript Room South Chest",
+      "ap_id": 17012,
+      "region": "Twilight Cathedral Conscript Room",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Exterior Chest Blocked by Ice",
+      "ap_id": 17000,
+      "region": "Twilight Cathedral Exterior Main Area",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Exterior North of Entrance Chest",
+      "ap_id": 17001,
+      "region": "Twilight Cathedral Exterior Main Area",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Exterior North Edge Chest",
+      "ap_id": 17003,
+      "region": "Twilight Cathedral Exterior North Edge",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Exterior South of Entrance Chest",
+      "ap_id": 17002,
+      "region": "Twilight Cathedral Exterior South Edge",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Main Hub Drop Statue",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Main Hub",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Main Hub Drop Statue",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Main Hub North Balcony Bomb",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Main Hub North Balcony",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Main Hub North Balcony Bomb",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Main Hub South Balcony Chest",
+      "ap_id": 17008,
+      "region": "Twilight Cathedral Main Hub South Balcony",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Blade Bomb",
+      "ap_id": 0,
+      "region": "Twilight Cathedral North Blade Platform Room",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral North Blade Bomb",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Blade Crank",
+      "ap_id": 0,
+      "region": "Twilight Cathedral North Blade Platform Room",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral North Blade Crank",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Blade SE Switch",
+      "ap_id": 0,
+      "region": "Twilight Cathedral North Blade Platform Room",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral North Blade SE Switch",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Blade SW Switch",
+      "ap_id": 0,
+      "region": "Twilight Cathedral North Blade Platform Room",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral North Blade SW Switch",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Blade West Switch",
+      "ap_id": 0,
+      "region": "Twilight Cathedral North Blade Platform Room",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral North Blade West Switch",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Blade East Switch",
+      "ap_id": 0,
+      "region": "Twilight Cathedral North Blade Platform Room East Alcove",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral North Blade East Switch",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Blade Path Platform Room East Alcove Chest",
+      "ap_id": 17024,
+      "region": "Twilight Cathedral North Blade Platform Room East Alcove",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Crystal Blade",
+      "ap_id": 0,
+      "region": "Twilight Cathedral North Crystal Blade",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral North Crystal Blade",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Wing Chest Under Crystal",
+      "ap_id": 17013,
+      "region": "Twilight Cathedral North Wing",
+      "kind": "chest",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Wing Statue Drop",
+      "ap_id": 0,
+      "region": "Twilight Cathedral North Wing 2F SW Balcony",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral North Wing Statue Drop",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Wing Crystal Blade",
+      "ap_id": 0,
+      "region": "Twilight Cathedral North Wing Combat",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral North Wing Crystal Blade",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Northernmost Room 1F East Chest",
+      "ap_id": 17016,
+      "region": "Twilight Cathedral North Wing East Half of Northernmost Room 1F",
+      "kind": "chest",
+      "vanilla_item": "Currency",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Northernmost Room 1F North Chest",
+      "ap_id": 17017,
+      "region": "Twilight Cathedral North Wing East Half of Northernmost Room 1F",
+      "kind": "chest",
+      "vanilla_item": "Wrath Core",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Northernmost Room 2F Chest",
+      "ap_id": 17015,
+      "region": "Twilight Cathedral North Wing East Half of Northernmost Room 2F",
+      "kind": "chest",
+      "vanilla_item": "Abyssal Armor Piece",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North Wing Artifact",
+      "ap_id": 17014,
+      "region": "Twilight Cathedral North Wing West Half of Northernmost Room 2F",
+      "kind": "artifact",
+      "vanilla_item": "Champion Artifact",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Blade Cranks",
+      "ap_id": 0,
+      "region": "Twilight Cathedral South Blade Western Platform",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral South Blade Cranks",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Wing 2B East Corridor Chest",
+      "ap_id": 17010,
+      "region": "Twilight Cathedral South Wing 2B East Corridor",
+      "kind": "chest",
+      "vanilla_item": "Twilight Cathedral Beholder Key",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Crystal Blade",
+      "ap_id": 0,
+      "region": "Twilight Cathedral South Wing 2B East Room",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral South Crystal Blade",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Blade Room North Chest",
+      "ap_id": 17030,
+      "region": "Twilight Cathedral South Wing 2B East Room",
+      "kind": "chest",
+      "vanilla_item": "Wrath",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Blade Room South Chest",
+      "ap_id": 17031,
+      "region": "Twilight Cathedral South Wing 2B East Room",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Wing 2B East Room Gauntlet",
+      "ap_id": 0,
+      "region": "Twilight Cathedral South Wing 2B East Room Combat",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral South Wing 2B East Room Gauntlet",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Wing Drop Statue",
+      "ap_id": 0,
+      "region": "Twilight Cathedral South Wing East Balcony",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral South Wing Drop Statue",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Wing East Balcony Chest",
+      "ap_id": 17006,
+      "region": "Twilight Cathedral South Wing East Balcony",
+      "kind": "chest",
+      "vanilla_item": "Map",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Wing Artifact",
+      "ap_id": 17009,
+      "region": "Twilight Cathedral South Wing Tunnel Middle Area",
+      "kind": "artifact",
+      "vanilla_item": "Soldier Artifact",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Wing West Balcony Chest",
+      "ap_id": 17007,
+      "region": "Twilight Cathedral South Wing West Balcony",
+      "kind": "chest",
+      "vanilla_item": "Hoardseeker",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Southernmost Lava Room 2F Chest",
+      "ap_id": 17005,
+      "region": "Twilight Cathedral Southernmost Lava Room 2F",
+      "kind": "chest",
+      "vanilla_item": "Empty Vessel",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral South Wing Close to Red Crystal Chest",
+      "ap_id": 17004,
+      "region": "Twilight Cathedral Southernmost Room",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral North of Three Blades Chest",
+      "ap_id": 17020,
+      "region": "Twilight Cathedral Three Blades",
+      "kind": "chest",
+      "vanilla_item": "Health",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Three Blades East Room East Chest",
+      "ap_id": 17025,
+      "region": "Twilight Cathedral Three Blades East Room",
+      "kind": "chest",
+      "vanilla_item": "Twilight Cathedral Beholder Key",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Three Blades East Room North Chest",
+      "ap_id": 17026,
+      "region": "Twilight Cathedral Three Blades East Room",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Three Blades East Room Gauntlet",
+      "ap_id": 0,
+      "region": "Twilight Cathedral Three Blades East Room Combat",
+      "kind": "event",
+      "vanilla_item": "Twilight Cathedral Three Blades East Room Gauntlet",
+      "in_ap": true,
+      "area": "Twilight Cathedral"
+    },
+    {
+      "name": "Twilight Cathedral Wicked K defeated",
+      "ap_id": 19022,
+      "region": "Twilight Cathedral Wicked K",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Ulthane defeated",
+      "ap_id": 19006,
+      "region": "Ulthane",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Bosses"
+    },
+    {
+      "name": "Undead defeated",
+      "ap_id": 18051,
+      "region": "Undead",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Undead executed",
+      "ap_id": 18052,
+      "region": "Undead",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Undead Lord defeated",
+      "ap_id": 18053,
+      "region": "Undead Lord",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Undead Lord executed",
+      "ap_id": 18054,
+      "region": "Undead Lord",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Trade All Soldier Artifacts",
+      "ap_id": 16000,
+      "region": "Vulgrim",
+      "kind": "artifact",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Trade All Champion Artifacts",
+      "ap_id": 16001,
+      "region": "Vulgrim",
+      "kind": "artifact",
+      "vanilla_item": "Lifestone Shard",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Trade Overlord Artifact",
+      "ap_id": 16002,
+      "region": "Vulgrim",
+      "kind": "artifact",
+      "vanilla_item": "Wrath Core",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item1",
+      "ap_id": 16003,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Weapon Master",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item2",
+      "ap_id": 16004,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Bane",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item3.1",
+      "ap_id": 16005,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Progressive Ricochet",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item3.2",
+      "ap_id": 16006,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Progressive Ricochet",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item4",
+      "ap_id": 16007,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Shredder",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item5",
+      "ap_id": 16008,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Impact Rounds",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item6",
+      "ap_id": 16009,
+      "region": "Vulgrim's Item Shop",
+      "kind": "chest",
+      "vanilla_item": "Wrath Shard",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item7",
+      "ap_id": 16010,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Wrath Core",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item8",
+      "ap_id": 16011,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Rage",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item9",
+      "ap_id": 16012,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Greater Rage",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item10",
+      "ap_id": 16013,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Life Essence",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item11",
+      "ap_id": 16014,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Greater Life Essence",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item12",
+      "ap_id": 16015,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Possession",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item13",
+      "ap_id": 16016,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Undying",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Item14",
+      "ap_id": 16017,
+      "region": "Vulgrim's Item Shop",
+      "kind": "location",
+      "vanilla_item": "Empty Vessel",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword1.1",
+      "ap_id": 16018,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Demon Edge",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword1.2",
+      "ap_id": 16019,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Demon Edge",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword1.3",
+      "ap_id": 16020,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Demon Edge",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword2",
+      "ap_id": 16021,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "180 Orbit Slash",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword3",
+      "ap_id": 16022,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Whirl Wind Combo",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword4.1",
+      "ap_id": 16023,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Harpoon Tackle",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword4.2",
+      "ap_id": 16024,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Harpoon Tackle",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword4.3",
+      "ap_id": 16025,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Harpoon Tackle",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword5.1",
+      "ap_id": 16026,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Flipsaw",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword5.2",
+      "ap_id": 16027,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Flipsaw",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword5.3",
+      "ap_id": 16028,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Flipsaw",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword6",
+      "ap_id": 16029,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Meteor Strike",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword7.1",
+      "ap_id": 16030,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Power Strike",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword7.2",
+      "ap_id": 16031,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Power Strike",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword7.3",
+      "ap_id": 16032,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Power Strike",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword8.1",
+      "ap_id": 16033,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Sword Uppercut",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword8.2",
+      "ap_id": 16034,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Sword Uppercut",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword9.1",
+      "ap_id": 16035,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Devil's Cross",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Sword9.2",
+      "ap_id": 16036,
+      "region": "Vulgrim's Sword Shop",
+      "kind": "location",
+      "vanilla_item": "Devil's Cross",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons1",
+      "ap_id": 16037,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Hellraiser",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons2",
+      "ap_id": 16038,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Harvester",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons3",
+      "ap_id": 16039,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Death's Rage",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons4",
+      "ap_id": 16040,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Reaper's Revenge",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons5.1",
+      "ap_id": 16041,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Air Reaper Blade",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons5.2",
+      "ap_id": 16042,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Air Reaper Blade",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons5.3",
+      "ap_id": 16043,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Air Reaper Blade",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons6.1",
+      "ap_id": 16044,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Reaper Blade",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons6.2",
+      "ap_id": 16045,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Reaper Blade",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons7.1",
+      "ap_id": 16046,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Hell Razor",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons7.2",
+      "ap_id": 16047,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Hell Razor",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons7.3",
+      "ap_id": 16048,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Hell Razor",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons8",
+      "ap_id": 16049,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Meteor Launch",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons9",
+      "ap_id": 16050,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Earthbreaker",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons10.1",
+      "ap_id": 16051,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Tremor Smash",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons10.2",
+      "ap_id": 16052,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Tremor Smash",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons11.1",
+      "ap_id": 16053,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Air Tremor Smash",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons11.2",
+      "ap_id": 16054,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Air Tremor Smash",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons11.3",
+      "ap_id": 16055,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Air Tremor Smash",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons12.1",
+      "ap_id": 16056,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Tremor Punch",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons12.2",
+      "ap_id": 16057,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Tremor Punch",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Weapons12.3",
+      "ap_id": 16058,
+      "region": "Vulgrim's Weapon Shop",
+      "kind": "location",
+      "vanilla_item": "Tremor Punch",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath1.1",
+      "ap_id": 16059,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Blade Geyser",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath1.2",
+      "ap_id": 16060,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Blade Geyser",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath1.3",
+      "ap_id": 16061,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Blade Geyser",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath2.1",
+      "ap_id": 16062,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Stoneskin",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath2.2",
+      "ap_id": 16063,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Stoneskin",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath2.3",
+      "ap_id": 16064,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Stoneskin",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath2.4",
+      "ap_id": 16065,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Stoneskin",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath3.1",
+      "ap_id": 16066,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Immolation",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath3.2",
+      "ap_id": 16067,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Immolation",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath3.3",
+      "ap_id": 16068,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Immolation",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath3.4",
+      "ap_id": 16069,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Immolation",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath4.1",
+      "ap_id": 16070,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Affliction",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath4.2",
+      "ap_id": 16071,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Affliction",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath4.3",
+      "ap_id": 16072,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Affliction",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wrath4.4",
+      "ap_id": 16073,
+      "region": "Vulgrim's Wrath Shop",
+      "kind": "location",
+      "vanilla_item": "Affliction",
+      "in_ap": true,
+      "area": "Vulgrim"
+    },
+    {
+      "name": "Wicked Female defeated",
+      "ap_id": 18059,
+      "region": "Wicked",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Wicked Female executed",
+      "ap_id": 18060,
+      "region": "Wicked",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Wicked Male defeated",
+      "ap_id": 18061,
+      "region": "Wicked",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Wicked Male executed",
+      "ap_id": 18062,
+      "region": "Wicked",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Wraith Scout defeated",
+      "ap_id": 18067,
+      "region": "Wraith Scout",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Wraith Scout executed",
+      "ap_id": 18068,
+      "region": "Wraith Scout",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Wraith Soldier defeated",
+      "ap_id": 18069,
+      "region": "Wraith Soldier",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
+    },
+    {
+      "name": "Wraith Soldier executed",
+      "ap_id": 18070,
+      "region": "Wraith Soldier",
+      "kind": "location",
+      "vanilla_item": "",
+      "in_ap": true,
+      "area": "Ennemies"
     }
   ]
 }

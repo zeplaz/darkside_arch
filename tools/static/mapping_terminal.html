@@ -386,6 +386,14 @@
       .step .btns { grid-row: auto; grid-column: 2; }
       .hd .sub { display: none; }
     }
+    /* Independent workspaces: save tools do not need a location catalog. */
+    .board[data-workspace="saves"] { grid-template-columns: minmax(22rem, 2fr) minmax(16rem, 1fr); }
+    .board[data-workspace="saves"] .col.facts { display:none; }
+    nav.pills { flex: 1 0 auto; }
+    .pill.nav-pill { min-height: 2rem; padding: 0.35rem 0.65rem; }
+    .pill.nav-pill#nav-playtest { color: var(--key); border-color:var(--key); }
+    #facts-title,#center-title { font-size: 1.05em; }
+    @media(max-width:1100px){.board[data-workspace="saves"]{grid-template-columns:1fr;}.board[data-workspace="saves"] .col.live{grid-column:1;}}
   </style>
 </head>
 <body>
@@ -393,15 +401,16 @@
     <div class="brand"><b>DARKSIDE_ARCH</b><span>Warmastered x64</span></div>
     <nav class="pills" aria-label="Workspace">
       <a class="pill nav-pill" id="nav-playtest" href="/test" data-tip="Read-only playtest page (separate from the mapping workflow).">PLAYTEST</a>
-      <button type="button" class="pill nav-pill on" id="nav-map" data-tip="Map locations and item writes: SAVE DIFF → RAM DUMP.">MAP</button>
-      <button type="button" class="pill nav-pill" id="nav-saves" data-tip="Encode UserId / install Steam saves.">SAVES</button>
+      <button type="button" class="pill nav-pill on" id="nav-map" data-tip="Find and verify chest, artifact and other location checks.">LOCATION CHECKS</button>
+      <button type="button" class="pill nav-pill" id="nav-items" data-tip="Read and map inventory, soul balance and other stats; optional test writes.">ITEMS &amp; STATS</button>
+      <button type="button" class="pill nav-pill" id="nav-saves" data-tip="Encode UserId / install Steam saves.">SAVE FILES</button>
       <button type="button" class="pill nav-pill" id="nav-dll" data-tip="DLL inject lab — TEST (no AP) or LIVE (Archipelago).">DLL LAB</button>
     </nav>
     <div class="pills">
       <span class="pill" id="pill-game" data-tip=""><span class="dot"></span>GAME <b>…</b></span>
       <span class="pill" id="pill-link" data-tip="Connection to this dashboard's Python server (python -m tools dashboard)."><span class="dot"></span>SERVER <b>…</b></span>
       <span class="pill" id="cnt-identified" data-tip="Locations with a recorded Keen save_object (identified field from /api/catalog)."><span class="k">IDENTIFIED</span> <b>…</b></span>
-      <span class="pill" id="cnt-mem" data-tip="Locations with a live RAM offset (mapped field from /api/catalog)."><span class="k">MEMORY-VERIFIED</span> <b>…</b></span>
+      <span class="pill" id="cnt-mem" data-tip="Locations with a live RAM offset (mapped field from /api/catalog)."><span class="k">RAM MAPPED</span> <b>…</b></span>
       <span class="pill" id="cnt-ap" data-tip="Checks the Archipelago server has confirmed. The catalog carries no per-check AP evidence, so this stays unknown until confirmation is tracked."><span class="k">AP-CONFIRMED</span> <b>unknown</b></span>
     </div>
     <div class="acts">
@@ -420,14 +429,11 @@
     </div>
   </header>
 
-  <div class="board">
+  <div class="board" id="workspace-board" data-workspace="locations">
     <!-- LEFT: what to map -->
     <section class="col facts">
       <div class="hd">
-        <div class="seg" role="tablist">
-          <button type="button" class="on" id="pane-checks" data-tip="Chests, artifacts, armor, cubes. Chests: two in-game save slots for identity, then RAM DUMP for the live flag.">LOCATIONS</button>
-          <button type="button" id="pane-items" data-tip="Inventory / stat / goal rows ds_client writes or watches. Mapped with scan --item (HUD number), not SAVE DIFF.">ITEM WRITES</button>
-        </div>
+        <div><strong id="facts-title">Location catalog</strong><div class="sub" id="facts-sub">Choose a world location to map</div></div>
       </div>
       <div class="pad" id="check-filters">
         <select id="region-select" aria-label="Region" data-tip="Region from Locations.py. Start with Crossroads."></select>
@@ -463,7 +469,9 @@
         </select>
       </div>
       <div class="pad" id="item-tools" hidden>
-        <div class="lbl">ADVANCED — edits targets.json</div>
+        <input id="item-search" type="search" placeholder="Find item or stat" aria-label="Search items and stats">
+        <div class="seg wrap" id="item-filters"><button type="button" class="on" data-item-kind="all">ALL</button><button type="button" data-item-kind="inventory">INVENTORY</button><button type="button" data-item-kind="stat">STATS</button><button type="button" data-item-kind="goal">GOAL</button></div>
+        <details><summary>Advanced · manage targets</summary>
         <div class="row" style="gap:0.35rem;align-items:center">
           <select id="item-add-select" aria-label="Item to add" style="flex:1 1 11rem;min-width:8rem"></select>
           <select id="item-add-type" aria-label="Type" style="flex:0 1 4.5rem;min-width:3.8rem">
@@ -479,6 +487,7 @@
           <button type="button" class="danger" id="btn-item-remove" data-tip="Delete the selected row from targets.json (and re-sync SQLite).">REMOVE</button>
         </div>
         <p class="note" id="item-manage-note" style="margin-top:0.3rem"></p>
+        </details>
       </div>
       <div class="scroll" id="location-list"></div>
     </section>
@@ -486,14 +495,12 @@
     <!-- CENTER: what to do -->
     <section class="col center">
       <div class="hd">
-        <strong id="center-title" hidden>ITEM WRITES</strong>
+        <div id="center-heading" hidden><strong id="center-title">ITEMS &amp; STATS</strong><div class="sub" id="workspace-caption"></div></div>
         <div class="mode-bar" id="work-mode-bar">
           <div class="lbl">WORK MODE — pick what this panel does</div>
           <div class="seg" id="work-seg" role="tablist" aria-label="Work mode">
-            <button type="button" class="on" id="work-tab-diff" data-tip="MODE: identify a check — two save slots (chests) or GAME DATA… (artifacts/armor/cubes). Writes the Keen save_object.">SAVE DIFF</button>
-            <button type="button" id="work-tab-ram" data-tip="MODE: find the live RAM 0→1 flag (mem path). Needs identity first.">RAM DUMP</button>
-            <button type="button" id="work-tab-saves" data-tip="MODE: encode UserId / install saves to Steam. Not mapping.">SAVES</button>
-            <button type="button" id="work-tab-dll" data-tip="MODE: DLL inject lab. TEST = no AP. LIVE = ap_config.json. Not sideload.">DLL LAB</button>
+            <button type="button" class="on" id="work-tab-diff" data-tip="MODE: identify a check — two save slots (chests) or GAME DATA… (artifacts/armor/cubes). Writes the Keen save_object.">IDENTIFY FROM SAVES</button>
+            <button type="button" id="work-tab-ram" data-tip="MODE: find the live RAM 0→1 flag (mem path). Needs identity first.">FIND LIVE FLAG</button>
           </div>
           <span class="sub" id="center-sub">two save slots → Keen identity</span>
         </div>
@@ -805,7 +812,7 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
 
         <div class="body-inner" id="items-panel" hidden>
           <div class="next" id="item-next">
-            <div class="t" id="item-next-t">Pick an item write on the left</div>
+            <div class="t" id="item-next-t">Pick an item or stat on the left</div>
             <div class="d" id="item-next-d"></div>
             <div class="row" id="item-next-acts"></div>
           </div>
@@ -822,9 +829,10 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
           </div>
           <details class="card" id="item-poke-card" hidden>
             <summary>ADVANCED · TEST WRITE — write live RAM</summary>
-            <p class="note" style="margin:0.4rem 0">Effect: writes the chosen value into the running game (WriteProcessMemory) for the selected mapped row. Prove an offset writes correctly; in a real run, the runtimes write these automatically. Independent of what's selected on the left.</p>
+            <p class="note" style="margin:0.4rem 0">Effect: writes the chosen value into the running game (WriteProcessMemory) for the selected mapped row. Prove an offset writes correctly; in a real run, the runtimes write these automatically. Only the item or stat selected on the left can be written from here.</p>
             <div class="row" style="gap:0.4rem">
-              <select id="item-poke-target" aria-label="Poke target" style="flex:1 1 10rem;min-width:8rem"></select>
+              <select id="item-poke-target" aria-label="Selected write target" hidden></select>
+              <span id="item-poke-label" class="note"></span>
               <input id="item-poke-value" type="text" placeholder="value" aria-label="Poke value" style="flex:0 1 6rem;min-width:5rem">
               <button type="button" class="ghost" id="btn-item-poke-test" data-tip="Fill a sensible test value for the selected row">TEST</button>
               <button type="button" class="ghost" id="btn-item-poke" data-tip="Write the value into the running game (WriteProcessMemory). Lists only mapped rows.">WRITE</button>
@@ -849,7 +857,7 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
     <section class="col live">
       <div class="split">
         <div class="hd">
-          <strong>LIVE VALUES</strong>
+          <strong id="watch-title">LIVE VALUES</strong>
           <span class="sub" id="live-sub">game down · last values from ds_client</span>
         </div>
         <div class="scroll" id="watch-list"></div>
@@ -910,7 +918,7 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
           <li>Drop it: delete the object. Don't keep offsets you no longer trust.</li>
           <li>Labels must match <code>Locations.py</code> exactly. Refresh the list with <code>python -m tools sync-world</code>.</li>
         </ul>
-        <h3>ITEM WRITES</h3>
+        <h3>ITEMS &amp; STATS</h3>
         <p>Not chests. Pick the row, copy <code>python -m tools scan --item "Progressive Chaoseater"</code>, type the HUD number, change it, type again. Levels cap 4. Unmapped items wait; they never block others.</p>
         <h3>CLI EQUIVALENTS</h3>
         <ul>
@@ -1071,7 +1079,7 @@ document.addEventListener("keydown", e => {
   }
   if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === "?") { e.preventDefault(); setHelp(!helpOpen()); }
-  else if (e.key === "/") { e.preventDefault(); setPane("checks"); $("catalog-search").focus(); }
+  else if (e.key === "/") { e.preventDefault(); ui.work = "diff"; setPane("checks"); $("catalog-search").focus(); }
   else if ((e.key === "b" || e.key === "B") && !$("btn-baseline").disabled && ui.pane === "checks") $("btn-baseline").click();
   else if ((e.key === "d" || e.key === "D") && !$("btn-diff").disabled && ui.pane === "checks") $("btn-diff").click();
 });
@@ -1372,11 +1380,13 @@ function itemWriteKind(item) {
   if (item.write === "goal") return "goal";
   return item.category || "";
 }
+let itemKind = "all";
 function renderItemList() {
   const box = $("location-list");
-  const rows = catalog.inventory || [];
+  const q = $("item-search").value.trim().toLowerCase();
+  const rows = (catalog.inventory || []).filter(i => (!q || `${i.label} ${i.id} ${i.ap_id ?? ""}`.toLowerCase().includes(q)) && (itemKind === "all" || (i.write === "goal" ? "goal" : i.category) === itemKind));
   if (!rows.length) {
-    box.innerHTML = `<div class="empty">No inventory / goal rows in targets.json.</div>`;
+    box.innerHTML = `<div class="empty">No items or stats match this filter.</div>`;
     return;
   }
   const groups = [
@@ -1443,10 +1453,11 @@ function renderItemManage(item) {
   }
 }
 function renderPokeTargets(preferred) {
-  const items = (catalog.inventory || []).filter(i => i.mapped && i.write !== "goal");
+  const items = preferred?.mapped && preferred.write !== "goal" ? [preferred] : [];
   const card = $("item-poke-card");
   const sel = $("item-poke-target");
   card.hidden = items.length === 0;
+  $("item-poke-label").textContent = items.length ? "Write target: " + preferred.label : "";
   sel.innerHTML = items.map(i => `<option value="${esc(i.id)}">${esc(i.label)} · ${esc(i.dtype)}</option>`).join("");
   if (!items.length) return;
   sel.value = (preferred && items.some(i => i.id === preferred.id)) ? preferred.id : items[0].id;
@@ -1457,14 +1468,14 @@ function renderItemCard() {
   const item = (catalog.inventory || []).find(i => i.id === ui.item);
   renderPokeTargets(item);
   renderItemManage(item);
-  $("item-title").textContent = item ? item.label : "Pick an item write on the left";
+  $("item-title").textContent = item ? item.label : "Pick an item or stat on the left";
   $("item-map-card").hidden = !item;
   if (!item) {
     $("item-meta").innerHTML = "";
     $("item-apply").textContent = "";
     $("item-related").textContent = "";
-    setItemNext("action", "Pick an item write on the left",
-      "These are RAM sites ds_client pokes when ReceivedItems arrive. Chests stay on SAVE DIFF. Mapping: run the scan command, type the HUD number, change it, type again.");
+    setItemNext("action", "Pick an item or stat on the left",
+      "Choose an inventory item, a HUD stat or a goal. Find the offset using the scan command; test writes are optional and separate. For chest opening checks, use Location checks.");
     return;
   }
   const bits = [
@@ -1480,7 +1491,7 @@ function renderItemCard() {
   $("item-map-how").textContent = item.how_line || "";
   $("item-cmd").textContent = item.scan || "";
   $("item-apply").textContent = item.apply || "";
-  $("item-related").textContent = (item.related || []).length
+  $("item-related").textContent = item.category === "inventory" && item.ap_id == null ? "No exact item name in the current AP catalog; verify the upstream alias before LIVE use." : (item.related || []).length
     ? "Also map: " + item.related.join(" · ")
     : "";
   const copyScan = { label: "COPY COMMAND", cls: "primary", run: () => $("item-copy").click() };
@@ -1505,15 +1516,11 @@ function renderItemCard() {
 function setPane(name) {
   ui.pane = name;
   savePrefs();
-  $("pane-checks").classList.toggle("on", name === "checks");
-  $("pane-items").classList.toggle("on", name === "items");
   $("check-filters").hidden = name !== "checks";
   $("capture-panel").hidden = name !== "checks";
   $("items-panel").hidden = name !== "items";
   $("item-tools").hidden = name !== "items";
   $("work-mode-bar").hidden = name !== "checks";
-  $("center-title").hidden = name !== "items";
-  $("center-title").textContent = "ITEM WRITES";
   if (name === "items") {
     $("center-sub").textContent = "HUD scan CLI · ds_client writes when items arrive";
     const rows = catalog.inventory || [];
@@ -1533,8 +1540,6 @@ function setWork(name) {
   savePrefs();
   $("work-tab-diff").classList.toggle("on", name === "diff");
   $("work-tab-ram").classList.toggle("on", name === "ram");
-  $("work-tab-saves").classList.toggle("on", name === "saves");
-  $("work-tab-dll").classList.toggle("on", name === "dll");
   $("work-diff").hidden = name !== "diff";
   $("work-ram").hidden = name !== "ram";
   $("work-saves").hidden = name !== "saves";
@@ -1555,17 +1560,20 @@ function setWork(name) {
   if (ui.pane === "checks") renderCapture();
 }
 function syncNav() {
-  ["nav-map", "nav-saves", "nav-dll"].forEach(id => {
-    const el = $(id);
-    if (el) el.classList.remove("on");
-  });
-  let active = "nav-map";
-  if (ui.pane === "checks") {
-    if (ui.work === "saves") active = "nav-saves";
-    else if (ui.work === "dll") active = "nav-dll";
+  const active = ui.pane === "items" ? "nav-items" : ui.work === "saves" ? "nav-saves" : ui.work === "dll" ? "nav-dll" : "nav-map";
+  for (const id of ["nav-map", "nav-items", "nav-saves", "nav-dll"]) {
+    $(id).classList.toggle("on", id === active);
+    $(id).setAttribute("aria-current", id === active ? "page" : "false");
   }
-  const el = $(active);
-  if (el) el.classList.add("on");
+  const location = active === "nav-map", items = active === "nav-items", saves = active === "nav-saves";
+  $("workspace-board").dataset.workspace = saves ? "saves" : items ? "items" : location ? "locations" : "dll";
+  $("facts-title").textContent = items ? "Inventory & stats catalog" : location ? "Location catalog" : "DLL test location";
+  $("facts-sub").textContent = items ? "Choose what to read or map" : location ? "Choose a world location to identify" : "Optional: select a location to observe";
+  $("work-mode-bar").hidden = !location;
+  $("center-heading").hidden = location;
+  $("center-title").textContent = items ? "ITEMS & STATS" : saves ? "SAVE FILES" : "DLL LAB";
+  $("workspace-caption").textContent = items ? "Map HUD values and inventory; optional advanced writes" : saves ? "Inspect, encode and install saves" : "TEST host, injection and live observation";
+  for (const id of ["cnt-identified", "cnt-mem", "cnt-ap"]) $(id).hidden = !location;
 }
 
 /* ---------- capture panel ---------- */
@@ -2565,12 +2573,14 @@ $("btn-reset").onclick = resetCapture;
 function renderWatches() {
   const box = $("watch-list");
   const s = st?.status || {};
-  const ws = st?.watches || [];
+  const allWatches = st?.watches || [];
+  const ws = allWatches.filter(w => ui.pane === "items" ? w.category !== "location_flag" : ui.work === "diff" || ui.work === "ram" ? w.category === "location_flag" : true);
+  $("watch-title").textContent = ui.pane === "items" ? "LIVE ITEMS & STATS" : ui.work === "diff" || ui.work === "ram" ? "LIVE LOCATION FLAGS" : "LIVE VALUES";
   $("live-sub").textContent = s.attached
     ? "reading " + ws.length + " every " + s.interval_ms + " ms"
     : "game down · last values from ds_client";
   if (!ws.length) {
-    setHTML(box, `<div class="empty">No mapped rows yet. Saved locations and scanned items show here with their live value.</div>`);
+    setHTML(box, `<div class="empty">No mapped live values in this workspace.</div>`);
     return;
   }
   const now = Date.now() / 1000;
@@ -2581,7 +2591,7 @@ function renderWatches() {
     const meta = live
       ? ("observed" + (w.prev != null ? " · was " + w.prev : " · steady"))
       : s.attached ? "unreadable — bad offset or pointer?" : (w.verified != null ? "verified · last seen" : "stale — no value yet");
-    return `<div class="watch${w.id === ui.sel ? " sel" : ""}${fresh ? " flash" : ""}" data-tip="${esc(w.label)}\n${esc(w.category)} · ${esc(w.dtype)} · ${esc(w.offset)}">
+    return `<div class="watch${w.id === (ui.pane === "items" ? ui.item : ui.sel) ? " sel" : ""}${fresh ? " flash" : ""}" data-tip="${esc(w.label)}\n${esc(w.category)} · ${esc(w.dtype)} · ${esc(w.offset)}">
       <span class="name">${esc(w.label)}</span><span class="val${live ? "" : " stale"}">${esc(val)}</span>
       <div class="meta"><span>${esc(w.category)}${w.region ? " · " + esc(w.region) : ""}</span><span>${esc(meta)}</span></div>
     </div>`;
@@ -2959,11 +2969,12 @@ $("tab-json").onclick = () => showPreviewTab("json");
 $("tab-md").onclick = () => showPreviewTab("md");
 
 /* ---------- controls ---------- */
-$("pane-checks").onclick = () => setPane("checks");
-$("pane-items").onclick = () => setPane("items");
-$("nav-map").onclick = () => { setPane("checks"); setWork("diff"); };
-$("nav-saves").onclick = () => { setPane("checks"); setWork("saves"); };
-$("nav-dll").onclick = () => { setPane("checks"); setWork("dll"); };
+$("nav-items").onclick = () => setPane("items");
+$("item-search").oninput = renderItemList;
+document.querySelectorAll("[data-item-kind]").forEach(b => b.onclick = () => { itemKind = b.dataset.itemKind; document.querySelectorAll("[data-item-kind]").forEach(x => x.classList.toggle("on", x === b)); renderItemList(); });
+$("nav-map").onclick = () => { ui.work = ["diff", "ram"].includes(ui.work) ? ui.work : "diff"; setPane("checks"); };
+$("nav-saves").onclick = () => { ui.work = "saves"; setPane("checks"); };
+$("nav-dll").onclick = () => { ui.work = "dll"; setPane("checks"); };
 $("work-tab-diff").onclick = () => setWork("diff");
 $("work-tab-ram").onclick = () => {
   const loc = selected();
@@ -2977,8 +2988,6 @@ $("work-tab-ram").onclick = () => {
   }
   setWork("ram");
 };
-$("work-tab-saves").onclick = () => setWork("saves");
-$("work-tab-dll").onclick = () => setWork("dll");
 $("dll-mode-test").onclick = () => dllAction("/api/dll/mode", { mode: "test" }, "mode");
 $("dll-mode-live").onclick = () => dllAction("/api/dll/mode", { mode: "live" }, "mode");
 $("btn-dll-start").onclick = () => {
@@ -3140,7 +3149,10 @@ document.querySelectorAll(".copy").forEach(b => b.onclick = async () => {
   } catch (e) {
     log("ERR", "catalog: " + e.message);
   }
-  setPane(ui.pane === "items" ? "items" : "checks");
+  const workspace = new URLSearchParams(location.search).get("workspace");
+  if (workspace === "dll" || workspace === "saves") { ui.work = workspace; setPane("checks"); }
+  else if (workspace === "items") setPane("items");
+  else setPane(ui.pane === "items" ? "items" : "checks");
   loadSavSlots();
   poll();
 })();
