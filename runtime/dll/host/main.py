@@ -160,10 +160,11 @@ def main(argv: Optional[list[str]] = None) -> int:
         overlay = Overlay("DSH — waiting for injected DLL")
 
     handler = OpenHandler(catalog=catalog, runtime=ap_runtime, identities=identities, overlay=overlay)
-    # Recover any observations persisted by a previous process (catalog misses
-    # and checks seen before the first Connect) before we accept new opens.
+    # Recover any observations persisted by a previous process — but only once
+    # the Connected packet names the seed (seed-scoped replay). No replay before
+    # that, so a previous seed's checks can never leak into a new seed.
     if ap_runtime is not None:
-        handler.flush_observations()
+        ap_runtime.set_on_connected(lambda s, t, sl: handler.flush_observations(s, t, sl))
 
     if args.simulate_open:
         try:

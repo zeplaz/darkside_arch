@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warmastered · Playtest</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 18px 60px;max-width:800px;background:#121619;color:#efeae2;font:16px/1.5 system-ui}
+header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;color:#eeb981;letter-spacing:.1em;font-size:13px}
+h1,h2{line-height:1.2;margin:12px 0}h2{font-size:21px}p{color:#bdc8cc;margin:10px 0 18px}section{background:#1d2429;border:1px solid #37434a;border-radius:10px;padding:18px;margin:16px 0}
+input,select,button,textarea{font:inherit;background:#10161a;color:inherit;border:1px solid #62747e;border-radius:5px;padding:9px;max-width:100%}
+button{background:#edbb86;color:#221b16;font-weight:650;cursor:pointer}button:disabled{opacity:.55}a{color:#c3d5df}
+textarea,#path{width:100%}textarea{font:14px/1.6 monospace}label{display:block}summary{cursor:pointer;color:#edbb86}details{margin:14px 0}
+output{display:block;margin-top:12px;color:#9fe3cc;overflow-wrap:anywhere}output[data-bad=true]{color:#ffb69f}
+</style>
+<header>WARMASTERED / X64 <a href="/">Mapping tools</a></header>
+<h1>Hotel playtest</h1>
+<p>Read-only checks · No DLL or AP connection needed. Keep this tab open through the game restart.</p>
+<section>
+<h2>01 &nbsp; Hotel chests</h2>
+<p>Use three spare manual slots. Save before either life chest, after the first, then after the second. Wait for saving to finish. Check the file and refresh slots.</p>
+<label>Steam save file<input id="path" placeholder="Full path to your active .sav" spellcheck="false"></label>
+<div class="row" style="margin:12px 0"><button id="refresh">Refresh slots</button><span id="slots"></span></div>
+<div class="row">
+<label>Before <select id="before"></select></label>
+<label>After <select id="after"></select></label>
+<label>Expect <select id="expect"><option>Chest 1</option><option>Chest 2</option><option>Neither</option></select></label>
+<button id="compare" disabled>Compare</button></div>
+<output id="chest" role="status"></output>
+</section>
+<section>
+<h2>02 &nbsp; Soul balance</h2>
+<p>Wait for the HUD to settle. Enter its number, check it, earn souls and repeat. Save, fully exit the game, relaunch and reload that save. Check again.</p>
+<form id="souls" class="row">
+<label>Step <select id="step"><option>Start</option><option>Earn</option><option>Spend</option><option>Restart</option></select></label>
+<label>HUD souls <input id="hud" type="number" min="0" required style="width:125px"></label>
+<button>Check now</button></form>
+<output id="balance" role="status"></output>
+</section>
+<section>
+<h2>03 &nbsp; Send results</h2>
+<p>Copy the report to the developer before closing. Include what went wrong. Skipped steps are untested.</p>
+<textarea id="report" aria-label="Test report" rows="7" readonly>Warmastered x64 · Hotel playtest</textarea>
+<button id="copy">Copy report</button><output id="copied" role="status"></output>
+</section>
+<script>
+const el=id=>document.getElementById(id);
+let start=null;
+async function request(url,data){
+ const response=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'});
+ const result=await response.json();
+ if(!response.ok||result.error)throw Error(result.error||'Dashboard unavailable');
+ return result;
+}
+function show(id,text,bad=false,log=true){
+ const out=el(id);out.textContent=text;out.dataset.bad=bad;
+ if(log){el('report').value+='\n'+text;el('copied').textContent=''}
+}
+function ready(){
+ el('compare').disabled=!el('before').value||!el('after').value||el('before').value===el('after').value;
+}
+for(const id of ['before','after','expect'])el(id).onchange=()=>{ready();el('chest').textContent=''};
+el('path').oninput=()=>{el('compare').disabled=true;el('slots').textContent='Refresh after editing';el('chest').textContent='';el('before').replaceChildren();el('after').replaceChildren()};
+async function refresh(){
+ el('path').oninput();el('path').disabled=el('refresh').disabled=true;
+ try{
+ const data=await request('/api/save-slots?path='+encodeURIComponent(el('path').value.trim()));
+ if(data.path)el('path').value=data.path;
+ for(const id of ['before','after']){
+ el(id).add(new Option('Select',''));
+ for(const n of data.slots)el(id).add(new Option(n===-1?'Auto':'Slot '+n,n));
+ }
+ el('slots').textContent=data.slots.length>=2?'Select two different slots.':'Need two saves. Check the path.';
+ }catch(e){el('slots').textContent=e.message}
+ finally{el('path').disabled=el('refresh').disabled=false}
+}
+el('refresh').onclick=refresh;
+el('compare').onclick=async()=>{
+ const before=el('before').value,after=el('after').value,i=el('expect').selectedIndex;
+ const name='Slots '+before+' → '+after+' · '+el('expect').value;
+ const controls=['path','refresh','before','after','expect','compare'];
+ controls.forEach(k=>el(k).disabled=true);show('chest','Reading saves…',false,false);
+ try{
+ const {chests}=await request('/api/test/chests',{path:el('path').value,before,after});
+ const ok=chests.every((v,j)=>v===(i===j?'opened':'no transition'));
+ show('chest',name+' · '+(ok?'MATCH':'MISMATCH')+' · 1: '+chests[0]+', 2: '+chests[1],!ok);
+ }catch(e){show('chest',name+' · UNTESTED · Check save path and war decoder.',true);el('chest').textContent+=' '+e.message}
+ finally{controls.forEach(k=>el(k).disabled=false);ready()}
+};
+el('souls').onsubmit=async e=>{
+ e.preventDefault();const step=el('step').value,hud=Number(el('hud').value);
+ const name=step+' · HUD '+hud;
+ const fields=Array.from(e.target.elements);fields.forEach(f=>f.disabled=true);
+ try{
+ const {value,session}=await request('/api/test/souls',{});
+ if(step==='Start')start=session;
+ const invalid=step==='Restart'&&(!start||session===start);
+ const result=invalid?'UNTESTED · Need Start and a fresh game process':value===hud?'MATCH':'MISMATCH';
+ show('balance',name+' · read '+value+' · '+result+' · '+session,invalid||value!==hud);
+ el('hud').value='';
+ }catch(e){show('balance',name+' · UNTESTED · No reading',true);el('balance').textContent+=' '+e.message}
+ finally{fields.forEach(f=>f.disabled=false)}
+};
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('report').value);el('copied').textContent='Copied'}
+ catch{el('report').select();el('copied').textContent='Press Ctrl+C'}
+};
+refresh();
+</script>
+</html>

@@ -126,6 +126,82 @@ class TestAck(unittest.TestCase):
         self.assertEqual(ack, (2, 6, 342))
 
 
+class TestStrictBoolean(unittest.TestCase):
+    def test_string_false_is_not_confirmed(self) -> None:
+        st, h = make_harness()
+        rt, handler = h.attach()
+        handler.handle_line(
+            json.dumps(
+                {"op": "open", "region_id": 2, "layer_id": 6, "object_id": 342, "confirmed": "false"}
+            )
+        )
+        self.assertEqual(rt.checks, [], "string 'false' must never confirm")
+
+    def test_string_true_is_not_confirmed(self) -> None:
+        st, h = make_harness()
+        rt, handler = h.attach()
+        handler.handle_line(
+            json.dumps(
+                {"op": "open", "region_id": 2, "layer_id": 6, "object_id": 342, "confirmed": "true"}
+            )
+        )
+        self.assertEqual(rt.checks, [], "string 'true' must not confirm (strict boolean)")
+
+    def test_json_true_confirms(self) -> None:
+        st, h = make_harness()
+        rt, handler = h.attach()
+        handler.handle_line(
+            json.dumps(
+                {"op": "open", "region_id": 2, "layer_id": 6, "object_id": 342, "confirmed": True}
+            )
+        )
+        self.assertEqual(rt.checks, [[2000]])
+
+    def test_absent_is_not_confirmed(self) -> None:
+        st, h = make_harness()
+        rt, handler = h.attach()
+        handler.handle_line(
+            json.dumps({"op": "open", "region_id": 2, "layer_id": 6, "object_id": 342})
+        )
+        self.assertEqual(rt.checks, [], "an absent confirmed field is a candidate")
+
+
+class TestSeedScoping(unittest.TestCase):
+    def test_restart_does_not_transfer_checks_across_seeds(self) -> None:
+        with workspace_tmp_db() as db:
+            # Seed A: observe chest 1 (resolved) + chest 3 (catalog miss, unresolved).
+            st_a = ApState(db)
+            h_a = ReplayHarness(CATALOG, IDENTITIES, st_a)
+            rt_a, handler_a = h_a.attach("A", 0, 0)
+            h_a.open(handler_a, **CHEST1)
+            h_a.open(handler_a, **MISS)
+            self.assertEqual(rt_a.checks, [[2000]])
+            self.assertEqual(
+                st_a.unresolved_observations("A", 0, 0),
+                [("2/6/344/Triggered", "Hotel Chest 3")],
+            )
+            st_a.close()
+
+            # Restart over the same DB, connect a DIFFERENT seed.
+            st_b = ApState(db)
+            h_b = ReplayHarness(CATALOG, IDENTITIES, st_b)
+            rt_b, handler_b = h_b.attach("B", 0, 0)
+            handler_b.flush_observations("B", 0, 0)
+            to_send_b = h_b.reconnect("B", 0, 0, server_checked=[], pending=[])
+            self.assertEqual(rt_b.checks, [], "seed B must not receive seed A's checks")
+            self.assertEqual(to_send_b, [], "seed B must not re-send seed A's checks")
+            st_b.close()
+
+            # Reconnect the ORIGINAL seed: recover its check exactly once.
+            st_a2 = ApState(db)
+            h_a2 = ReplayHarness(CATALOG, IDENTITIES, st_a2)
+            _, handler_a2 = h_a2.attach("A", 0, 0)
+            handler_a2.flush_observations("A", 0, 0)
+            to_send_a = h_a2.reconnect("A", 0, 0, server_checked=[], pending=[])
+            self.assertEqual(to_send_a, [2000], "seed A must recover its own check")
+            st_a2.close()
+
+
 class TestReconnect(unittest.TestCase):
     def test_disconnect_before_send_resends_once(self) -> None:
         st, h = make_harness()

@@ -22,6 +22,7 @@ else is offline-tested in ``tests/test_recorder.py``.
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 import time
 from pathlib import Path
@@ -30,13 +31,11 @@ from typing import Optional
 from runtime.mem.models import PROCESS_NAME, TARGETS_FILE, WatchTarget, load_targets
 from runtime.mem.recorder import (
     DEFAULT_LOG_PATH,
-    Candidate,
     ProcessIdentity,
     Recorder,
     VerdictLog,
     build_key,
     failures_by_session,
-    select_candidate,
     summarize,
 )
 from runtime.mem import win32
@@ -89,6 +88,43 @@ def _read_candidate(target: WatchTarget, identity: ProcessIdentity) -> Optional[
         win32.close_handle(handle)
 
 
+def _record_once(target: WatchTarget, build: str, log: VerdictLog, args) -> int:
+    """Take ONE named sample immediately (retrying past loading screens) and
+    exit. ``args.expected`` is bound to this sample only."""
+    observed: Optional[float] = None
+    for _ in range(max(1, args.retries)):
+        procs = _find_processes()
+        if len(procs) != 1:
+            time.sleep(args.retry_delay)
+            continue
+        observed = _read_candidate(target, procs[0])
+        if observed is not None and math.isfinite(observed):
+            break
+        time.sleep(args.retry_delay)
+
+    def is_alive(pid: int) -> bool:
+        import psutil
+
+        return psutil.pid_exists(pid)
+
+    def discover() -> Optional[ProcessIdentity]:
+        procs = _find_processes()
+        return procs[0] if len(procs) == 1 else None
+
+    rec = Recorder(log, build=build, is_alive=is_alive, discover=discover, tolerance=args.tolerance)
+    rec.tick()  # attach so the row carries the right session token (or stays blank)
+    row = rec.record(
+        save=args.save,
+        action=args.action,
+        expected=args.expected,
+        observed=observed,
+        source="hud" if args.expected is not None else "prompt-unverified",
+    )
+    print(f"[RECORD] {row.to_dict()}")
+    print(f"[SUMMARY] {summarize(log.load())}")
+    return 0
+
+
 def run_record(args) -> int:
     if sys.platform != "win32":
         print("[ERROR] recorder requires Windows.")
@@ -113,6 +149,8 @@ def run_record(args) -> int:
     print(f"[BUILD] {build}  ({exe})")
 
     log = VerdictLog(Path(args.log))
+    if args.once:
+        return _record_once(target, build, log, args)
 
     def is_alive(pid: int) -> bool:
         import psutil
@@ -140,6 +178,10 @@ def run_record(args) -> int:
         tolerance=args.tolerance,
     )
 
+    # A supplied --expected is bound to the FIRST sample only; later samples
+    # (e.g. after a relaunch) prompt for their own HUD value instead of reusing
+    # a stale number.
+    expected_once = args.expected
     last_identity: Optional[ProcessIdentity] = None
     print(f"[INIT] recording {target.label!r} -> {log.path} (Ctrl+C to stop)")
     try:
@@ -153,7 +195,8 @@ def run_record(args) -> int:
             if rec.phase.value == "attached" and rec.identity != last_identity:
                 last_identity = rec.identity
                 observed = _read_candidate(target, rec.identity)
-                expected = args.expected
+                expected = expected_once
+                expected_once = None
 
                 # Prompt only when no verified reference was supplied.
                 if expected is None and observed is not None:
@@ -167,22 +210,12 @@ def run_record(args) -> int:
                             print("[WARN] not a number; recording untested.")
                             expected = None
 
-                sel = select_candidate(
-                    [Candidate(target.id, observed)], expected, tolerance=args.tolerance
-                ) if expected is not None else None
-
-                verdict = None
-                if sel is not None:
-                    # Single candidate: pass/fail is the tolerance check; an
-                    # ambiguous/unreadable read is reported, never guessed.
-                    verdict = "pass" if sel.ok else ("fail" if observed is not None else "untested")
                 row = rec.record(
                     save=args.save,
                     action=args.action,
                     expected=expected,
                     observed=observed,
                     source="hud" if expected is not None else "prompt-unverified",
-                    verdict=verdict,
                 )
                 print(f"[RECORD] {row.to_dict()}")
 
@@ -212,6 +245,15 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--expected", type=float, default=None, help="independent expected value; prompt if omitted")
     p.add_argument("--tolerance", type=float, default=0.5, help="float match band (default 0.5)")
     p.add_argument("--interval", type=float, default=1.0, help="poll seconds (default 1.0)")
+    p.add_argument(
+        "--once",
+        action="store_true",
+        help="take one named sample immediately (with retry) and exit",
+    )
+    p.add_argument("--retries", type=int, default=5, help="read retries in --once mode (default 5)")
+    p.add_argument(
+        "--retry-delay", type=float, default=1.0, help="seconds between read retries (default 1.0)"
+    )
     args = p.parse_args(argv)
     return run_record(args)
 

@@ -87,16 +87,28 @@ MOD_NOREPEAT = 0x4000
 WM_HOTKEY = 0x0312
 WM_QUIT = 0x0012
 HISTORY_EVENTS = 8
+CLIENT_DISCONNECT_ERRORS = (BrokenPipeError, ConnectionAbortedError, ConnectionResetError)
+
+
+def _body_response(
+    handler: BaseHTTPRequestHandler, body: bytes, content_type: str, status: int = 200
+) -> None:
+    try:
+        handler.send_response(status)
+        handler.send_header("Content-Type", content_type)
+        handler.send_header("Cache-Control", "no-store")
+        handler.send_header("Content-Length", str(len(body)))
+        handler.end_headers()
+        handler.wfile.write(body)
+    except CLIENT_DISCONNECT_ERRORS:
+        # The browser may cancel a poll before we finish. No second HTTP
+        # response can be sent on this connection, even if only headers failed.
+        handler.close_connection = True
 
 
 def _json_response(handler: BaseHTTPRequestHandler, payload: Any, status: int = 200) -> None:
     raw = json.dumps(payload, default=str).encode("utf-8")
-    handler.send_response(status)
-    handler.send_header("Content-Type", "application/json")
-    handler.send_header("Cache-Control", "no-store")
-    handler.send_header("Content-Length", str(len(raw)))
-    handler.end_headers()
-    handler.wfile.write(raw)
+    _body_response(handler, raw, "application/json", status)
 
 
 def _read_json(handler: BaseHTTPRequestHandler) -> dict:
@@ -1044,17 +1056,21 @@ def _make_handler(db_path: Path, monitor: GameMonitor):
         def log_message(self, fmt: str, *args) -> None:
             return
 
+        def handle(self) -> None:
+            # Also cover stdlib I/O outside _body_response (request parsing,
+            # 404 responses and the final flush).
+            try:
+                super().handle()
+            except CLIENT_DISCONNECT_ERRORS:
+                self.close_connection = True
+
         def do_GET(self) -> None:
             url = urlparse(self.path)
             path = url.path
-            if path in ("/", "/index.html"):
-                body = PAGE_PATH.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Cache-Control", "no-store")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
+            if path in ("/", "/index.html", "/test"):
+                page = PAGE_PATH.with_name("test.html") if path == "/test" else PAGE_PATH
+                body = page.read_bytes()
+                _body_response(self, body, "text/html; charset=utf-8")
                 return
             try:
                 if path == "/api/state":
@@ -1125,7 +1141,24 @@ def _make_handler(db_path: Path, monitor: GameMonitor):
         def do_POST(self) -> None:
             path = urlparse(self.path).path
             try:
-                body = _read_json(self)
+                try:
+                    body = _read_json(self)
+                except CLIENT_DISCONNECT_ERRORS:
+                    self.close_connection = True
+                    return
+                if path == "/api/test/chests":
+                    from tools.playtest import compare
+                    sav = _sav_from(body.get("path"))
+                    before = int(str(body.get("before")))
+                    after = int(str(body.get("after")))
+                    if before not in occupied_slots(sav) or after not in occupied_slots(sav):
+                        raise ValueError("Refresh and select occupied slots.")
+                    _json_response(self, compare(sav, before, after))
+                    return
+                if path == "/api/test/souls":
+                    from tools.playtest import sample
+                    _json_response(self, sample())
+                    return
                 if path == "/api/capture/before":
                     _json_response(self, capture_before(str(body.get("id") or "")))
                     return

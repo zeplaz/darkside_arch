@@ -109,7 +109,9 @@ class OpenHandler:
             return None
         ack = (region_id, layer_id, object_id)
         value_key = str(msg.get("value_key") or "Triggered")
-        confirmed = bool(msg.get("confirmed", False))
+        # Strict boolean: only the JSON literal `true` confirms. `bool(...)` would
+        # treat the string "false" (and any other non-empty string) as true.
+        confirmed = msg.get("confirmed", False) is True
         key: IdentityKey = (region_id, layer_id, object_id, value_key)
         ident = self.identities.get(key)
         if ident is None:
@@ -155,6 +157,14 @@ class OpenHandler:
             self.runtime.submit_location_checks([resolved])
         return ack
 
+    def _seed_scope(self) -> tuple[str, int, int]:
+        """Current (seed, team, slot), or ("", 0, 0) before the first Connected."""
+        if self.runtime is not None:
+            ident = getattr(self.runtime, "identity", None)
+            if ident is not None:
+                return ident
+        return ("", 0, 0)
+
     def _observe(
         self, key: IdentityKey, label: str, loc_id: Optional[int]
     ) -> tuple[bool, Optional[int]]:
@@ -166,7 +176,10 @@ class OpenHandler:
         ``ApState.add_checked_locations``, scoped by seed/team/slot.
         """
         if self.state is not None:
-            return self.state.observe_location(identity_key_str(key), label, loc_id)
+            seed_name, team, slot = self._seed_scope()
+            return self.state.observe_location(
+                identity_key_str(key), label, loc_id, seed_name, team, slot
+            )
         # No persistent ledger (--no-ap): in-memory dedup for logging only. A
         # catalog miss is deliberately not added so a later corrected open can
         # still resolve.
@@ -175,17 +188,34 @@ class OpenHandler:
             self._reported.add(key)
         return is_new, loc_id
 
-    def flush_observations(self) -> None:
-        """Replay the persisted observation ledger: re-resolve catalog misses
-        and re-submit every resolved observation (idempotent). Survives a
-        process restart where the DLL/REPORTED sets no longer re-fire."""
+    def flush_observations(
+        self,
+        seed_name: Optional[str] = None,
+        team: Optional[int] = None,
+        slot: Optional[int] = None,
+    ) -> None:
+        """Replay the persisted observation ledger for ONE seed scope.
+
+        Catalog misses are re-resolved and every resolved observation is
+        re-submitted (idempotent), but only for the given seed/team/slot. Legacy
+        unscoped rows (empty seed) are quarantined: they are never replayed.
+        With no seed yet (before the first Connected) this is a no-op, so replay
+        is deferred to the Connected hook.
+        """
         if self.state is None or self.runtime is None:
             return
-        for ikey, label in self.state.unresolved_observations():
+        if seed_name is None:
+            seed_name, team, slot = self._seed_scope()
+        else:
+            team = 0 if team is None else team
+            slot = 0 if slot is None else slot
+        if not seed_name:
+            return
+        for ikey, label in self.state.unresolved_observations(seed_name, team, slot):
             loc_id = self.catalog.location_id(label)
             if loc_id is not None:
                 self.state.resolve_observation(ikey, loc_id)
                 print(f"[dll] recovered catalog miss {label} (AP {loc_id})")
                 self.runtime.submit_location_checks([loc_id])
-        for ikey, label, loc_id in self.state.resolved_observations():
+        for ikey, label, loc_id in self.state.resolved_observations(seed_name, team, slot):
             self.runtime.submit_location_checks([loc_id])

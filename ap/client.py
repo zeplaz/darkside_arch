@@ -7,7 +7,7 @@ import queue
 import ssl
 import threading
 from dataclasses import replace
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 
 import websockets
 
@@ -54,7 +54,12 @@ class ApRuntime:
         self._identity: Optional[tuple[str, int, int]] = None
         self._pending_locations: list[int] = []  # checks seen before the first Connected
         self._goal_pending = False  # goal reached before the first Connected
+        self._on_connected: Optional[Callable[[str, int, int], None]] = None
         self._lock = threading.Lock()
+
+    def set_on_connected(self, cb: Callable[[str, int, int], None]) -> None:
+        """Register a seed-scoped replay hook fired once a seed is known."""
+        self._on_connected = cb
 
     @property
     def identity(self) -> Optional[tuple[str, int, int]]:
@@ -294,6 +299,8 @@ class ApClient:
         self.runtime.set_identity(seed, team, slot)
         state = self.runtime.state
         state.bind_server(seed, team, slot, cfg.host, cfg.port)
+        if self.runtime._on_connected is not None:
+            self.runtime._on_connected(seed, team, slot)
         pending, goal_pending = self.runtime.take_pending()
         server_checked = [int(x) for x in packet.get("checked_locations") or []]
         to_send = reconcile_checks(

@@ -100,6 +100,9 @@ class ApState:
                 label TEXT NOT NULL,
                 location_id INTEGER,
                 resolved INTEGER NOT NULL DEFAULT 0,
+                seed_name TEXT NOT NULL DEFAULT '',
+                team INTEGER NOT NULL DEFAULT 0,
+                slot INTEGER NOT NULL DEFAULT 0,
                 first_seen TEXT NOT NULL DEFAULT '',
                 last_seen TEXT NOT NULL DEFAULT ''
             )
@@ -120,7 +123,24 @@ class ApState:
             )
             """
         )
+        self._ensure_observation_scope_columns()
         self._conn.commit()
+
+    def _ensure_observation_scope_columns(self) -> None:
+        """Migrate older DBs that predate seed-scoping on the observation ledger."""
+        cols = {r[1] for r in self._conn.execute("PRAGMA table_info(location_observations)")}
+        if "seed_name" not in cols:
+            self._conn.execute(
+                "ALTER TABLE location_observations ADD COLUMN seed_name TEXT NOT NULL DEFAULT ''"
+            )
+        if "team" not in cols:
+            self._conn.execute(
+                "ALTER TABLE location_observations ADD COLUMN team INTEGER NOT NULL DEFAULT 0"
+            )
+        if "slot" not in cols:
+            self._conn.execute(
+                "ALTER TABLE location_observations ADD COLUMN slot INTEGER NOT NULL DEFAULT 0"
+            )
 
     def _ensure_slot(self, seed_name: str, team: int, slot: int) -> None:
         self._conn.execute(
@@ -337,6 +357,9 @@ class ApState:
         identity_key: str,
         label: str,
         location_id: Optional[int] = None,
+        seed_name: str = "",
+        team: int = 0,
+        slot: int = 0,
     ) -> tuple[bool, Optional[int]]:
         """Dedup + persist one raw observation.
 
@@ -349,7 +372,7 @@ class ApState:
         with self._lock:
             row = self._conn.execute(
                 """
-                SELECT location_id, resolved FROM location_observations
+                SELECT location_id, resolved, seed_name FROM location_observations
                 WHERE identity_key = ?
                 """,
                 (identity_key,),
@@ -358,15 +381,19 @@ class ApState:
                 self._conn.execute(
                     """
                     INSERT INTO location_observations (
-                        identity_key, label, location_id, resolved, first_seen, last_seen
+                        identity_key, label, location_id, resolved,
+                        seed_name, team, slot, first_seen, last_seen
                     )
-                    VALUES (?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         identity_key,
                         label,
                         location_id,
                         1 if location_id is not None else 0,
+                        seed_name,
+                        team,
+                        slot,
                         now,
                         now,
                     ),
@@ -375,14 +402,27 @@ class ApState:
                 return True, location_id
             existing = int(row["location_id"]) if row["location_id"] is not None else None
             if not bool(row["resolved"]) and location_id is not None:
-                self._conn.execute(
-                    """
-                    UPDATE location_observations
-                    SET location_id = ?, resolved = 1, last_seen = ?
-                    WHERE identity_key = ?
-                    """,
-                    (location_id, now, identity_key),
-                )
+                # Resolve in place; adopt the new seed if the stored row was a
+                # legacy (unscoped) row so it stops being quarantined.
+                if not str(row["seed_name"]) and seed_name:
+                    self._conn.execute(
+                        """
+                        UPDATE location_observations
+                        SET location_id = ?, resolved = 1, seed_name = ?, team = ?, slot = ?,
+                            last_seen = ?
+                        WHERE identity_key = ?
+                        """,
+                        (location_id, seed_name, team, slot, now, identity_key),
+                    )
+                else:
+                    self._conn.execute(
+                        """
+                        UPDATE location_observations
+                        SET location_id = ?, resolved = 1, last_seen = ?
+                        WHERE identity_key = ?
+                        """,
+                        (location_id, now, identity_key),
+                    )
                 self._conn.commit()
                 return False, location_id
             self._conn.execute(
@@ -419,24 +459,48 @@ class ApState:
             self._conn.commit()
             return True
 
-    def unresolved_observations(self) -> list[tuple[str, str]]:
+    def unresolved_observations(
+        self, seed_name: Optional[str] = None, team: int = 0, slot: int = 0
+    ) -> list[tuple[str, str]]:
         with self._lock:
-            rows = self._conn.execute(
-                """
-                SELECT identity_key, label FROM location_observations
-                WHERE resolved = 0 ORDER BY first_seen
-                """
-            ).fetchall()
+            if seed_name is None:
+                rows = self._conn.execute(
+                    """
+                    SELECT identity_key, label FROM location_observations
+                    WHERE resolved = 0 ORDER BY first_seen
+                    """
+                ).fetchall()
+            else:
+                rows = self._conn.execute(
+                    """
+                    SELECT identity_key, label FROM location_observations
+                    WHERE resolved = 0 AND seed_name = ? AND team = ? AND slot = ?
+                    ORDER BY first_seen
+                    """,
+                    (seed_name, team, slot),
+                ).fetchall()
             return [(str(r["identity_key"]), str(r["label"])) for r in rows]
 
-    def resolved_observations(self) -> list[tuple[str, str, int]]:
+    def resolved_observations(
+        self, seed_name: Optional[str] = None, team: int = 0, slot: int = 0
+    ) -> list[tuple[str, str, int]]:
         with self._lock:
-            rows = self._conn.execute(
-                """
-                SELECT identity_key, label, location_id FROM location_observations
-                WHERE resolved = 1 ORDER BY first_seen
-                """
-            ).fetchall()
+            if seed_name is None:
+                rows = self._conn.execute(
+                    """
+                    SELECT identity_key, label, location_id FROM location_observations
+                    WHERE resolved = 1 ORDER BY first_seen
+                    """
+                ).fetchall()
+            else:
+                rows = self._conn.execute(
+                    """
+                    SELECT identity_key, label, location_id FROM location_observations
+                    WHERE resolved = 1 AND seed_name = ? AND team = ? AND slot = ?
+                    ORDER BY first_seen
+                    """,
+                    (seed_name, team, slot),
+                ).fetchall()
             return [
                 (str(r["identity_key"]), str(r["label"]), int(r["location_id"]))
                 for r in rows

@@ -2,7 +2,29 @@
 
 Darksiders **Warmastered (Steam x64)** Archipelago client — two deployable player runtimes plus the mapping toolchain.
 
-[Agent handoff for x64 chest detection, soul tracking and War Is Here research](docs/chest_pilot.md)
+## Sacha — playtest (start here)
+
+From the repository root, using the project Python environment:
+
+```powershell
+pip install -r requirements-dev.txt
+python -m tools dashboard
+```
+
+**Open [the dedicated playtest page](http://127.0.0.1:8765/test).** The dashboard initially opens the mapping tools; either use the direct link or click **Playtest** in the top-right header next to **? HELP** and **RELOAD**.
+
+Use **Warmastered Steam x64**. Back up your save and use spare manual slots. No AP connection, DLL injection or world edits are needed. If the **WAR** indicator on the mapping dashboard is red, open **SAVE DIFF → INSTALL WAR** first ([setup guide](docs/DASHBOARD.md#save-diff---identify)).
+
+| Step | What to do | Expected |
+|------|------------|----------|
+| Hotel chests | Save A before both life chests, B after the first, C after the second. Click **Refresh slots**; compare A → B with **Chest 1** selected, then B → C with **Chest 2** selected. | MATCH twice |
+| Souls | Enter the current HUD count under **Start**, click **Check now**. Earn souls and repeat under **Earn**. | MATCH twice |
+| Restart | Save, exit the game completely, relaunch and load the save. Keep the same playtest tab open. Select **Restart**, enter the current HUD count and click **Check now**. | MATCH in a new game session |
+| Report | Click **Copy report** and send the text back, including mismatches, skipped steps and errors. | One report |
+
+Keep the dashboard running throughout. If you cannot obtain a closed-chest checkpoint, skip that comparison. These tests check saved chest changes and live soul readings, not AP delivery or real-time chest detection.
+
+[Full playtest instructions](docs/sacha_test.md) · [Dashboard review and cleanup plan](docs/dashboard_handoff.md) · [Agent handoff for chest and soul detection](docs/chest_pilot.md)
 
 ## Runtimes (ship one)
 
