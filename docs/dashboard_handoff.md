@@ -1,6 +1,6 @@
 # Dashboard review and agent handoff
 
-Review of 96e17a6. Sacha owns world design. Use [the smoke test](sacha_test.md) for live evidence. Keep the new /test route independent of the mapping workflow.
+Review of 96e17a6. Sacha owns world design. Use [the playtest](sacha_test.md) for live evidence: selectable world chests, save candidates, RAM baseline/diff and DLL TEST log windows. Keep the new /test route independent of the mapping workflow.
 
 ## Reliability work before live AP
 

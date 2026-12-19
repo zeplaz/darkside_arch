@@ -4,106 +4,103 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Warmastered · Playtest</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:28px 18px 60px;max-width:800px;background:#121619;color:#efeae2;font:16px/1.5 system-ui}
-header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;color:#eeb981;letter-spacing:.1em;font-size:13px}
-h1,h2{line-height:1.2;margin:12px 0}h2{font-size:21px}p{color:#bdc8cc;margin:10px 0 18px}section{background:#1d2429;border:1px solid #37434a;border-radius:10px;padding:18px;margin:16px 0}
-input,select,button,textarea{font:inherit;background:#10161a;color:inherit;border:1px solid #62747e;border-radius:5px;padding:9px;max-width:100%}
-button{background:#edbb86;color:#221b16;font-weight:650;cursor:pointer}button:disabled{opacity:.55}a{color:#c3d5df}
-textarea,#path{width:100%}textarea{font:14px/1.6 monospace}label{display:block}summary{cursor:pointer;color:#edbb86}details{margin:14px 0}
-output{display:block;margin-top:12px;color:#9fe3cc;overflow-wrap:anywhere}output[data-bad=true]{color:#ffb69f}
+*{box-sizing:border-box}body{margin:auto;padding:28px 18px 60px;max-width:950px;background:#121619;color:#efeae2;font:16px/1.5 system-ui}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;color:#eeb981;font-size:13px}h1,h2{line-height:1.2;margin:12px 0}h2{font-size:21px}p{color:#bdc8cc;margin:10px 0 18px}section{background:#1d2429;border:1px solid #37434a;border-radius:10px;padding:18px;margin:16px 0}input,select,button,textarea{font:inherit;background:#10161a;color:inherit;border:1px solid #62747e;border-radius:5px;padding:9px;max-width:100%}button{background:#edbb86;color:#221b16;font-weight:650;cursor:pointer}button:disabled{opacity:.55;cursor:default}a{color:#c3d5df}textarea,#path,#target,#filter{width:100%}textarea{font:13px/1.5 monospace}label{display:block}output{display:block;margin-top:12px;color:#9fe3cc;overflow-wrap:anywhere;white-space:pre-wrap}output[data-bad=true]{color:#ffb69f}:focus-visible{outline:2px solid #eeb981;outline-offset:3px}
 </style>
-<header>WARMASTERED / X64 <a href="/">Mapping tools</a></header>
-<h1>Hotel playtest</h1>
-<p>Read-only checks · No DLL or AP connection needed. Keep this tab open through the game restart.</p>
+<header>WARMASTERED / X64 <a href="/" target="_blank" rel="noopener">Mapping tools / DLL Lab ↗</a></header>
+<h1>Game playtest</h1>
+<p>Use spare saves. Keep this tab open across restarts. These checks do not submit to Archipelago or save mappings. DLL injection is optional and must use TEST mode.</p>
 <section>
-<h2>01 &nbsp; Hotel chests</h2>
-<p>Use three spare manual slots. Save before either life chest, after the first, then after the second. Wait for saving to finish. Check the file and refresh slots.</p>
+<h2>Choose a chest</h2>
+<label>Filter by name or region<input id="filter" placeholder="e.g. Crossroads"></label>
+<label>World chest<select id="target"><option value="">Loading catalog…</option></select></label>
+<p id="catalog-source"></p><output id="identity"></output>
+</section>
+<section>
+<h2>Save comparison</h2>
+<p>Save before and after opening the selected chest, or compare two saves without opening it as a negative control. Wait for saving to finish.</p>
 <label>Steam save file<input id="path" placeholder="Full path to your active .sav" spellcheck="false"></label>
 <div class="row" style="margin:12px 0"><button id="refresh">Refresh slots</button><span id="slots"></span></div>
-<div class="row">
-<label>Before <select id="before"></select></label>
-<label>After <select id="after"></select></label>
-<label>Expect <select id="expect"><option>Chest 1</option><option>Chest 2</option><option>Neither</option></select></label>
-<button id="compare" disabled>Compare</button></div>
+<div class="row"><label>Before <select id="before"></select></label><label>After <select id="after"></select></label><label>Expect <select id="expect"><option value="opened">Selected chest opened</option><option value="unchanged">Selected chest unchanged</option></select></label><button id="compare" disabled>Compare</button></div>
 <output id="chest" role="status"></output>
 </section>
 <section>
-<h2>02 &nbsp; Soul balance</h2>
-<p>Wait for the HUD to settle. Enter its number, check it, earn souls and repeat. Save, fully exit the game, relaunch and reload that save. Check again.</p>
-<form id="souls" class="row">
-<label>Step <select id="step"><option>Start</option><option>Earn</option><option>Spend</option><option>Restart</option></select></label>
-<label>HUD souls <input id="hud" type="number" min="0" required style="width:125px"></label>
-<button>Check now</button></form>
-<output id="balance" role="status"></output>
+<h2>Live RAM comparison</h2>
+<p>Stand still near an identified, unopened chest. Capture the baseline, return to the game, open the chest and then compare. For a negative control, do the same without opening it. Candidate bytes are not verified chest flags.</p>
+<div class="row"><label>Action <select id="ram-action"><option>Open selected chest</option><option>Idle / no opening</option><option>Unrelated action</option></select></label><button id="ram-before" disabled>Capture baseline</button><button id="ram-after" disabled>Compare RAM</button></div>
+<output id="ram" role="status"></output>
 </section>
 <section>
-<h2>03 &nbsp; Send results</h2>
-<p>Copy the report to the developer before closing. Include what went wrong. Skipped steps are untested.</p>
-<textarea id="report" aria-label="Test report" rows="7" readonly>Warmastered x64 · Hotel playtest</textarea>
-<button id="copy">Copy report</button><output id="copied" role="status"></output>
+<h2>DLL injection and observation</h2>
+<p>Mark an evidence window before starting or injecting. In <a href="/" target="_blank" rel="noopener">Mapping tools → DLL LAB</a>, choose TEST, build if missing, start the host, launch the game and inject. Collect evidence here. Then mark a new window before opening a chest or performing an idle control. Never use SIMULATE for live evidence.</p>
+<div class="row"><label>Action <select id="dll-action"><option>Injection / handshake</option><option>Open selected chest</option><option>Idle / no opening</option><option>Unrelated action</option><option>Fresh launch / reinject</option></select></label><button id="dll-mark">Mark window</button><button id="dll-read" disabled>Collect DLL evidence</button></div>
+<output id="dll" role="status"></output>
+</section>
+<section>
+<h2>Soul balance</h2>
+<p>Wait for the HUD to settle. Enter its count; check Start, Earn, Spend and Idle. Save, fully exit, relaunch and reload; then check Restart.</p>
+<form id="souls" class="row"><label>Step <select id="step"><option>Start</option><option>Earn</option><option>Spend</option><option>Idle</option><option>Reload</option><option>Restart</option></select></label><label>HUD souls <input id="hud" type="number" min="0" required style="width:125px"></label><button>Check now</button></form><output id="balance" role="status"></output>
+</section>
+<section>
+<h2>Send results</h2>
+<p>Copy the report before closing. Include anything skipped or unexpected. Raw candidate evidence is not confirmation.</p>
+<textarea id="report" aria-label="Test report" rows="12" readonly>Warmastered x64 · Playtest evidence v2</textarea><label>Notes (optional)<input id="note" placeholder="Game build, reboot, save, observed issues" style="width:100%"></label><div class="row" style="margin-top:12px"><button id="add-note">Add note</button><button id="copy">Copy report</button></div><output id="copied" role="status"></output>
 </section>
 <script>
 const el=id=>document.getElementById(id);
-let start=null;
+let catalog=[], start=null, ramToken='', dllMark=null, dllKnown=null, busy=false;
 async function request(url,data){
  const response=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'});
- const result=await response.json();
- if(!response.ok||result.error)throw Error(result.error||'Dashboard unavailable');
- return result;
+ const result=await response.json();if(!response.ok||result.error)throw Error(result.error||'Dashboard unavailable');return result;
 }
-function show(id,text,bad=false,log=true){
- const out=el(id);out.textContent=text;out.dataset.bad=bad;
- if(log){el('report').value+='\n'+text;el('copied').textContent=''}
-}
-function ready(){
- el('compare').disabled=!el('before').value||!el('after').value||el('before').value===el('after').value;
-}
-for(const id of ['before','after','expect'])el(id).onchange=()=>{ready();el('chest').textContent=''};
-el('path').oninput=()=>{el('compare').disabled=true;el('slots').textContent='Refresh after editing';el('chest').textContent='';el('before').replaceChildren();el('after').replaceChildren()};
-async function refresh(){
- el('path').oninput();el('path').disabled=el('refresh').disabled=true;
- try{
- const data=await request('/api/save-slots?path='+encodeURIComponent(el('path').value.trim()));
- if(data.path)el('path').value=data.path;
- for(const id of ['before','after']){
- el(id).add(new Option('Select',''));
- for(const n of data.slots)el(id).add(new Option(n===-1?'Auto':'Slot '+n,n));
- }
- el('slots').textContent=data.slots.length>=2?'Select two different slots.':'Need two saves. Check the path.';
- }catch(e){el('slots').textContent=e.message}
- finally{el('path').disabled=el('refresh').disabled=false}
-}
+function append(kind,data){el('report').value+='\n'+new Date().toISOString()+' '+kind+' '+JSON.stringify(data);el('copied').textContent='';}
+function show(id,text,bad=false){const out=el(id);out.textContent=text;out.dataset.bad=bad;}
+function selected(){return catalog.find(c=>c.id===el('target').value);}
+function ready(){const c=selected();el('compare').disabled=busy||!c||!el('before').value||!el('after').value||el('before').value===el('after').value;el('ram-before').disabled=busy||!c?.identity;el('ram-after').disabled=busy||!ramToken;el('dll-mark').disabled=busy;el('dll-read').disabled=busy||!dllMark;}
+function changeTarget(){ramToken='';dllMark=null;const c=selected();show('identity',c?`${c.region} · AP ${c.ap_id}${c.in_ap?"":" (local/deferred)"} · ${c.identity?`${c.identity.world} / region ${c.identity.region_id} / layer ${c.identity.layer_id} / object ${c.identity.object_id} / ${c.identity.value_key}`:'Not identified — save diff candidates only'}`:'Choose a chest');for(const id of ['ram','dll','chest'])show(id,'');ready();}
+function fillCatalog(){const previous=el('target').value,q=el('filter').value.toLowerCase();el('target').replaceChildren(new Option('Choose a chest',''));for(const c of catalog.filter(c=>`${c.region} ${c.label}`.toLowerCase().includes(q)))el('target').add(new Option(`${c.label} ${c.identity?'':'[unidentified]'}`,c.id));if(Array.from(el('target').options).some(o=>o.value===previous)){el('target').value=previous;ready();}else changeTarget();}
+async function lock(fn){if(busy)return;busy=true;const controls=Array.from(document.querySelectorAll('input,select,button')).filter(e=>!e.disabled);controls.forEach(e=>e.disabled=true);try{await fn();}finally{controls.forEach(e=>e.disabled=false);busy=false;ready();}}
+function fail(id,kind,e,context={}){show(id,'UNTESTED — '+e.message,true);append(kind,{...context,verdict:'UNTESTED',error:e.message});}
+el('filter').oninput=fillCatalog;el('target').onchange=changeTarget;
+for(const id of ['before','after','expect'])el(id).onchange=ready;
+el('path').oninput=()=>{el('slots').textContent='Refresh after editing';el('before').replaceChildren();el('after').replaceChildren();ready();};
+async function refresh(){await lock(async()=>{el('path').oninput();try{const data=await request('/api/save-slots?path='+encodeURIComponent(el('path').value.trim()));if(data.path)el('path').value=data.path;for(const id of ['before','after']){el(id).add(new Option('Select',''));for(const n of data.slots)el(id).add(new Option(n===-1?'Auto':'Slot '+n,n));}el('slots').textContent=data.slots.length>=2?'Select two different slots.':'Need two saves. Check the path.';}catch(e){el('slots').textContent=e.message;append('SAVE SLOTS',{verdict:'UNTESTED',error:e.message});}});}
 el('refresh').onclick=refresh;
-el('compare').onclick=async()=>{
- const before=el('before').value,after=el('after').value,i=el('expect').selectedIndex;
- const name='Slots '+before+' → '+after+' · '+el('expect').value;
- const controls=['path','refresh','before','after','expect','compare'];
- controls.forEach(k=>el(k).disabled=true);show('chest','Reading saves…',false,false);
+el('compare').onclick=()=>lock(async()=>{const ctx={id:el('target').value,before:el('before').value,after:el('after').value,expected:el('expect').value};show('chest','Reading saves…');try{const d=await request('/api/test/chests',{...ctx,path:el('path').value});append('SAVE DIFF',d);show('chest',`${d.verdict} · ${d.chest.label}\nExpected: ${d.expected}; observed: ${d.observed}\nFlag: ${d.before??'unknown'} → ${d.after??'unknown'} · ${d.flag_count} changed Triggered flags (up to 50 in report)`,d.verdict!=='MATCH');}catch(e){fail('chest','SAVE DIFF',e,ctx);}});
+async function ram(phase){await lock(async()=>{const ctx={id:el('target').value,phase,action:el('ram-action').value,token:ramToken};show('ram','Capturing memory…');try{const d=await request('/api/test/ram',ctx);if(phase==='before')ramToken=d.token;append('RAM '+phase,{action:ctx.action,...d});show('ram',`${d.verdict} · ${d.session}\n${d.scope}${phase==='after'?`\n${d.count} candidate bytes (up to 50 in report)`:''}`);}catch(e){ramToken='';fail('ram','RAM '+phase,e,ctx);}});}
+el('ram-before').onclick=()=>ram('before');el('ram-after').onclick=()=>ram('after');
+function dllStatus(s){return {mode:s.mode,host_mode:s.host_mode,host_pid:s.host_pid,game_pid:s.game_pid,tcp_open:s.tcp_open,dll_exists:s.dll_exists,log_id:s.log_id};}
+el('dll-mark').onclick=()=>lock(async()=>{try{const s=await request('/api/dll/status');if(s.host_running&&s.host_mode!=='test')throw Error('Stop LIVE host first. Use TEST only.');dllMark={status:dllStatus(s),target:selected()||null,action:el('dll-action').value};append('DLL WINDOW START',dllMark);show('dll','Evidence window marked. Perform the action now.');}catch(e){dllMark=null;fail('dll','DLL WINDOW',e);}});
+el('dll-read').onclick=()=>lock(async()=>{
  try{
- const {chests}=await request('/api/test/chests',{path:el('path').value,before,after});
- const ok=chests.every((v,j)=>v===(i===j?'opened':'no transition'));
- show('chest',name+' · '+(ok?'MATCH':'MISMATCH')+' · 1: '+chests[0]+', 2: '+chests[1],!ok);
- }catch(e){show('chest',name+' · UNTESTED · Check save path and war decoder.',true);el('chest').textContent+=' '+e.message}
- finally{controls.forEach(k=>el(k).disabled=false);ready()}
-};
-el('souls').onsubmit=async e=>{
- e.preventDefault();const step=el('step').value,hud=Number(el('hud').value);
- const name=step+' · HUD '+hud;
- const fields=Array.from(e.target.elements);fields.forEach(f=>f.disabled=true);
- try{
- const {value,session}=await request('/api/test/souls',{});
- if(step==='Start')start=session;
- const invalid=step==='Restart'&&(!start||session===start);
- const result=invalid?'UNTESTED · Need Start and a fresh game process':value===hud?'MATCH':'MISMATCH';
- show('balance',name+' · read '+value+' · '+result+' · '+session,invalid||value!==hud);
- el('hud').value='';
- }catch(e){show('balance',name+' · UNTESTED · No reading',true);el('balance').textContent+=' '+e.message}
- finally{fields.forEach(f=>f.disabled=false)}
-};
-el('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText(el('report').value);el('copied').textContent='Copied'}
- catch{el('report').select();el('copied').textContent='Press Ctrl+C'}
-};
-refresh();
+  const d=await request('/api/dll/logs?since='+dllMark.status.log_id),s=dllStatus(d.status);
+  if(d.status.host_running&&s.host_mode!=='test')throw Error('LIVE host detected. Evidence refused.');
+  const logs=d.logs.filter(l=>l.id<=s.log_id);
+  const truncated=s.log_id<dllMark.status.log_id||(logs.length?logs[0].id>dllMark.status.log_id+1:s.log_id>dllMark.status.log_id);
+  const hello=logs.filter(l=>l.source==='host'&&l.text.includes('[dll/ipc] dll hello'));
+  const injections=logs.filter(l=>l.source==='lab'&&l.text.startsWith('ok inject pid='));
+  const candidates=logs.filter(l=>l.source==='host'&&l.text.startsWith('[dll] candidate '));
+  const target=dllMark.target,action=dllMark.action,old=dllMark.status;
+  const matching=candidates.filter(l=>target&&l.text.startsWith('[dll] candidate '+target.label+' via '));
+  const alive=s.host_mode==='test'&&s.host_pid&&s.game_pid&&s.tcp_open;
+  const same=alive&&s.host_pid===old.host_pid&&s.game_pid===old.game_pid;
+  const freshReceipt=injections.some(l=>l.text.startsWith('ok inject pid='+s.game_pid+' '));
+  let verdict='UNTESTED',reason='Missing fresh TEST handshake, stable session, or identified chest';
+  if(!truncated&&alive&&(action==='Injection / handshake'||action==='Fresh launch / reinject')){
+   if(freshReceipt&&hello.length){verdict='HANDSHAKE OBSERVED';reason='Fresh injection receipt for current PID and host hello';dllKnown={host:s.host_pid,game:s.game_pid};}
+   else{verdict='HANDSHAKE NOT OBSERVED';reason='Missing fresh receipt or hello';dllKnown=null;}
+  }else if(!truncated&&same&&dllKnown?.host===s.host_pid&&dllKnown?.game===s.game_pid){
+   if(action==='Idle / no opening'){verdict=candidates.length?'UNEXPECTED CANDIDATE':'NO CANDIDATE OBSERVED';reason='Idle control';}
+   else if(target?.identity&&action==='Open selected chest'){verdict=matching.length===1&&candidates.length===1?'EXPECTED CANDIDATE OBSERVED':'CANDIDATE MISMATCH';reason='Expected exactly one selected chest candidate; not confirmed by save';}
+   else if(target?.identity&&action==='Unrelated action'){verdict=matching.length?'UNEXPECTED SELECTED CANDIDATE':'NO SELECTED CANDIDATE OBSERVED';reason='Selected chest should not open';}
+  }
+  if(truncated)reason='Log gap — incomplete evidence';
+  append('DLL WINDOW END',{start:dllMark,end:s,truncated,hello_count:hello.length,injections,candidates,matching_count:matching.length,logs,verdict,reason});
+  show('dll',`${verdict} · ${reason}\n${injections.length} injection receipts · ${hello.length} hellos · ${candidates.length} candidates (${matching.length} selected)\nHost ${s.host_pid??'not running'} / game ${s.game_pid??'not running'}`,!['HANDSHAKE OBSERVED','EXPECTED CANDIDATE OBSERVED','NO CANDIDATE OBSERVED','NO SELECTED CANDIDATE OBSERVED'].includes(verdict));dllMark=null;
+ }catch(e){fail('dll','DLL EVIDENCE',e,{start:dllMark});}
+});
+el('souls').onsubmit=e=>{e.preventDefault();lock(async()=>{const step=el('step').value,hud=Number(el('hud').value);try{const d=await request('/api/test/souls',{});if(step==='Start')start=d.session;const invalid=!start||(step==='Restart'?d.session===start:d.session!==start);const verdict=invalid?'UNTESTED':d.value===hud?'MATCH':'MISMATCH';append('SOULS',{step,hud,...d,verdict});show('balance',`${verdict} · ${step} · HUD ${hud} / read ${d.value}\n${d.session}${invalid?' · Need Start and correct session':''}`,verdict!=='MATCH');el('hud').value='';}catch(e){fail('balance','SOULS',e,{step,hud});}});};
+el('add-note').onclick=()=>{if(el('note').value.trim()){append('NOTE',el('note').value.trim());el('note').value='';}};
+el('copy').onclick=async()=>{if(el('note').value.trim())el('add-note').click();try{await navigator.clipboard.writeText(el('report').value);el('copied').textContent='Copied';}catch(e){el('report').select();el('copied').textContent='Press Ctrl+C';}};
+(async()=>{try{const d=await request('/api/test/catalog');catalog=d.chests;el('catalog-source').textContent=`${catalog.length} chests, ${d.identified} identified · ${d.source} ${d.revision?.slice(0,12)||"(revision unavailable)"}`;append('CATALOG',{source:d.source,revision:d.revision,total:catalog.length,identified:d.identified});fillCatalog();}catch(e){fail('identity','CATALOG',e);}await refresh();})();
 </script>
 </html>

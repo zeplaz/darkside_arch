@@ -1084,6 +1084,10 @@ def _make_handler(db_path: Path, monitor: GameMonitor):
                 if path == "/api/catalog":
                     _json_response(self, catalog_payload())
                     return
+                if path == "/api/test/catalog":
+                    from tools.playtest import catalog_evidence
+                    _json_response(self, catalog_evidence())
+                    return
                 if path == "/api/targets":
                     data = json.loads(TARGETS_FILE.read_text(encoding="utf-8"))
                     _json_response(self, data)
@@ -1153,7 +1157,14 @@ def _make_handler(db_path: Path, monitor: GameMonitor):
                     after = int(str(body.get("after")))
                     if before not in occupied_slots(sav) or after not in occupied_slots(sav):
                         raise ValueError("Refresh and select occupied slots.")
-                    _json_response(self, compare(sav, before, after))
+                    _json_response(self, compare(sav, before, after, str(body.get("id") or ""),
+                                                 str(body.get("expected") or "opened")))
+                    return
+                if path == "/api/test/ram":
+                    from tools.playtest import ram_probe
+                    _json_response(self, ram_probe(str(body.get("id") or ""),
+                                                   str(body.get("phase") or ""),
+                                                   str(body.get("token") or "")))
                     return
                 if path == "/api/test/souls":
                     from tools.playtest import sample

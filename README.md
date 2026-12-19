@@ -13,16 +13,18 @@ python -m tools dashboard
 
 **Open [the dedicated playtest page](http://127.0.0.1:8765/test).** The dashboard initially opens the mapping tools; either use the direct link or click **Playtest** in the top-right header next to **? HELP** and **RELOAD**.
 
-Use **Warmastered Steam x64**. Back up your save and use spare manual slots. No AP connection, DLL injection or world edits are needed. If the **WAR** indicator on the mapping dashboard is red, open **SAVE DIFF → INSTALL WAR** first ([setup guide](docs/DASHBOARD.md#save-diff---identify)).
+Use **Warmastered Steam x64**. Back up your save and use spare manual slots. No AP connection or world edits. For DLL tests use **TEST**, never LIVE. If WAR is red, open **SAVE DIFF → INSTALL WAR** first.
 
-| Step | What to do | Expected |
-|------|------------|----------|
-| Hotel chests | Save A before both life chests, B after the first, C after the second. Click **Refresh slots**; compare A → B with **Chest 1** selected, then B → C with **Chest 2** selected. | MATCH twice |
-| Souls | Enter the current HUD count under **Start**, click **Check now**. Earn souls and repeat under **Earn**. | MATCH twice |
-| Restart | Save, exit the game completely, relaunch and load the save. Keep the same playtest tab open. Select **Restart**, enter the current HUD count and click **Check now**. | MATCH in a new game session |
-| Report | Click **Copy report** and send the text back, including mismatches, skipped steps and errors. | One report |
+| Step | What to do |
+|------|------------|
+| Select chest | Search any world chest by name/region. Identified chests can be checked; unidentified ones provide save-diff candidates. |
+| DLL | Mark evidence window, use Mapping tools → DLL LAB → TEST, build/start/inject, then collect evidence. Mark another window before opening the chest. |
+| RAM | Capture baseline near the unopened identified chest, open it, then **Compare RAM**. Repeat without opening for an idle control. |
+| Save diff | Save before and after opening in different slots, refresh, select the slots and compare. Repeat on a non-hotel chest. |
+| Souls / restart | Check HUD at Start, Earn, Spend, Idle, Reload, then fully exit and relaunch for Restart. Reinject DLL in TEST mode and collect new evidence. |
+| Report | **Copy report**, including skipped tests or errors. Keep this tab open across restarts. |
 
-Keep the dashboard running throughout. If you cannot obtain a closed-chest checkpoint, skip that comparison. These tests check saved chest changes and live soul readings, not AP delivery or real-time chest detection.
+Save/HUD matches are separate from RAM candidates, DLL observations and actual AP delivery. Candidate-only results are not confirmation.
 
 [Full playtest instructions](docs/sacha_test.md) · [Dashboard review and cleanup plan](docs/dashboard_handoff.md) · [Agent handoff for chest and soul detection](docs/chest_pilot.md)
 

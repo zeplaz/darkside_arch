@@ -157,23 +157,43 @@
       "kind": "Enhancements"
     },
     {
-      "name": "Beholder Key",
+      "name": "Black Throne Beholder Key",
       "ap_id": 60,
       "kind": "Keys"
     },
     {
-      "name": "Heart of the Chosen",
+      "name": "Broken Stairs Beholder Key",
       "ap_id": 61,
       "kind": "Keys"
     },
     {
-      "name": "Map",
+      "name": "Hollows Beholder Key",
       "ap_id": 62,
       "kind": "Keys"
     },
     {
-      "name": "Hoardseeker",
+      "name": "Iron Canopy Beholder Key",
       "ap_id": 63,
+      "kind": "Keys"
+    },
+    {
+      "name": "Twilight Cathedral Beholder Key",
+      "ap_id": 64,
+      "kind": "Keys"
+    },
+    {
+      "name": "Heart of the Chosen",
+      "ap_id": 65,
+      "kind": "Keys"
+    },
+    {
+      "name": "Map",
+      "ap_id": 66,
+      "kind": "Keys"
+    },
+    {
+      "name": "Hoardseeker",
+      "ap_id": 67,
       "kind": "Keys"
     },
     {
