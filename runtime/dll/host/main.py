@@ -160,6 +160,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         overlay = Overlay("DSH — waiting for injected DLL")
 
     handler = OpenHandler(catalog=catalog, runtime=ap_runtime, identities=identities, overlay=overlay)
+    # Recover any observations persisted by a previous process (catalog misses
+    # and checks seen before the first Connect) before we accept new opens.
+    if ap_runtime is not None:
+        handler.flush_observations()
 
     if args.simulate_open:
         try:
@@ -174,6 +178,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             return 1
         payload.setdefault("op", "open")
         payload.setdefault("value_key", "Triggered")
+        payload.setdefault("confirmed", True)
         handler.handle_line(json.dumps(payload))
         if ap_runtime:
             # give the outbox a moment to flush toward the socket thread

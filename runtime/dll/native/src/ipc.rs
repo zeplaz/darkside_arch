@@ -24,6 +24,27 @@ struct HostMsg {
     bytes: String,
     #[serde(default)]
     label: String,
+    #[serde(default)]
+    region_id: Option<u32>,
+    #[serde(default)]
+    layer_id: Option<u32>,
+    #[serde(default)]
+    object_id: Option<u32>,
+}
+
+fn send_open(stream: &Arc<Mutex<TcpStream>>, open: &scan::OpenEvent) -> Result<(), String> {
+    let line = json!({
+        "op": "open",
+        "region_id": open.region_id,
+        "layer_id": open.layer_id,
+        "object_id": open.object_id,
+        "value_key": open.value_key.clone(),
+        "confirmed": open.confirmed,
+    });
+    let mut s = stream.lock().map_err(|e| e.to_string())?;
+    writeln!(s, "{line}").map_err(|e| e.to_string())?;
+    s.flush().ok();
+    Ok(())
 }
 
 pub fn run_session() -> Result<(), String> {
@@ -80,6 +101,12 @@ pub fn run_session() -> Result<(), String> {
                             );
                         } else if msg.op == "poke" {
                             handle_poke(&stream_for_scan, &msg);
+                        } else if msg.op == "ack" {
+                            if let (Some(r), Some(l), Some(o)) =
+                                (msg.region_id, msg.layer_id, msg.object_id)
+                            {
+                                scan::ack_open(r, l, o);
+                            }
                         }
                     }
                 }
@@ -93,6 +120,11 @@ pub fn run_session() -> Result<(), String> {
         }
     });
 
+    // Re-deliver any opens the host has not acked (reconnect resend).
+    for open in scan::pending_opens() {
+        let _ = send_open(&stream, &open);
+    }
+
     // Scanner loop: DLL → host (opens).
     let mut last_len = 0usize;
     loop {
@@ -104,16 +136,7 @@ pub fn run_session() -> Result<(), String> {
         if !list.is_empty() {
             let opens = scan::poll_opens(&list);
             for open in opens {
-                let line = json!({
-                    "op": "open",
-                    "region_id": open.region_id,
-                    "layer_id": open.layer_id,
-                    "object_id": open.object_id,
-                    "value_key": open.value_key,
-                });
-                let mut s = stream.lock().map_err(|e| e.to_string())?;
-                writeln!(s, "{line}").map_err(|e| e.to_string())?;
-                s.flush().ok();
+                let _ = send_open(&stream, &open);
             }
         }
         if reader.is_finished() {

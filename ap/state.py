@@ -5,10 +5,16 @@ from __future__ import annotations
 import sqlite3
 import threading
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Iterable, Optional, Sequence
 
 from ap.protocol import NetworkItem
+
+# location_check_status.status values.
+CHECK_PENDING = "pending"      # observed, not yet sent/confirmed
+CHECK_SENT = "sent"            # queued on a socket, not yet server-confirmed
+CHECK_CONFIRMED = "confirmed"  # present in the server's checked_locations
 
 DB_FILE = Path("ap_state.db")
 
@@ -80,6 +86,36 @@ class ApState:
                 team INTEGER NOT NULL,
                 slot INTEGER NOT NULL,
                 location_id INTEGER NOT NULL,
+                PRIMARY KEY (seed_name, team, slot, location_id)
+            )
+            """
+        )
+        # Raw observation ledger: one row per DLL identity (region/layer/object/
+        # value_key), independent of seed/team/slot. `resolved=0` keeps a
+        # catalog miss so it can be recovered without a second in-game opening.
+        self._conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS location_observations (
+                identity_key TEXT PRIMARY KEY,
+                label TEXT NOT NULL,
+                location_id INTEGER,
+                resolved INTEGER NOT NULL DEFAULT 0,
+                first_seen TEXT NOT NULL DEFAULT '',
+                last_seen TEXT NOT NULL DEFAULT ''
+            )
+            """
+        )
+        # Per-(seed, team, slot, location_id) delivery state: pending -> sent ->
+        # confirmed. Reconnect resends every non-confirmed row exactly once.
+        self._conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS location_check_status (
+                seed_name TEXT NOT NULL,
+                team INTEGER NOT NULL,
+                slot INTEGER NOT NULL,
+                location_id INTEGER NOT NULL,
+                label TEXT NOT NULL DEFAULT '',
+                status TEXT NOT NULL DEFAULT 'pending',
                 PRIMARY KEY (seed_name, team, slot, location_id)
             )
             """
@@ -246,7 +282,11 @@ class ApState:
     def add_checked_locations(
         self, seed_name: str, team: int, slot: int, location_ids: Iterable[int]
     ) -> list[int]:
-        """Insert location ids. Returns ids that were new."""
+        """Insert location ids. Returns ids that were new.
+
+        Also records a ``pending`` row in ``location_check_status`` so the
+        pending/sent/confirmed machine sees every decided check.
+        """
         new_ids: list[int] = []
         with self._lock:
             self._ensure_slot(seed_name, team, slot)
@@ -263,6 +303,16 @@ class ApState:
                 )
                 if cur.rowcount:
                     new_ids.append(loc_i)
+                # Idempotent: an already-confirmed row is never downgraded.
+                self._conn.execute(
+                    """
+                    INSERT OR IGNORE INTO location_check_status (
+                        seed_name, team, slot, location_id, label, status
+                    )
+                    VALUES (?, ?, ?, ?, '', ?)
+                    """,
+                    (seed_name, team, slot, loc_i, CHECK_PENDING),
+                )
             self._conn.commit()
         return new_ids
 
@@ -279,6 +329,200 @@ class ApState:
                 (seed_name, team, slot),
             ).fetchall()
             return [int(r["location_id"]) for r in rows]
+
+    # --- observation ledger -------------------------------------------------
+
+    def observe_location(
+        self,
+        identity_key: str,
+        label: str,
+        location_id: Optional[int] = None,
+    ) -> tuple[bool, Optional[int]]:
+        """Dedup + persist one raw observation.
+
+        Returns ``(is_new, resolved_location_id)``. ``is_new`` is True only the
+        first time this identity is seen; ``resolved_location_id`` is None while
+        the label is not in the world catalog. A previously-unresolved
+        observation is resolved in place when a later call supplies an id.
+        """
+        now = _now_iso()
+        with self._lock:
+            row = self._conn.execute(
+                """
+                SELECT location_id, resolved FROM location_observations
+                WHERE identity_key = ?
+                """,
+                (identity_key,),
+            ).fetchone()
+            if row is None:
+                self._conn.execute(
+                    """
+                    INSERT INTO location_observations (
+                        identity_key, label, location_id, resolved, first_seen, last_seen
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        identity_key,
+                        label,
+                        location_id,
+                        1 if location_id is not None else 0,
+                        now,
+                        now,
+                    ),
+                )
+                self._conn.commit()
+                return True, location_id
+            existing = int(row["location_id"]) if row["location_id"] is not None else None
+            if not bool(row["resolved"]) and location_id is not None:
+                self._conn.execute(
+                    """
+                    UPDATE location_observations
+                    SET location_id = ?, resolved = 1, last_seen = ?
+                    WHERE identity_key = ?
+                    """,
+                    (location_id, now, identity_key),
+                )
+                self._conn.commit()
+                return False, location_id
+            self._conn.execute(
+                """
+                UPDATE location_observations SET last_seen = ?
+                WHERE identity_key = ?
+                """,
+                (now, identity_key),
+            )
+            self._conn.commit()
+            return False, existing
+
+    def resolve_observation(self, identity_key: str, location_id: int) -> bool:
+        """Resolve a previously-unresolved observation (catalog fix)."""
+        with self._lock:
+            row = self._conn.execute(
+                """
+                SELECT resolved, location_id FROM location_observations
+                WHERE identity_key = ?
+                """,
+                (identity_key,),
+            ).fetchone()
+            if row is None:
+                return False
+            if bool(row["resolved"]) and row["location_id"] == int(location_id):
+                return False
+            self._conn.execute(
+                """
+                UPDATE location_observations SET location_id = ?, resolved = 1
+                WHERE identity_key = ?
+                """,
+                (int(location_id), identity_key),
+            )
+            self._conn.commit()
+            return True
+
+    def unresolved_observations(self) -> list[tuple[str, str]]:
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT identity_key, label FROM location_observations
+                WHERE resolved = 0 ORDER BY first_seen
+                """
+            ).fetchall()
+            return [(str(r["identity_key"]), str(r["label"])) for r in rows]
+
+    def resolved_observations(self) -> list[tuple[str, str, int]]:
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT identity_key, label, location_id FROM location_observations
+                WHERE resolved = 1 ORDER BY first_seen
+                """
+            ).fetchall()
+            return [
+                (str(r["identity_key"]), str(r["label"]), int(r["location_id"]))
+                for r in rows
+            ]
+
+    # --- pending / sent / confirmed machine --------------------------------
+
+    def ensure_check(
+        self, seed_name: str, team: int, slot: int, location_id: int, label: str = ""
+    ) -> bool:
+        """Insert a check as pending if absent. Returns True when new."""
+        with self._lock:
+            self._ensure_slot(seed_name, team, slot)
+            cur = self._conn.execute(
+                """
+                INSERT OR IGNORE INTO location_check_status (
+                    seed_name, team, slot, location_id, label, status
+                )
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (seed_name, team, slot, int(location_id), label, CHECK_PENDING),
+            )
+            self._conn.commit()
+            return bool(cur.rowcount)
+
+    def mark_checks_sent(
+        self, seed_name: str, team: int, slot: int, location_ids: Iterable[int]
+    ) -> None:
+        with self._lock:
+            for loc in location_ids:
+                self._conn.execute(
+                    """
+                    UPDATE location_check_status SET status = ?
+                    WHERE seed_name = ? AND team = ? AND slot = ?
+                      AND location_id = ? AND status = ?
+                    """,
+                    (CHECK_SENT, seed_name, team, slot, int(loc), CHECK_PENDING),
+                )
+            self._conn.commit()
+
+    def confirm_checks(
+        self, seed_name: str, team: int, slot: int, location_ids: Iterable[int]
+    ) -> None:
+        """Mark the server-authoritative checked_locations as confirmed."""
+        with self._lock:
+            self._ensure_slot(seed_name, team, slot)
+            for loc in location_ids:
+                self._conn.execute(
+                    """
+                    INSERT INTO location_check_status (
+                        seed_name, team, slot, location_id, label, status
+                    )
+                    VALUES (?, ?, ?, ?, '', ?)
+                    ON CONFLICT(seed_name, team, slot, location_id)
+                    DO UPDATE SET status = excluded.status
+                    """,
+                    (seed_name, team, slot, int(loc), CHECK_CONFIRMED),
+                )
+            self._conn.commit()
+
+    def unconfirmed_checks(self, seed_name: str, team: int, slot: int) -> list[int]:
+        """Location ids not yet server-confirmed (pending or sent)."""
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT location_id FROM location_check_status
+                WHERE seed_name = ? AND team = ? AND slot = ?
+                  AND status != ?
+                ORDER BY location_id
+                """,
+                (seed_name, team, slot, CHECK_CONFIRMED),
+            ).fetchall()
+            return [int(r["location_id"]) for r in rows]
+
+    def check_status(
+        self, seed_name: str, team: int, slot: int, location_id: int
+    ) -> Optional[str]:
+        with self._lock:
+            row = self._conn.execute(
+                """
+                SELECT status FROM location_check_status
+                WHERE seed_name = ? AND team = ? AND slot = ? AND location_id = ?
+                """,
+                (seed_name, team, slot, int(location_id)),
+            ).fetchone()
+            return str(row["status"]) if row else None
 
     def blade_granted(self, seed_name: str, team: int, slot: int) -> bool:
         with self._lock:
@@ -345,6 +589,10 @@ def _row_to_received(row: sqlite3.Row) -> ReceivedRow:
         flags=int(row["flags"]),
         applied=int(row["applied"]),
     )
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
 
 
 def open_state(db_path: Path = DB_FILE) -> ApState:

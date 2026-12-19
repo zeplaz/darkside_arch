@@ -14,7 +14,7 @@ PIPE_NAME = r"\\.\pipe\darkside_arch"
 TCP_HOST = "127.0.0.1"
 TCP_PORT = 27111
 
-OnMessage = Callable[[str], None]
+OnMessage = Callable[[str], Optional[tuple[int, int, int]]]
 
 
 class IpcServer:
@@ -105,7 +105,16 @@ class IpcServer:
                                 if not saw_payload:
                                     print(f"[dll/ipc] client {addr}")
                                     saw_payload = True
-                                self._on_message(text)
+                                ack = self._on_message(text)
+                                if ack is not None:
+                                    self.send_json(
+                                        {
+                                            "op": "ack",
+                                            "region_id": ack[0],
+                                            "layer_id": ack[1],
+                                            "object_id": ack[2],
+                                        }
+                                    )
                 finally:
                     with self._client_lock:
                         if self._client is conn:

@@ -52,6 +52,7 @@ Desktop.ini
 *.stackdump
 snapshots/
 saves/
+recordings/
 *.sav
 *.apworld
 game_data/*.apworld

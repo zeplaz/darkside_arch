@@ -36,6 +36,29 @@ pub struct OpenEvent {
     pub layer_id: u32,
     pub object_id: u32,
     pub value_key: String,
+    /// A nearby 0→1 is a *candidate*, not proof. The DLL scans memory and
+    /// cannot localize the save's `Triggered` flag (an hstring, not a single
+    /// byte), so it never confirms. Confirmation comes from persistent state
+    /// via save-diff (`Triggered` absent→true) in the host.
+    pub confirmed: bool,
+}
+
+impl OpenEvent {
+    /// The only event shape the DLL is allowed to emit: a candidate.
+    pub fn candidate(
+        region_id: u32,
+        layer_id: u32,
+        object_id: u32,
+        value_key: String,
+    ) -> Self {
+        Self {
+            region_id,
+            layer_id,
+            object_id,
+            value_key,
+            confirmed: false,
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -49,6 +72,31 @@ struct AnchorState {
 
 static STATES: Mutex<Option<HashMap<(u32, u32, u32), Vec<AnchorState>>>> = Mutex::new(None);
 static REPORTED: Mutex<Option<HashSet<(u32, u32, u32)>>> = Mutex::new(None);
+/// Opens emitted but not yet acknowledged by the host. Re-delivered on
+/// reconnect so a dropped connection cannot lose a check.
+static PENDING_ACK: Mutex<Option<HashMap<(u32, u32, u32), OpenEvent>>> = Mutex::new(None);
+
+fn mark_pending(key: (u32, u32, u32), event: OpenEvent) {
+    let mut guard = PENDING_ACK.lock().unwrap_or_else(|e| e.into_inner());
+    let map = guard.get_or_insert_with(HashMap::new);
+    map.insert(key, event);
+}
+
+/// Snapshot of opens the host has not acked yet (for reconnect resend).
+pub fn pending_opens() -> Vec<OpenEvent> {
+    let guard = PENDING_ACK.lock().unwrap_or_else(|e| e.into_inner());
+    match &*guard {
+        Some(map) => map.values().cloned().collect(),
+        None => Vec::new(),
+    }
+}
+
+/// Acknowledge an open the host received. Returns true if it was pending.
+pub fn ack_open(region_id: u32, layer_id: u32, object_id: u32) -> bool {
+    let mut guard = PENDING_ACK.lock().unwrap_or_else(|e| e.into_inner());
+    let map = guard.get_or_insert_with(HashMap::new);
+    map.remove(&(region_id, layer_id, object_id)).is_some()
+}
 
 fn is_writable_protect(p: u32) -> bool {
     // Ignore modifier bits (GUARD, NOCACHE, …); match the base protect.
@@ -192,12 +240,14 @@ pub fn poll_opens(watches: &[Watch]) -> Vec<OpenEvent> {
             if let Some(anchor) = entry.iter_mut().find(|a| a.addr == addr) {
                 if anchor.armed && zero_to_one(&anchor.prev, &cur) {
                     reported.insert(key);
-                    out.push(OpenEvent {
-                        region_id: w.region_id,
-                        layer_id: w.layer_id,
-                        object_id: w.object_id,
-                        value_key: w.value_key.clone(),
-                    });
+                    let ev = OpenEvent::candidate(
+                        w.region_id,
+                        w.layer_id,
+                        w.object_id,
+                        w.value_key.clone(),
+                    );
+                    mark_pending(key, ev.clone());
+                    out.push(ev);
                     anchor.prev = cur;
                     break;
                 }
@@ -213,4 +263,102 @@ pub fn poll_opens(watches: &[Watch]) -> Vec<OpenEvent> {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// ``read_window`` captures WINDOW bytes before the anchor and WINDOW+12
+    /// bytes after it (scan.rs:126-128), so every sample is exactly this long.
+    fn window_len() -> usize {
+        (WINDOW as usize) * 2 + 12
+    }
+
+    /// Two identical windows except byte ``flip_at`` goes ``from -> to``.
+    fn windows_with_flip(flip_at: usize, from: u8, to: u8) -> (Vec<u8>, Vec<u8>) {
+        let mut prev = vec![0u8; window_len()];
+        let mut cur = prev.clone();
+        prev[flip_at] = from;
+        cur[flip_at] = to;
+        (prev, cur)
+    }
+
+    /// The decision predicate ``poll_opens`` calls at scan.rs:193 is
+    /// ``zero_to_one(&anchor.prev, &cur)``. It checks the WHOLE ±0x80 window,
+    /// not the ``Triggered`` flag. This test proves the failure mode: an
+    /// unrelated byte flipping 0→1 anywhere in the window is a confirmed check.
+    ///
+    /// The ObjectID dword sits at bytes [128, 132). Byte 0 is 128 bytes BEFORE
+    /// the anchor — it cannot be the chest's ``Triggered`` flag — yet it fires.
+    #[test]
+    fn unrelated_byte_flip_inside_window_emits_a_check() {
+        let (prev, cur) = windows_with_flip(0, 0, 1);
+        assert!(
+            zero_to_one(&prev, &cur),
+            "a byte 128 bytes before the anchor, unrelated to Triggered, still \
+             satisfies the detector's 0→1 predicate"
+        );
+    }
+
+    /// No window offset is special: every byte position can fire the detector.
+    #[test]
+    fn every_offset_in_the_window_can_fire() {
+        for off in [0usize, 1, 5, 127, 128, 132, 200, window_len() - 1] {
+            let (prev, cur) = windows_with_flip(off, 0, 1);
+            assert!(zero_to_one(&prev, &cur), "offset {off} fires");
+        }
+    }
+
+    /// Controls: the predicate is a single-bit 0→1 edge detector, nothing more.
+    #[test]
+    fn only_a_zero_to_one_edge_fires() {
+        let prev = vec![0u8; window_len()];
+        let cur = prev.clone();
+        assert!(!zero_to_one(&prev, &cur), "no change must not fire");
+
+        // 0 -> 2: a counter/timer byte incrementing past 1 is silently missed.
+        let (prev, cur) = windows_with_flip(0, 0, 2);
+        assert!(!zero_to_one(&prev, &cur));
+
+        // 1 -> 0: a flag being cleared (true -> false) is silently missed.
+        let (prev, cur) = windows_with_flip(0, 1, 0);
+        assert!(!zero_to_one(&prev, &cur));
+    }
+
+    /// The Keen flag is an hstring ``"true"`` (see the decoded saves:
+    /// ``SaveValue.Key = "Triggered", SaveValue.Value = "true"``), not a single
+    /// memory byte. Nothing in scan.rs ties the 0→1 edge to that value, so the
+    /// detector cannot distinguish the flag from any neighbouring byte.
+    #[test]
+    fn packed_needle_layout_matches_documented_triples() {
+        // Needle is object_id | region_id | layer_id (LE), scan.rs:66-71.
+        let needle = pack_triple(342, 2, 6);
+        assert_eq!(&needle[0..4], &342u32.to_le_bytes()[..]);
+        assert_eq!(&needle[4..8], &2u32.to_le_bytes()[..]);
+        assert_eq!(&needle[8..12], &6u32.to_le_bytes()[..]);
+    }
+
+    /// The DLL's memory 0→1 is only ever a *candidate*: even a synthetic
+    /// unrelated byte flip can fire the loose predicate (see the tests above),
+    /// so no DLL event may claim `confirmed`. Confirmation is save-diff's job.
+    #[test]
+    fn dll_nearby_edge_is_candidate_never_confirmed() {
+        let ev = OpenEvent::candidate(2, 6, 342, "Triggered".into());
+        assert!(
+            !ev.confirmed,
+            "the DLL must never emit a confirmed check from a nearby 0→1"
+        );
+    }
+
+    /// The DLL re-delivers un-acked opens on reconnect; the host ack removes
+    /// them from the pending set, so a re-delivered open is exactly-once.
+    #[test]
+    fn pending_ack_roundtrip() {
+        mark_pending((2, 6, 342), OpenEvent::candidate(2, 6, 342, "Triggered".into()));
+        assert_eq!(pending_opens().len(), 1);
+        assert!(ack_open(2, 6, 342));
+        assert!(pending_opens().is_empty());
+        assert!(!ack_open(2, 6, 342), "second ack is a no-op");
+    }
 }

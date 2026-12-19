@@ -25,6 +25,7 @@ from ap.protocol import (
     status_update_packet,
     sync_packet,
 )
+from ap.reconcile import reconcile_checks
 from ap.state import ApState, ReceivedRow
 
 STARTING_BACKOFF_S = 1.0
@@ -245,6 +246,11 @@ class ApClient:
     async def _send(self, packets: list[dict[str, Any]]) -> None:
         if self._ws is None:
             return
+        ident = self.runtime.identity
+        if ident is not None:
+            for p in packets:
+                if p.get("cmd") == "LocationChecks":
+                    self.runtime.state.mark_checks_sent(*ident, p.get("locations") or [])
         await self._ws.send(encode_packets(packets))
 
     async def _handle(self, packet: dict[str, Any], cfg: ApConfig) -> None:
@@ -290,18 +296,24 @@ class ApClient:
         state.bind_server(seed, team, slot, cfg.host, cfg.port)
         pending, goal_pending = self.runtime.take_pending()
         server_checked = [int(x) for x in packet.get("checked_locations") or []]
-        state.add_checked_locations(seed, team, slot, pending + server_checked)
+        to_send = reconcile_checks(
+            state,
+            seed,
+            team,
+            slot,
+            server_checked=server_checked,
+            pending=pending,
+        )
         if goal_pending or cfg.request_goal:
             state.set_goal_sent(seed, team, slot, True)
         msgs: list[dict[str, Any]] = []
-        checked = state.checked_locations(seed, team, slot)
-        if checked:
-            msgs.append(location_checks_packet(checked))
+        if to_send:
+            msgs.append(location_checks_packet(to_send))
         if state.goal_sent(seed, team, slot):
             msgs.append(status_update_packet(ClientStatus.CLIENT_GOAL))
         if msgs:
             await self._send(msgs)
-        self.runtime.drain_outbox()  # everything queued is covered by the resend above
+        self.runtime.drain_outbox()  # any queued checks are covered by to_send
         self._connected = True
         self._backoff = STARTING_BACKOFF_S
         self.runtime.enqueue_pending_from_db()

@@ -2,6 +2,8 @@
 
 Darksiders **Warmastered (Steam x64)** Archipelago client — two deployable player runtimes plus the mapping toolchain.
 
+[Agent handoff for x64 chest detection, soul tracking and War Is Here research](docs/chest_pilot.md)
+
 ## Runtimes (ship one)
 
 | Path | Entry | How-to |

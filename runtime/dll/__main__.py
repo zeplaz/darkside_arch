@@ -1,3 +1,3 @@
-from runtime.dll.host import main
+from runtime.dll.host.main import main
 
 raise SystemExit(main())

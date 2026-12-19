@@ -1,5 +1,6 @@
-"""Python AP host for the Rust DLL (TCP IPC + item apply)."""
+"""Python AP host for the Rust DLL (TCP IPC + item apply).
 
-from runtime.dll.host.main import main
-
-__all__ = ["main"]
+Deliberately light: ``main`` (and its websockets/psutil dependencies) is only
+imported on demand so the host modules stay importable for offline tests and
+the replay harness.
+"""
