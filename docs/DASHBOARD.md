@@ -22,6 +22,7 @@ Use the top navigation to choose a separate workspace. Location Checks has two s
 | **ITEMS & STATS** | Inventory and HUD stat mapping, filtered live values, optional selected-target test write. | Only explicit mapping or advanced actions. |
 | **SAVE FILES** | Inspect/encode/install Steam saves. No location selection. | Explicit save-tool actions. |
 | **DLL LAB** | TEST or LIVE host, build, inject. | No target mappings. |
+| **SYMBOLS** | Search x64 function and class addresses read from `darksiders1.exe`; see what calls a method. | `docs/symbols_x64.json`, only on **REBUILD TABLE**. |
 | **PLAYTEST** | Sacha's action-by-action test evidence. | No mappings or AP deliveries. |
 
 ### DLL LAB
@@ -94,6 +95,16 @@ To rewrite the save to your own Steam account (the UserId flow):
 3. **INSTALL TO STEAM** — type `INSTALL`. Copies into `remote\` and `remote\autocloud\save\` as both `svd_fmt_0_0.sav` and `keen_savegame_0_0.sav`. Refused while the game is attached.
 
 Same CLI: `python -m tools save-patch … --out saves\edited\FILE.sav --install`. See [SAVES.md](SAVES.md).
+
+## SYMBOLS — function addresses
+
+Reads the exe file, not the running game. If the game is attached, that copy is used; otherwise the default Steam install.
+
+- The banner says whether the saved table matches your exact build. If it does not, search stays locked until **REBUILD TABLE**.
+- Pick a method to copy `darksiders1.exe+0x…` and list its direct callers.
+- PLAYTEST has a read-only version: **Symbol table → Check my game build** adds the result to the report and never writes the table.
+
+Same data as `python -m tools symbols`. Limits and field meanings: [tools/README.md](../tools/README.md#symbols).
 
 ## After you save a row
 

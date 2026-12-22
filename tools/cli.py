@@ -16,6 +16,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "identify": ("tools.save_object:main_identify", "Identify a location from a game_data dump (Chests/Artifacts.json), no save diff"),
     "locations": ("tools.world_catalog:main_locations", "List location checks with todo/done status"),
     "sync-world": ("tools.world_catalog:main_sync_world", "Refresh docs/world_*.json from worlds/darksiders/data"),
+    "symbols": ("tools.symbols:main", "Build/query the x64 symbol table from names left in darksiders1.exe"),
     "export-docs": ("tools.export_docs:main", "Write docs/memory_map.md from targets.json"),
     "save-brief": ("tools.save_brief:main", "Summarize a Keen JSON dump or a .sav slot (war decode)"),
     "save-diff": ("tools.save_diff:main", "Diff two Keen slots or JSON dumps; --location writes save_object"),

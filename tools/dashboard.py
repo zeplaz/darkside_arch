@@ -1051,6 +1051,19 @@ def state_payload(monitor: GameMonitor, db_path: Path, since: Optional[int]) -> 
     }
 
 
+def _symbols_exe(monitor: GameMonitor) -> Path:
+    """The running game's exe when attached, else the default Steam install."""
+    from tools.symbols import DEFAULT_EXE
+
+    pid = monitor.status().get("pid")
+    if pid:
+        try:
+            return Path(psutil.Process(pid).exe())
+        except psutil.Error:
+            pass
+    return DEFAULT_EXE
+
+
 def _make_handler(db_path: Path, monitor: GameMonitor):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, fmt: str, *args) -> None:
@@ -1088,6 +1101,18 @@ def _make_handler(db_path: Path, monitor: GameMonitor):
                     from tools.playtest import catalog_evidence
                     _json_response(self, catalog_evidence())
                     return
+                if path.startswith("/api/symbols"):
+                    from tools import symbols
+                    exe, q = _symbols_exe(monitor), parse_qs(url.query)
+                    if path == "/api/symbols/status":
+                        _json_response(self, symbols.status_payload(exe))
+                        return
+                    if path == "/api/symbols/search":
+                        _json_response(self, symbols.search_payload(exe, q.get("q", [""])[0]))
+                        return
+                    if path == "/api/symbols/callers":
+                        _json_response(self, symbols.callers_payload(exe, q.get("name", [""])[0]))
+                        return
                 if path == "/api/targets":
                     data = json.loads(TARGETS_FILE.read_text(encoding="utf-8"))
                     _json_response(self, data)
@@ -1165,6 +1190,11 @@ def _make_handler(db_path: Path, monitor: GameMonitor):
                     _json_response(self, ram_probe(str(body.get("id") or ""),
                                                    str(body.get("phase") or ""),
                                                    str(body.get("token") or "")))
+                    return
+                if path == "/api/symbols/scan":
+                    from tools.symbols import scan_payload
+                    # Only the developer page asks to save; playtest scans are read-only.
+                    _json_response(self, scan_payload(_symbols_exe(monitor), write=body.get("write") is True))
                     return
                 if path == "/api/test/souls":
                     from tools.playtest import sample
@@ -1493,7 +1523,7 @@ def run_dashboard(
     print(f"[OK] Mapping dashboard at {url}")
     print(f"     UI: {PAGE_PATH}")
     print(f"     DB: {db_path.resolve()}")
-    print("     Workspace: SAVE DIFF · RAM DUMP · SAVES · DLL LAB")
+    print("     Workspace: SAVE DIFF · RAM DUMP · SAVES · DLL LAB · SYMBOLS")
     print("     Target: Darksiders Warmastered Steam x64 only (not 2016 32-bit).")
     tools = _tools_payload()
     if tools.get("ok"):

@@ -387,13 +387,16 @@
       .hd .sub { display: none; }
     }
     /* Independent workspaces: save tools do not need a location catalog. */
+    .board[data-workspace="symbols"] { grid-template-columns: minmax(22rem, 2fr) minmax(16rem, 1fr); }
+    .board[data-workspace="symbols"] .col.facts { display:none; }
+    #sym-results { max-height: none; overflow-wrap: anywhere; }
     .board[data-workspace="saves"] { grid-template-columns: minmax(22rem, 2fr) minmax(16rem, 1fr); }
     .board[data-workspace="saves"] .col.facts { display:none; }
     nav.pills { flex: 1 0 auto; }
     .pill.nav-pill { min-height: 2rem; padding: 0.35rem 0.65rem; }
     .pill.nav-pill#nav-playtest { color: var(--key); border-color:var(--key); }
     #facts-title,#center-title { font-size: 1.05em; }
-    @media(max-width:1100px){.board[data-workspace="saves"]{grid-template-columns:1fr;}.board[data-workspace="saves"] .col.live{grid-column:1;}}
+    @media(max-width:1100px){.board[data-workspace="saves"]{grid-template-columns:1fr;}.board[data-workspace="saves"] .col.live{grid-column:1;}.board[data-workspace="symbols"]{grid-template-columns:1fr;}.board[data-workspace="symbols"] .col.live{grid-column:1;}}
   </style>
 </head>
 <body>
@@ -405,6 +408,7 @@
       <button type="button" class="pill nav-pill" id="nav-items" data-tip="Read and map inventory, soul balance and other stats; optional test writes.">ITEMS &amp; STATS</button>
       <button type="button" class="pill nav-pill" id="nav-saves" data-tip="Encode UserId / install Steam saves.">SAVE FILES</button>
       <button type="button" class="pill nav-pill" id="nav-dll" data-tip="DLL inject lab — TEST (no AP) or LIVE (Archipelago).">DLL LAB</button>
+      <button type="button" class="pill nav-pill" id="nav-symbols" data-tip="x64 function and class addresses recovered from darksiders1.exe. Reads the file, not the running game.">SYMBOLS</button>
     </nav>
     <div class="pills">
       <span class="pill" id="pill-game" data-tip=""><span class="dot"></span>GAME <b>…</b></span>
@@ -810,6 +814,26 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
           </details>
         </div>
 
+        <div class="body-inner" id="symbols-panel" hidden>
+          <div class="next" id="sym-status">
+            <div class="t" id="sym-status-t">Checking the symbol table…</div>
+            <div class="d" id="sym-status-d"></div>
+            <div class="row"><button type="button" class="primary" id="btn-sym-build" data-tip="Scans darksiders1.exe and writes docs/symbols_x64.json. Does not touch the running game.">REBUILD TABLE</button></div>
+          </div>
+          <div class="card">
+            <label class="lbl" for="sym-search">FIND A METHOD OR CLASS</label>
+            <input id="sym-search" type="search" placeholder="souls, Inventory.addItem, SaveData" spellcheck="false" autocomplete="off" style="margin-top:0.35rem">
+            <p class="note" id="sym-count" role="status" style="margin-top:0.35rem"></p>
+          </div>
+          <div class="card" id="sym-detail" hidden>
+            <div class="loc-title" id="sym-name"></div>
+            <div class="cmd" style="margin-top:0.35rem"><code id="sym-addr"></code><button type="button" class="copy">COPY</button></div>
+            <p class="note" id="sym-callers" style="margin-top:0.35rem"></p>
+          </div>
+          <div class="card" id="sym-results"></div>
+          <p class="note">Addresses are offsets from the start of <code>darksiders1.exe</code>, for this exact build. They come from static analysis: confirm each one in the game before writing or calling through it.</p>
+        </div>
+
         <div class="body-inner" id="items-panel" hidden>
           <div class="next" id="item-next">
             <div class="t" id="item-next-t">Pick an item or stat on the left</div>
@@ -920,8 +944,11 @@ cargo install --path tools/vendor/war/crates/war-cli</pre>
         </ul>
         <h3>ITEMS &amp; STATS</h3>
         <p>Not chests. Pick the row, copy <code>python -m tools scan --item "Progressive Chaoseater"</code>, type the HUD number, change it, type again. Levels cap 4. Unmapped items wait; they never block others.</p>
+        <h3>SYMBOLS</h3>
+        <p>Function and class addresses read from <code>darksiders1.exe</code> itself. Search, then pick a method to copy its address and see what calls it. The table is locked to one game build: after a game update press <b>REBUILD TABLE</b>.</p>
         <h3>CLI EQUIVALENTS</h3>
         <ul>
+          <li><code>python -m tools symbols --find souls</code> — search the symbol table</li>
           <li><code>python -m tools capture --sav FILE --slots 1 2 --location NAME</code></li>
           <li><code>python -m tools scan --sav FILE --slots 1 2 --item NAME</code> — same save-diff</li>
           <li><code>python -m tools identify --location NAME --kind artifact</code> — identity from game_data (artifacts/armor/cubes)</li>
@@ -1520,6 +1547,7 @@ function setPane(name) {
   $("capture-panel").hidden = name !== "checks";
   $("items-panel").hidden = name !== "items";
   $("item-tools").hidden = name !== "items";
+  $("symbols-panel").hidden = name !== "symbols";
   $("work-mode-bar").hidden = name !== "checks";
   if (name === "items") {
     $("center-sub").textContent = "HUD scan CLI · ds_client writes when items arrive";
@@ -1528,6 +1556,8 @@ function setPane(name) {
       ui.item = (rows.find(r => !r.mapped) || rows[0] || {}).id || "";
       savePrefs();
     }
+  } else if (name === "symbols") {
+    refreshSymbols();
   } else {
     setWork(["ram", "saves", "dll"].includes(ui.work) ? ui.work : "diff");
   }
@@ -1560,19 +1590,19 @@ function setWork(name) {
   if (ui.pane === "checks") renderCapture();
 }
 function syncNav() {
-  const active = ui.pane === "items" ? "nav-items" : ui.work === "saves" ? "nav-saves" : ui.work === "dll" ? "nav-dll" : "nav-map";
-  for (const id of ["nav-map", "nav-items", "nav-saves", "nav-dll"]) {
+  const active = ui.pane === "symbols" ? "nav-symbols" : ui.pane === "items" ? "nav-items" : ui.work === "saves" ? "nav-saves" : ui.work === "dll" ? "nav-dll" : "nav-map";
+  for (const id of ["nav-map", "nav-items", "nav-saves", "nav-dll", "nav-symbols"]) {
     $(id).classList.toggle("on", id === active);
     $(id).setAttribute("aria-current", id === active ? "page" : "false");
   }
-  const location = active === "nav-map", items = active === "nav-items", saves = active === "nav-saves";
-  $("workspace-board").dataset.workspace = saves ? "saves" : items ? "items" : location ? "locations" : "dll";
+  const location = active === "nav-map", items = active === "nav-items", saves = active === "nav-saves", symbols = active === "nav-symbols";
+  $("workspace-board").dataset.workspace = symbols ? "symbols" : saves ? "saves" : items ? "items" : location ? "locations" : "dll";
   $("facts-title").textContent = items ? "Inventory & stats catalog" : location ? "Location catalog" : "DLL test location";
   $("facts-sub").textContent = items ? "Choose what to read or map" : location ? "Choose a world location to identify" : "Optional: select a location to observe";
   $("work-mode-bar").hidden = !location;
   $("center-heading").hidden = location;
-  $("center-title").textContent = items ? "ITEMS & STATS" : saves ? "SAVE FILES" : "DLL LAB";
-  $("workspace-caption").textContent = items ? "Map HUD values and inventory; optional advanced writes" : saves ? "Inspect, encode and install saves" : "TEST host, injection and live observation";
+  $("center-title").textContent = symbols ? "SYMBOLS" : items ? "ITEMS & STATS" : saves ? "SAVE FILES" : "DLL LAB";
+  $("workspace-caption").textContent = symbols ? "Function and class addresses recovered from the exe" : items ? "Map HUD values and inventory; optional advanced writes" : saves ? "Inspect, encode and install saves" : "TEST host, injection and live observation";
   for (const id of ["cnt-identified", "cnt-mem", "cnt-ap"]) $(id).hidden = !location;
 }
 
@@ -2968,6 +2998,82 @@ $("files-box").addEventListener("toggle", () => { if ($("files-box").open) loadP
 $("tab-json").onclick = () => showPreviewTab("json");
 $("tab-md").onclick = () => showPreviewTab("md");
 
+/* ---------- symbols ---------- */
+let symSeq = 0;           // drops search / caller replies that arrive out of order
+let symPick = "";
+async function refreshSymbols() {
+  let s;
+  try { s = await api("/api/symbols/status"); }
+  catch (e) { s = { state: "error", error: e.message }; }
+  const [tone, title] = {
+    ready: ["ok", "Table matches your game"],
+    stale: ["warn", "Table is for a different game build"],
+    "no-table": ["warn", "No symbol table yet"],
+    "no-exe": ["bad", "darksiders1.exe not found"],
+  }[s.state] || ["bad", "Symbol table unavailable"];
+  $("sym-status").className = "next " + tone;
+  $("sym-status-t").textContent = title;
+  $("sym-status-d").textContent = s.state === "ready"
+    ? s.methods + " methods · " + s.classes + " classes · " + s.unresolved + " unresolved · build " + s.exe_sha256.slice(0, 12)
+    : s.state === "no-exe" ? "Looked for " + s.exe + ". Start the game and reopen this page."
+    : s.error || "Your game is build " + s.exe_sha256.slice(0, 12) + ". Rebuild the table to use it.";
+  $("btn-sym-build").disabled = s.state === "no-exe" || s.state === "error";
+  $("sym-search").disabled = s.state !== "ready";
+  if (s.state === "ready") return searchSymbols();
+  symSeq += 1;
+  $("sym-detail").hidden = true;
+  $("sym-count").textContent = "";
+  setHTML($("sym-results"), "<div class=\"empty\">Nothing to show until the table matches your game.</div>");
+}
+async function searchSymbols() {
+  const seq = ++symSeq;
+  try {
+    const d = await api("/api/symbols/search?q=" + encodeURIComponent($("sym-search").value));
+    if (seq !== symSeq) return;
+    const shown = (n, total, word) => (n < total ? "first " + n + " of " : "") + total + " " + word;
+    $("sym-count").textContent = shown(d.methods.length, d.method_total, "methods") + " · " + shown(d.classes.length, d.class_total, "classes");
+    const note = m => m.seen_in ? "inferred" : m.virtual_slot != null ? "virtual, slot " + m.virtual_slot : "";
+    const methods = d.methods.map(m => `<tr class="cand${m.name === symPick ? " pick" : ""}"><td><button type="button" class="ghost" data-sym="${esc(m.name)}" data-rva="${esc(m.rva)}" data-impl="${esc(m.base_impl_rva || "")}">${esc(m.name)}</button></td><td>${esc(m.rva)}</td><td>${esc(note(m))}</td></tr>`).join("");
+    const classes = d.classes.map(c => `<tr><td>${esc(c.name)}</td><td>${c.vtables.map(v => esc(v.rva)).join("<br>")}</td><td>${c.vtables.map(v => v.slots + " slots" + (v.offset ? ", at +" + hex(v.offset) : "")).join("<br>")}</td></tr>`).join("");
+    setHTML($("sym-results"),
+      (methods ? `<table><thead><tr><th>METHOD</th><th>ADDRESS</th><th>NOTE</th></tr></thead><tbody>${methods}</tbody></table>` : "")
+      + (classes ? `<table><thead><tr><th>CLASS</th><th>VTABLE</th><th>SIZE</th></tr></thead><tbody>${classes}</tbody></table>` : "")
+      || "<div class=\"empty\">No method or class matches. Methods the game never exposes to scripts are not in the table.</div>");
+  } catch (e) {
+    if (seq === symSeq) { $("sym-count").textContent = e.message; setHTML($("sym-results"), ""); }
+  }
+}
+async function pickSymbol(b) {
+  const name = symPick = b.dataset.sym;
+  $("sym-results").querySelectorAll("tr.cand").forEach(r => r.classList.toggle("pick", r.contains(b)));
+  $("sym-detail").hidden = false;
+  $("sym-name").textContent = name;
+  $("sym-addr").textContent = "darksiders1.exe+" + b.dataset.rva;
+  const impl = b.dataset.impl ? "Dispatch thunk; this class's own implementation is at " + b.dataset.impl + ". " : "";
+  $("sym-callers").textContent = impl + "Finding callers…";
+  try {
+    const d = await api("/api/symbols/callers?name=" + encodeURIComponent(name));
+    if (name !== symPick) return;
+    $("sym-callers").textContent = impl + (d.callers.length
+      ? "Called directly from: " + d.callers.map(c => (c.name || c.rva) + (c.calls > 1 ? " ×" + c.calls : "")).join(", ")
+      : "No direct callers found. Virtual and script calls are not listed.");
+  } catch (e) {
+    if (name === symPick) $("sym-callers").textContent = e.message;
+  }
+}
+$("nav-symbols").onclick = () => setPane("symbols");
+$("sym-search").oninput = searchSymbols;
+$("sym-results").onclick = e => { const b = e.target.closest("[data-sym]"); if (b) pickSymbol(b); };
+$("btn-sym-build").onclick = async () => {
+  $("btn-sym-build").disabled = true;
+  $("sym-status-t").textContent = "Scanning darksiders1.exe…";
+  try {
+    const d = await post("/api/symbols/scan", { write: true });
+    log("SAVE", "symbol table: " + d.methods + " methods, " + d.unresolved + " unresolved");
+  } catch (e) { log("ERR", "symbols: " + e.message); }
+  await refreshSymbols();
+};
+
 /* ---------- controls ---------- */
 $("nav-items").onclick = () => setPane("items");
 $("item-search").oninput = renderItemList;
@@ -3151,8 +3257,8 @@ document.querySelectorAll(".copy").forEach(b => b.onclick = async () => {
   }
   const workspace = new URLSearchParams(location.search).get("workspace");
   if (workspace === "dll" || workspace === "saves") { ui.work = workspace; setPane("checks"); }
-  else if (workspace === "items") setPane("items");
-  else setPane(ui.pane === "items" ? "items" : "checks");
+  else if (workspace === "items" || workspace === "symbols") setPane(workspace);
+  else setPane(["items", "symbols"].includes(ui.pane) ? ui.pane : "checks");
   loadSavSlots();
   poll();
 })();

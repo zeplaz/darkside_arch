@@ -14,7 +14,7 @@ queued, not run).
 | Branch | `master` (default) |
 | Build target | `nightly-2020-10-07-i686-pc-windows-msvc` (README, "Set the toolchain") |
 | Binary model | 32-bit x86: `#![feature(abi_thiscall)]` (`crates/aether/src/lib.rs`), `unsafe extern "thiscall"` throughout `crates/darksiders1-sys/src/symbols.rs`, offsets `Text(0x…)`/`Data(0x…)` in the 0x000000–0xFFFFFF range |
-| Bindings source | `darksiders1.pdb` (OG Darksiders), via `pdbindgen` (`crates/darksiders1-sys/README.md`) |
+| Bindings source | `darksiders1.pdb`, shipped with the older 32-bit Warmastered build the mod targets, via `pdbindgen` (`crates/darksiders1-sys/README.md`) |
 
 **Relationship to the vendored repo.** `tools/vendor/war` is a git clone of
 `https://github.com/whatisaphone/war.git` (confirmed by `.git/config` remote, HEAD
@@ -108,6 +108,20 @@ on unknown builds, menus, and transitions. Three ops, reusing only verified game
 
 Glue is minimal: this is `runtime/dll` + a new grant path that resolves Player + ClassRegistry on
 x64 and calls the real `Player::pickupItem`; the save/chest side stays as-is.
+
+### x64 addresses found so far
+
+`python -m tools symbols` recovers 976 script methods by name from the current exe (see
+[tools/README.md](../tools/README.md#symbols)); the table is `docs/symbols_x64.json`.
+
+| Adapter need | Status |
+|--|--|
+| `ClassRegistry` instance, `classForName` | found (inferred from a call pattern shared by all 976 registrations) |
+| `Inventory.addItem` | found by name |
+| Soul balance (`Player.getSouls` / `addSouls` / `removeSouls`) | found by name; `getSouls` returns a float at `Player + 0x7B0` |
+| `Player::pickupItem` | **not found**: not script-exposed. Candidates are the unnamed callers of `Inventory.addItem` in the Player code range: `0xA7BD10`, `0xA88910` (`0xA861E0` is `Player.triggerHavocForm`) |
+
+All static analysis; none of it has been called or read in the running game yet.
 
 ## 4. Grant proof plan (item 3) — needs live game (queued, not run)
 

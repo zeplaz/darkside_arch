@@ -22,6 +22,7 @@ Use **Warmastered Steam x64**. Back up your save and use spare manual slots. No 
 | RAM | Open **Live memory**, choose **Open chest** near an unopened identified chest, perform the action, then **Compare memory now**. Repeat with **Idle control**. |
 | Save diff | Open **Chest saves**, save before/after in different slots, refresh, click Before and After slot buttons, then **Check chest opened**. Repeat on a non-hotel chest. |
 | Souls / restart | Check HUD at Start, Earn, Spend, Idle, Reload, then fully exit and relaunch for Restart. Reinject DLL in TEST mode and collect new evidence. |
+| Symbol table | Open **Symbol table** and click **Check my game build**. |
 | Report | **Copy complete report**, including skipped tests or errors. Keep this tab open across restarts. |
 
 Save/HUD matches are separate from RAM candidates, DLL observations and actual AP delivery. Candidate-only results are not confirmation.

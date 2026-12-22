@@ -20,6 +20,7 @@ python -m tools <command> --help
 | [`poke`](#poke) | Write a value (Souls / item count / raw address) into the running game. |
 | [`locations`](#locations) | List checks: open / identified / mapped. |
 | [`sync-world`](#sync-world) | Refresh `docs/world_*.json` from Sacha’s world package. |
+| [`symbols`](#symbols) | Build / query the x64 symbol table from names left in `darksiders1.exe`. |
 | [`export-docs`](#export-docs) | Rebuild `docs/memory_map.md`. |
 | [`save-brief`](#save-brief) | Decode a slot and print spawn / chests / flags. |
 | [`save-diff`](#save-diff) | Diff two slots (or JSON). `--location` writes the Keen identity. |
@@ -182,6 +183,34 @@ python -m tools sync-world
 ```
 
 Reads `worlds/darksiders/data/` and rewrites `docs/world_locations.json` + `docs/world_items.json`. Needs the Archipelago-Darksiders clone (see [WORLD.md](../docs/WORLD.md)). No flags.
+
+---
+
+## `symbols`
+
+Function addresses without a PDB or manual lookups. The exe registers its script methods by name; this reads the class, method and native pointer back out of each registration, plus the vtable of every engine class RTTI names. Reads the exe file only; the game does not need to run.
+
+```powershell
+python -m tools symbols                          # writes docs/symbols_x64.json
+python -m tools symbols --find souls
+python -m tools symbols --callers Inventory.addItem
+python -m tools symbols --check
+```
+
+| Flag | |
+|------|--|
+| `--exe` | Path to `darksiders1.exe`. Default is the Steam install. |
+| `--out` | Table path. Default `docs/symbols_x64.json`. |
+| `--dry-run` | Print the summary; do not write. |
+| `--find TEXT` | Search methods and classes in the saved table. |
+| `--callers NAME\|RVA` | Functions that directly call a symbol (virtual and indirect calls are not seen). |
+| `--check` | Verify the saved table matches the exe. |
+
+- Every address is an RVA for **one exact exe**. The table stores its SHA-256, and `--check`, `--find`, `--callers` and `load_symbols()` refuse any other build. Rerun after a game update.
+- `virtual_slot` means `rva` is a small dispatch thunk. `base_impl_rva` is that class's own implementation; a subclass may override it.
+- `inferred` entries come from a call pattern that every registration shares, not from a name.
+- Methods the game never exposes to scripts (`Player::pickupItem`) are not in the table.
+- Addresses come from static analysis. Confirm each one in the game before writing or calling through it.
 
 ---
 
