@@ -72,8 +72,27 @@ class PlaytestTests(TestCase):
 
     @patch("tools.record._load_soul_target")
     @patch("tools.record._read_candidate")
+    @patch("tools.record._find_processes", return_value=[SimpleNamespace(pid=12, create_time=10)])
+    def test_symbol_reading_is_separate_evidence(self, games, read, target):
+        with patch("tools.game.attach") as attach:
+            attach.return_value.__enter__.return_value.snapshot.return_value = {"player.souls": 350.0}
+            read.return_value = None  # the old pointer chain is dead
+            result = sample()
+            self.assertIsNone(result["value"])
+            self.assertEqual(result["symbol"], {"player.souls": 350.0})
+            attach.side_effect = ValueError("other build")
+            read.return_value = 350.0
+            result = sample()
+            self.assertEqual((result["value"], result["symbol"], result["symbol_error"]), (350.0, None, "other build"))
+            read.return_value = None
+            with self.assertRaises(ValueError):
+                sample()
+
+    @patch("tools.game.attach", side_effect=ValueError("no game"))
+    @patch("tools.record._load_soul_target")
+    @patch("tools.record._read_candidate")
     @patch("tools.record._find_processes")
-    def test_repeat_and_relaunch(self, games, read, target):
+    def test_repeat_and_relaunch(self, games, read, target, _attach):
         a = [SimpleNamespace(pid=12, create_time=10)]
         b = [SimpleNamespace(pid=12, create_time=30)]
         games.side_effect = [a, a, a, a, a, b, b, b]

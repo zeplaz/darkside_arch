@@ -116,12 +116,22 @@ x64 and calls the real `Player::pickupItem`; the save/chest side stays as-is.
 
 | Adapter need | Status |
 |--|--|
+| Live `Player` | found: `[[exe + 0x32D7328] + 0x280]`, from `Actor.getPlayer`; read by `python -m tools game` |
 | `ClassRegistry` instance, `classForName` | found (inferred from a call pattern shared by all 976 registrations) |
 | `Inventory.addItem` | found by name |
 | Soul balance (`Player.getSouls` / `addSouls` / `removeSouls`) | found by name; `getSouls` returns a float at `Player + 0x7B0` |
 | `Player::pickupItem` | **not found**: not script-exposed. Candidates are the unnamed callers of `Inventory.addItem` in the Player code range: `0xA7BD10`, `0xA88910` (`0xA861E0` is `Player.triggerHavocForm`) |
 
 All static analysis; none of it has been called or read in the running game yet.
+
+### Wrapper order
+
+Each stage needs the one before it proven in game.
+
+1. **Read** (built, needs a live check): `tools/game.py`. The playtest **Soul balance** panel records this reading next to the old `soul_count` one.
+2. **Call on the game thread**: find x64 `OblivionGame::update` and run queued work from it, as war-is-here does. Calling from the DLL's own thread is not safe.
+3. **Low-risk calls**: `Player.addSouls`, then compare HUD, reload and save.
+4. **Item grants**: `classForName` → new instance → `Player::pickupItem` or `Inventory.addItem`, using the grant proof plan below.
 
 ## 4. Grant proof plan (item 3) — needs live game (queued, not run)
 

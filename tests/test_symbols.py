@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 from tools import dashboard
 from tools.symbols import (
-    Image, _callers, callers_payload, dumps, extract, load_symbols, main, scan_payload, search_payload, status_payload,
+    Image, _callers, add_manual, callers_payload, decode_getter, dumps, extract, load_symbols, main, scan_payload, search_payload, status_payload,
 )
 
 BASE = 0x140000000
@@ -173,3 +173,59 @@ class DashboardTests(TestCase):
         self.assertTrue(self.post({"write": True}))
         for body in ({}, {"write": False}, {"write": "false"}):
             self.assertFalse(self.post(body))
+
+
+class GetterTests(TestCase):
+    def test_known_getter_shapes(self):
+        for code, kind, offsets in [
+            ("f30f1081b0070000c3", "float", [0x7B0]),
+            ("488b81a0070000f30f104004c3", "float", [0x7A0, 4]),
+            ("488b81a00700008b00c3", "int32", [0x7A0, 0]),
+            ("488b81a00700008b401cc3", "int32", [0x7A0, 0x1C]),
+            ("0fb68141010000c3", "uint8", [0x141]),
+            ("4883ec18488b8180020000c70424000000004889024885c0", "object", [0x280]),
+        ]:
+            with self.subTest(code=code):
+                self.assertEqual(decode_getter(bytes.fromhex(code)), {"type": kind, "offsets": offsets})
+
+    def test_anything_more_than_a_getter_is_rejected(self):
+        for code in ("", "c3", "f30f1081b0070000", "f30f1081b007000090c3", "f30f5889b0070000c3", "8b41fcc3", "8b42 04c3"):
+            with self.subTest(code=code):
+                self.assertIsNone(decode_getter(bytes.fromhex(code)))
+
+
+class ManualTests(TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.exe, self.out = Path(tmp.name, "game.exe"), Path(tmp.name, "symbols.json")
+        self.exe.write_bytes(build_exe())
+        scan_payload(self.exe, write=True, table=self.out)
+
+    def add(self, rva=IMPL, name="Player.pickupItem", note="seen in Ghidra", **kwargs):
+        return add_manual(self.exe, name, rva, note, table=self.out, **kwargs)
+
+    def names(self):
+        return [m["name"] for m in search_payload(self.exe, "pickup", self.out)["methods"]]
+
+    def test_candidates_then_confirmed_survive_a_rebuild(self):
+        self.add(IMPL)
+        self.add(NATIVE)
+        self.assertEqual(self.names(), [f"Player.pickupItem?0x{r:X}" for r in (NATIVE, IMPL)])
+        self.add(IMPL, note="grant worked in game", confirmed=True)
+        scan_payload(self.exe, write=True, table=self.out)
+        self.assertEqual(self.names(), [f"Player.pickupItem?0x{NATIVE:X}", "Player.pickupItem"])
+        with self.assertRaisesRegex(ValueError, "already confirmed"):
+            self.add(NATIVE, confirmed=True)
+
+    def test_bad_entries_are_refused(self):
+        for kwargs in ({"rva": DATA}, {"rva": BASE + IMPL}, {"note": " "}, {"name": "Player.getSouls"}):
+            with self.subTest(**kwargs), self.assertRaises(ValueError):
+                self.add(**kwargs)
+        self.assertEqual(self.names(), [])
+
+    def test_entries_do_not_carry_over_to_another_build(self):
+        self.add(confirmed=True)
+        self.exe.write_bytes(build_exe() + b"patched")
+        scan_payload(self.exe, write=True, table=self.out)
+        self.assertEqual(self.names(), [])

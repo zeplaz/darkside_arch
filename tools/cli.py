@@ -17,6 +17,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "locations": ("tools.world_catalog:main_locations", "List location checks with todo/done status"),
     "sync-world": ("tools.world_catalog:main_sync_world", "Refresh docs/world_*.json from worlds/darksiders/data"),
     "symbols": ("tools.symbols:main", "Build/query the x64 symbol table from names left in darksiders1.exe"),
+    "game": ("tools.game:main", "Read souls / health / wrath / chaos from the running game via the symbol table"),
     "export-docs": ("tools.export_docs:main", "Write docs/memory_map.md from targets.json"),
     "save-brief": ("tools.save_brief:main", "Summarize a Keen JSON dump or a .sav slot (war decode)"),
     "save-diff": ("tools.save_diff:main", "Diff two Keen slots or JSON dumps; --location writes save_object"),

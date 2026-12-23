@@ -21,6 +21,7 @@ python -m tools <command> --help
 | [`locations`](#locations) | List checks: open / identified / mapped. |
 | [`sync-world`](#sync-world) | Refresh `docs/world_*.json` from Sacha’s world package. |
 | [`symbols`](#symbols) | Build / query the x64 symbol table from names left in `darksiders1.exe`. |
+| [`game`](#game) | Read souls, health, wrath and chaos from the running game. Read-only. |
 | [`export-docs`](#export-docs) | Rebuild `docs/memory_map.md`. |
 | [`save-brief`](#save-brief) | Decode a slot and print spawn / chests / flags. |
 | [`save-diff`](#save-diff) | Diff two slots (or JSON). `--location` writes the Keen identity. |
@@ -205,12 +206,44 @@ python -m tools symbols --check
 | `--find TEXT` | Search methods and classes in the saved table. |
 | `--callers NAME\|RVA` | Functions that directly call a symbol (virtual and indirect calls are not seen). |
 | `--check` | Verify the saved table matches the exe. |
+| `--add NAME RVA --note TEXT` | Record a function found by hand, as a candidate. Add `--confirmed` once it is proven in the running game. |
 
 - Every address is an RVA for **one exact exe**. The table stores its SHA-256, and `--check`, `--find`, `--callers` and `load_symbols()` refuse any other build. Rerun after a game update.
 - `virtual_slot` means `rva` is a small dispatch thunk. `base_impl_rva` is that class's own implementation; a subclass may override it.
 - `inferred` entries come from a call pattern that every registration shares, not from a name.
+- `field` means the method only returns a field; `offsets` is the path from `this`.
+- `live` holds pointer chains from the exe base, in the same form as `targets.json` offsets.
 - Methods the game never exposes to scripts (`Player::pickupItem`) are not in the table.
 - Addresses come from static analysis. Confirm each one in the game before writing or calling through it.
+
+---
+
+### Updating and iterating
+
+**After a game update:** run `python -m tools symbols`. Methods, classes, fields and `live` paths are all derived again. It warns about anything it could no longer derive, and lists hand-found symbols that belong to the old build.
+
+**Adding a missing function (Ghidra):**
+
+1. Find it in Ghidra. The table uses offsets from the exe base, so subtract `0x140000000`: `140A7BD10` is `A7BD10`.
+2. Record it: `python -m tools symbols --add Player.pickupItem A7BD10 --note "matches the 2016 function"`. It shows up in search as `Player.pickupItem?0xA7BD10`, so a candidate cannot pass for the real symbol.
+3. Prove it in the running game, then repeat with `--confirmed` and a note saying what was observed.
+
+Hand-found entries live in `docs/symbols_manual.json`. A rebuild never touches that file. Never edit `docs/symbols_x64.json` by hand.
+
+**Adding a live value:** if a script getter returns it (`--find` shows a `field`), add one line to `LIVE_GETTERS` in `tools/symbols.py` and rebuild.
+
+---
+
+## `game`
+
+```powershell
+python -m tools game            # one reading
+python -m tools game --watch    # print whenever a value changes
+```
+
+Reads the `live` paths from the running game: souls, health, max health, wrath, chaos, their levels, and the pause count. In code, use `tools.game.attach()`. `--json` prints one object per reading.
+
+It refuses an exe that does not match the table, and checks that the player pointer leads to a real `Player` object. At the menu or while loading it reports why there is no reading. It never writes memory or calls a game function.
 
 ---
 

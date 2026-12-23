@@ -3032,7 +3032,7 @@ async function searchSymbols() {
     if (seq !== symSeq) return;
     const shown = (n, total, word) => (n < total ? "first " + n + " of " : "") + total + " " + word;
     $("sym-count").textContent = shown(d.methods.length, d.method_total, "methods") + " · " + shown(d.classes.length, d.class_total, "classes");
-    const note = m => m.seen_in ? "inferred" : m.virtual_slot != null ? "virtual, slot " + m.virtual_slot : "";
+    const note = m => m.status ? m.status + ": " + m.note : m.field ? "reads " + m.field.type + " at +" + m.field.offsets.join(" → +") : m.seen_in ? "inferred" : m.virtual_slot != null ? "virtual, slot " + m.virtual_slot : "";
     const methods = d.methods.map(m => `<tr class="cand${m.name === symPick ? " pick" : ""}"><td><button type="button" class="ghost" data-sym="${esc(m.name)}" data-rva="${esc(m.rva)}" data-impl="${esc(m.base_impl_rva || "")}">${esc(m.name)}</button></td><td>${esc(m.rva)}</td><td>${esc(note(m))}</td></tr>`).join("");
     const classes = d.classes.map(c => `<tr><td>${esc(c.name)}</td><td>${c.vtables.map(v => esc(v.rva)).join("<br>")}</td><td>${c.vtables.map(v => v.slots + " slots" + (v.offset ? ", at +" + hex(v.offset) : "")).join("<br>")}</td></tr>`).join("");
     setHTML($("sym-results"),

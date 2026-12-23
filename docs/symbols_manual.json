@@ -1,0 +1,18 @@
+{
+  "symbols": [
+    {
+      "name": "Player.pickupItem",
+      "rva": "0xA7BD10",
+      "build": "fe866332cdbad3ece4d566cac6f45723b81708f36f3e037ed6eac8aa98ca03aa",
+      "status": "candidate",
+      "note": "Static analysis: unnamed function in the Player code range that calls Inventory.addItem"
+    },
+    {
+      "name": "Player.pickupItem",
+      "rva": "0xA88910",
+      "build": "fe866332cdbad3ece4d566cac6f45723b81708f36f3e037ed6eac8aa98ca03aa",
+      "status": "candidate",
+      "note": "Static analysis: unnamed function in the Player code range that calls Inventory.addItem"
+    }
+  ]
+}

@@ -138,15 +138,22 @@ def ram_probe(target, phase, token=""):
 
 
 def sample():
+    from tools.game import attach
     from tools.record import _find_processes, _load_soul_target, _read_candidate
 
     games = _find_processes()
     if len(games) != 1:
         raise ValueError("Start exactly one Warmastered x64 game and load a save.")
     target = _load_soul_target("Soul_Count")
-    if target is None:
-        raise ValueError("Soul_Count unavailable. Report this to the developer.")
-    value = _read_candidate(target, games[0])
-    if games != _find_processes() or value is None or not math.isfinite(value):
+    value = _read_candidate(target, games[0]) if target else None
+    if value is not None and not math.isfinite(value):
+        value = None
+    # Second, independent route: the pointer path derived from the exe's own getters.
+    try:
+        with attach(games[0].pid) as game:
+            symbol, symbol_error = game.snapshot(), None
+    except (OSError, ValueError) as exc:
+        symbol, symbol_error = None, str(exc)
+    if games != _find_processes() or (value is None and symbol is None):
         raise ValueError("No stable reading. Wait for gameplay and retry.")
-    return {"value": value, "session": str(games[0].pid) + "/" + str(games[0].create_time)}
+    return {"value": value, "symbol": symbol, "symbol_error": symbol_error, "session": str(games[0].pid) + "/" + str(games[0].create_time)}
